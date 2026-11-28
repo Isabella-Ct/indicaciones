@@ -1,115 +1,93 @@
-// Notificaciones internas (REQ-NOT-1): único punto donde se crean avisos. Todos los
-// módulos (perfil, pico y placa, membresías, incidencias, envío manual) usan `notificar`.
-const { despuesDeConfirmar } = require('../../config/db');
-const { publicar } = require('../../realtime/emisor');
+// Servicio de notificaciones (spec 014): RF-MON-06..08. La notificación se guarda en la transacción del evento
+// (`crear`) y el correo sale después del commit (`enviar`); si falla, el control de cada minuto la reintenta hasta
+// completar 3 intentos y, si no sale, queda solo en la aplicación con el fallo en la bitácora (research R-06).
+const { withTransaction } = require('../../config/db');
+const repositorio = require('./notificaciones.repository');
+const { enviarCorreo } = require('../../integrations/correo');
+const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
+const { registrarBitacora } = require('../../utils/bitacora');
 const { aLimites, meta } = require('../../utils/paginacion');
-const repo = require('./notificaciones.repository');
-
-/** Evento interno del emisor; el stream lo filtra por usuario. */
-const EVENTO = 'notificacion-nueva';
-
-const aPublico = (n) => ({
-  id: n.id,
-  titulo: n.titulo,
-  mensaje: n.mensaje,
-  tipo: n.tipo,
-  enlace: n.enlace,
-  leida: Boolean(n.leida),
-  leida_at: n.leida_at,
-  fecha: n.created_at,
-  enviada_por: n.enviada_por ? { id: n.enviada_por, nombre: n.enviada_por_nombre } : null,
-});
+const { aIsoBogota } = require('../../utils/fechas');
+const { MAX_INTENTOS, llevaCorreo, quedanIntentos } = require('./notificaciones.reglas');
 
 /**
- * Crea la misma notificación para cada destinatario activo y avisa en tiempo real
- * (después del commit si `conexion` es una transacción).
- * Destino: `usuarios` (ids), `rol` ('administrador' | 'operador' | 'usuario') o `todos`.
- * @param {{
- *   usuarios?: number[], rol?: string, todos?: boolean,
- *   titulo: string, mensaje: string, tipo: string,
- *   enlace?: string|null, enviadaPor?: number|null, excluirUsuarioId?: number,
- * }} datos
- * @param {import('mysql2/promise').PoolConnection} [conexion]
- * @returns {Promise<number[]>} ids de los destinatarios
+ * Guarda la notificación dentro de la transacción de quien llama y devuelve el aviso para `enviar`.
+ * @param {{ idUsuario: number, tipo: string, titulo: string, mensaje: string, canal?: 'app'|'correo'|'ambos' }} datos
  */
-async function notificar(datos, conexion) {
-  const { usuarios, rol, todos, titulo, mensaje, tipo, enlace, enviadaPor, excluirUsuarioId } =
-    datos;
-  const ids = (await repo.idsDestinatarios({ usuarios, rol, todos }, conexion)).filter(
-    (id) => id !== excluirUsuarioId
-  );
-  await repo.insertarVarias(
-    ids.map((usuario_id) => ({
-      usuario_id,
-      titulo,
-      mensaje,
-      tipo,
-      enlace,
-      enviada_por: enviadaPor ?? null,
-    })),
-    conexion
-  );
-  if (ids.length) despuesDeConfirmar(conexion, () => publicar(EVENTO, { usuarios: ids, titulo }));
-  return ids;
+async function crear(conexion, { idUsuario, tipo, titulo, mensaje, canal = 'ambos' }) {
+  const idNotificacion = await repositorio.insertar({ idUsuario, tipo, titulo, mensaje, canal, fecha: reloj.ahora() }, { conexion });
+  return { idNotificacion, idUsuario, titulo, mensaje, canal };
 }
 
-async function mias(usuarioId, filtros) {
-  const { filas, total } = await repo.listarDeUsuario(usuarioId, filtros, aLimites(filtros));
-  return {
-    data: filas.map(aPublico),
-    meta: { ...meta(filtros, total), no_leidas: await repo.contarNoLeidas(usuarioId) },
-  };
-}
-
-const conteo = (usuarioId) => repo.contarNoLeidas(usuarioId);
-
-/** Solo el destinatario: una ajena responde 404 (no se revela que existe). */
-async function marcarLeida(id, usuarioId) {
-  const n = await repo.buscarDeUsuario(id, usuarioId);
-  if (!n) throw errores.noEncontrado('La notificación no existe.');
-  await repo.marcarLeida(id, usuarioId);
-  publicar('notificaciones-leidas', { usuarios: [usuarioId] });
-  return aPublico(await repo.buscarDeUsuario(id, usuarioId));
-}
-
-async function marcarTodasLeidas(usuarioId) {
-  const marcadas = await repo.marcarTodasLeidas(usuarioId);
-  if (marcadas) publicar('notificaciones-leidas', { usuarios: [usuarioId] });
-  return { marcadas };
-}
-
-/** Mensaje manual del administrador (REQ-NOT-1). */
-async function enviarManual({ destino, usuario_id, rol, titulo, mensaje }, solicitante) {
-  const ids = await notificar({
-    usuarios: destino === 'usuario' ? [usuario_id] : undefined,
-    rol: destino === 'rol' ? rol : undefined,
-    todos: destino === 'todos',
-    titulo,
-    mensaje,
-    tipo: 'manual',
-    enviadaPor: solicitante.id,
+/** Un intento de envío: true si salió. Al tercer fallo deja la bitácora `fallo_correo` (RF-MON-07). */
+async function intentar(aviso, { adjuntos } = {}) {
+  if (!llevaCorreo(aviso.canal)) return false;
+  const destino = await repositorio.destinatario(aviso.idUsuario);
+  if (!destino) return false;
+  const enviado = await enviarCorreo({
+    para: destino.correo,
+    asunto: `PARKO · ${aviso.titulo}`,
+    texto: [`Hola, ${destino.nombre}.`, '', aviso.mensaje, '', 'PARKO · Sistema de Gestión de Parqueadero'].join('\n'),
+    adjuntos,
   });
-  if (ids.length === 0) {
-    throw errores.validacion(
-      [
-        {
-          campo: destino === 'usuario' ? 'usuario_id' : 'rol',
-          mensaje: 'No hay destinatarios activos.',
-        },
-      ],
-      'No hay usuarios activos para ese destino.'
+  if (enviado) {
+    await repositorio.marcarEnviada(aviso.idNotificacion);
+    return true;
+  }
+  const intentos = await repositorio.sumarIntento(aviso.idNotificacion);
+  if (!quedanIntentos(intentos)) {
+    await withTransaction((conexion) =>
+      registrarBitacora(conexion, {
+        idUsuario: null,
+        accion: 'fallo_correo',
+        entidad: 'notificacion',
+        idRegistro: aviso.idNotificacion,
+        nuevo: { intentos, titulo: aviso.titulo, canal: 'solo en la aplicación' },
+      })
     );
   }
-  return { enviadas: ids.length };
+  return false;
 }
 
-module.exports = {
-  EVENTO,
-  notificar,
-  mias,
-  conteo,
-  marcarLeida,
-  marcarTodasLeidas,
-  enviarManual,
+/** Envía los avisos después del commit (un intento cada uno). `adjuntos` opcionales para todos (p. ej. el PDF). */
+async function enviar(avisos, opciones = {}) {
+  const resultados = [];
+  for (const aviso of avisos) resultados.push(await intentar(aviso, opciones));
+  return resultados;
+}
+
+/** RF-MON-07: reintenta las pendientes con intentos disponibles (control de cada minuto). Devuelve cuántas salieron. */
+async function reintentar() {
+  let enviadas = 0;
+  for (const n of await repositorio.pendientesDeEnvio(MAX_INTENTOS)) {
+    if (await intentar(n)) enviadas += 1;
+  }
+  return enviadas;
+}
+
+/** ¿Ya se avisó hoy lo mismo? (avisos diarios que no deben repetirse al reiniciar). */
+const yaAvisado = (conexion, datos) => repositorio.existeDesde(datos, { conexion });
+
+// ---------------------------------------------------------------- HU-62
+const publica = (n) => {
+  const { canal: _c, intentosEnvio: _i, idUsuario: _u, ...resto } = n;
+  return { ...resto, fecha: aIsoBogota(n.fecha) };
 };
+
+/** RF-MON-08: las del usuario de la sesión, la más reciente primero, con `meta.noLeidas`. */
+async function mias(filtros, actor) {
+  const leida = filtros.leida === undefined ? undefined : filtros.leida === 'true';
+  const { filas, total, noLeidas } = await repositorio.listarDeUsuario({ idUsuario: actor.idUsuario, leida, ...aLimites(filtros) });
+  return { data: filas.map(publica), meta: { ...meta(filtros, total), noLeidas } };
+}
+
+/** RF-MON-08: solo las propias; la de otro usuario responde 404 (no se revela que existe). */
+async function marcarLeida(id, actor) {
+  const n = await repositorio.obtenerPorId(id);
+  if (!n || n.idUsuario !== actor.idUsuario) throw errores.noEncontrado('Notificación no encontrada.', 'NOTIFICACION_NO_ENCONTRADA');
+  if (!n.leida) await repositorio.marcarLeida(id);
+  return publica({ ...n, leida: true });
+}
+
+module.exports = { crear, enviar, reintentar, yaAvisado, mias, marcarLeida };

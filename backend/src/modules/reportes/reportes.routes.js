@@ -1,32 +1,39 @@
-// Reportes del administrador — REQ-REP-01…11. Todos con permiso reportes.ver y ?formato=csv.
+// /api/v1/reportes y /api/v1/indicadores — SRS Apéndice B.1 §4.15 (spec 015-reportes-indicadores). authenticate se
+// aplica al montar los routers en app.js. Con `formato=csv|pdf` se exige además reportes.exportar (RF-REP-05).
 const { Router } = require('express');
-const { auth } = require('../../middlewares/auth');
-const { requirePermiso } = require('../../middlewares/require-permiso');
-const { validate } = require('../../middlewares/validate');
-const esquemas = require('./reportes.schemas');
 const controller = require('./reportes.controller');
+const esquemas = require('./reportes.validator');
+const { authorize } = require('../../middlewares/authorize');
+const { validate } = require('../../middlewares/validate');
 
-const router = Router();
-router.use(auth(), requirePermiso('reportes.ver'));
+/** RF-REP-05: exportar a archivo exige `reportes.exportar` (después de validar el formato). */
+const exigeExportar = (req, res, next) => {
+  const { formato } = req.validado.query;
+  if (formato === 'json') return next();
+  return authorize('reportes.exportar')(req, res, next);
+};
 
-const ruta = (camino, esquema, accion) => router.get(camino, validate({ query: esquema }), accion);
+const reportesRouter = Router();
+const ver = authorize('reportes.ver');
+const reporte = (ruta, esquema, accion) => reportesRouter.get(ruta, ver, validate({ query: esquema }), exigeExportar, accion);
 
-// REP-01 usuarios (?rol, ?estado) · REP-02 vehículos (?tipo, ?propietario=con|sin)
-ruta('/usuarios', esquemas.usuarios, controller.usuarios);
-ruta('/vehiculos', esquemas.vehiculos, controller.vehiculos);
-// REP-03 entradas · REP-04 salidas (?desde&hasta, ?tipo, ?puerta_id, ?placa)
-ruta('/entradas', esquemas.entradas, controller.entradas);
-ruta('/salidas', esquemas.salidas, controller.salidas);
-// REP-05 incidencias (?desde&hasta&tipo)
-ruta('/incidencias', esquemas.incidencias, controller.incidencias);
-// REP-06 pico y placa (?fecha) · REP-07 celdas ocupadas (?fecha)
-ruta('/pico-placa', esquemas.picoPlaca, controller.picoPlaca);
-ruta('/celdas-ocupadas', esquemas.celdasOcupadas, controller.celdasOcupadas);
-// REP-08 celdas más usadas · REP-09 vehículos frecuentes (?desde&hasta&limite&tipo)
-ruta('/celdas-mas-usadas', esquemas.celdasMasUsadas, controller.celdasMasUsadas);
-ruta('/vehiculos-frecuentes', esquemas.vehiculosFrecuentes, controller.vehiculosFrecuentes);
-// REP-10 ocupación día × hora (?desde&hasta) · REP-11 financiero (?desde&hasta&agrupar)
-ruta('/ocupacion', esquemas.ocupacion, controller.ocupacion);
-ruta('/financiero', esquemas.financiero, controller.financiero);
+// HU-63 · RF-REP-01..05
+reporte('/usuarios', esquemas.simple, controller.usuarios);
+reporte('/vehiculos', esquemas.simple, controller.vehiculos);
+reporte('/entradas', esquemas.rango, controller.entradas);
+reporte('/salidas', esquemas.rango, controller.salidas);
+reporte('/incidencias', esquemas.rango, controller.incidencias);
+// HU-64 · RF-REP-06..09
+reporte('/restringidos', esquemas.unDia, controller.restringidos);
+reporte('/ocupacion-diaria', esquemas.unDia, controller.ocupacionDiaria);
+reporte('/celdas-top', esquemas.rango, controller.celdasTop);
+reporte('/vehiculos-top', esquemas.rango, controller.vehiculosTop);
+reporte('/horas-pico', esquemas.rangoHorasPico, controller.horasPico);
+// HU-65 · RF-REP-10..12
+reporte('/ingresos', esquemas.rango, controller.ingresos);
 
-module.exports = router;
+const indicadoresRouter = Router();
+// GET /api/v1/indicadores?periodo — HU-66 · RF-REP-13, RF-REP-14
+indicadoresRouter.get('/', authorize('indicadores.ver'), validate({ query: esquemas.indicadores }), controller.indicadores);
+
+module.exports = { reportesRouter, indicadoresRouter };

@@ -1,112 +1,90 @@
+// Único lugar con SQL de notificaciones (spec 014). Las specs 002 y 012 ya las crean; desde esta spec todas pasan por
+// aquí para enviarse y reintentarse. Acepta una conexión opcional para la transacción.
 const { pool } = require('../../config/db');
 
-/** Ids de usuarios activos según el destino: lista de ids, un rol o todos. */
-async function idsDestinatarios({ usuarios, rol, todos }, conexion = pool) {
-  if (usuarios) {
-    if (usuarios.length === 0) return [];
-    const [filas] = await conexion.query(
-      "SELECT id FROM usuarios WHERE id IN (?) AND estado = 'activo'",
-      [usuarios]
-    );
-    return filas.map((f) => f.id);
-  }
-  const [filas] = await conexion.query(
-    `SELECT u.id
-       FROM usuarios u
-       JOIN roles r ON r.id = u.rol_id
-      WHERE u.estado = 'activo' ${todos ? '' : 'AND r.nombre = ?'}
-      ORDER BY u.id`,
-    todos ? [] : [rol]
+const aNotificacion = (f) =>
+  f && {
+    idNotificacion: f.id_notificacion,
+    idUsuario: f.id_usuario,
+    tipo: f.tipo,
+    titulo: f.titulo,
+    mensaje: f.mensaje,
+    canal: f.canal,
+    enviada: Boolean(f.enviada),
+    intentosEnvio: f.intentos_envio,
+    leida: Boolean(f.leida),
+    fecha: f.fecha,
+  };
+
+async function insertar({ idUsuario, tipo, titulo, mensaje, canal, fecha }, { conexion = pool } = {}) {
+  const [r] = await conexion.query(
+    'INSERT INTO notificacion (id_usuario, tipo, titulo, mensaje, canal, enviada, leida, fecha) VALUES (?, ?, ?, ?, ?, FALSE, FALSE, ?)',
+    [idUsuario, tipo, titulo.slice(0, 80), mensaje.slice(0, 300), canal, fecha]
   );
-  return filas.map((f) => f.id);
+  return r.insertId;
 }
 
-/**
- * Inserta una notificación por destinatario.
- * @param {Array<{ usuario_id: number, titulo: string, mensaje: string, tipo: string, enlace?: string|null, enviada_por?: number|null }>} notificaciones
- */
-async function insertarVarias(notificaciones, conexion = pool) {
-  if (notificaciones.length === 0) return;
-  const valores = notificaciones.map((n) => [
-    n.usuario_id,
-    n.titulo,
-    n.mensaje,
-    n.tipo,
-    n.enlace ?? null,
-    n.enviada_por ?? null,
+async function obtenerPorId(id) {
+  const [[fila]] = await pool.query('SELECT * FROM notificacion WHERE id_notificacion = ?', [id]);
+  return aNotificacion(fila) ?? null;
+}
+
+/** Correo y nombre del destinatario (o null si no tiene correo). */
+async function destinatario(idUsuario) {
+  const [[fila]] = await pool.query('SELECT correo, nombre_completo FROM usuario WHERE id_usuario = ?', [idUsuario]);
+  return fila?.correo ? { correo: fila.correo, nombre: fila.nombre_completo } : null;
+}
+
+async function marcarEnviada(id) {
+  await pool.query('UPDATE notificacion SET enviada = TRUE, intentos_envio = intentos_envio + 1 WHERE id_notificacion = ?', [id]);
+}
+
+/** Suma un intento fallido y devuelve cuántos lleva. */
+async function sumarIntento(id) {
+  await pool.query('UPDATE notificacion SET intentos_envio = intentos_envio + 1 WHERE id_notificacion = ?', [id]);
+  const [[fila]] = await pool.query('SELECT intentos_envio FROM notificacion WHERE id_notificacion = ?', [id]);
+  return fila.intentos_envio;
+}
+
+/** RF-MON-07: con correo, sin enviar y con intentos disponibles (de destinatarios con correo). */
+async function pendientesDeEnvio(maxIntentos) {
+  const [filas] = await pool.query(
+    `SELECT n.* FROM notificacion n JOIN usuario u ON u.id_usuario = n.id_usuario
+      WHERE n.enviada = FALSE AND n.canal IN ('correo', 'ambos') AND n.intentos_envio < ? AND u.correo IS NOT NULL
+      ORDER BY n.id_notificacion LIMIT 100`,
+    [maxIntentos]
+  );
+  return filas.map(aNotificacion);
+}
+
+/** ¿El usuario ya tiene una notificación de ese tipo y título desde `desde`? (avisos que no se repiten). */
+async function existeDesde({ idUsuario, tipo, titulo, desde }, { conexion = pool } = {}) {
+  const [[fila]] = await conexion.query('SELECT id_notificacion FROM notificacion WHERE id_usuario = ? AND tipo = ? AND titulo = ? AND fecha >= ? LIMIT 1', [
+    idUsuario,
+    tipo,
+    titulo.slice(0, 80),
+    desde,
   ]);
-  await conexion.query(
-    'INSERT INTO notificaciones (usuario_id, titulo, mensaje, tipo, enlace, enviada_por) VALUES ?',
-    [valores]
-  );
+  return Boolean(fila);
 }
 
-const COLUMNAS = `n.id, n.usuario_id, n.titulo, n.mensaje, n.tipo, n.enlace, n.leida, n.leida_at,
-  n.created_at, n.enviada_por,
-  CONCAT_WS(' ', e.primer_nombre, e.primer_apellido) AS enviada_por_nombre`;
-
-async function listarDeUsuario(usuarioId, { leida }, { limit, offset }) {
-  const condiciones = ['n.usuario_id = ?'];
-  const valores = [usuarioId];
+/** RF-MON-08: las del usuario, la más reciente primero, con el total de no leídas. */
+async function listarDeUsuario({ idUsuario, leida, limit, offset }) {
+  const condiciones = ['id_usuario = ?'];
+  const valores = [idUsuario];
   if (leida !== undefined) {
-    condiciones.push('n.leida = ?');
-    valores.push(leida === '1' ? 1 : 0);
+    condiciones.push('leida = ?');
+    valores.push(leida);
   }
-  const where = `WHERE ${condiciones.join(' AND ')}`;
-  const [filas] = await pool.query(
-    `SELECT ${COLUMNAS}
-       FROM notificaciones n LEFT JOIN usuarios e ON e.id = n.enviada_por
-     ${where}
-     ORDER BY n.created_at DESC, n.id DESC
-     LIMIT ? OFFSET ?`,
-    [...valores, limit, offset]
-  );
-  const [[{ total }]] = await pool.query(
-    `SELECT COUNT(*) AS total FROM notificaciones n ${where}`,
-    valores
-  );
-  return { filas, total };
+  const donde = `WHERE ${condiciones.join(' AND ')}`;
+  const [filas] = await pool.query(`SELECT * FROM notificacion ${donde} ORDER BY fecha DESC, id_notificacion DESC LIMIT ? OFFSET ?`, [...valores, limit, offset]);
+  const [[{ total }]] = await pool.query(`SELECT COUNT(*) AS total FROM notificacion ${donde}`, valores);
+  const [[{ noLeidas }]] = await pool.query('SELECT COUNT(*) AS noLeidas FROM notificacion WHERE id_usuario = ? AND leida = FALSE', [idUsuario]);
+  return { filas: filas.map(aNotificacion), total: Number(total), noLeidas: Number(noLeidas) };
 }
 
-async function contarNoLeidas(usuarioId) {
-  const [[{ total }]] = await pool.query(
-    'SELECT COUNT(*) AS total FROM notificaciones WHERE usuario_id = ? AND leida = 0',
-    [usuarioId]
-  );
-  return total;
+async function marcarLeida(id) {
+  await pool.query('UPDATE notificacion SET leida = TRUE WHERE id_notificacion = ?', [id]);
 }
 
-async function buscarDeUsuario(id, usuarioId) {
-  const [filas] = await pool.query(
-    `SELECT ${COLUMNAS}
-       FROM notificaciones n LEFT JOIN usuarios e ON e.id = n.enviada_por
-      WHERE n.id = ? AND n.usuario_id = ?`,
-    [id, usuarioId]
-  );
-  return filas[0] ?? null;
-}
-
-async function marcarLeida(id, usuarioId) {
-  await pool.query(
-    'UPDATE notificaciones SET leida = 1, leida_at = NOW() WHERE id = ? AND usuario_id = ? AND leida = 0',
-    [id, usuarioId]
-  );
-}
-
-async function marcarTodasLeidas(usuarioId) {
-  const [r] = await pool.query(
-    'UPDATE notificaciones SET leida = 1, leida_at = NOW() WHERE usuario_id = ? AND leida = 0',
-    [usuarioId]
-  );
-  return r.affectedRows;
-}
-
-module.exports = {
-  idsDestinatarios,
-  insertarVarias,
-  listarDeUsuario,
-  contarNoLeidas,
-  buscarDeUsuario,
-  marcarLeida,
-  marcarTodasLeidas,
-};
+module.exports = { insertar, obtenerPorId, destinatario, marcarEnviada, sumarIntento, pendientesDeEnvio, existeDesde, listarDeUsuario, marcarLeida };
