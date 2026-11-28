@@ -1,0 +1,155 @@
+openapi: 3.1.0
+info:
+  title: Parking Lot ABC — API v1 · 014 Monitoreo, placas y alertas
+  version: 1.0.0
+  description: |
+    Contrato de la spec 014 (SRS v2.0 Apéndice B.1 §4.14). Sobre común { ok, data, meta, error }; errores y paginación
+    como en specs/001-roles-permisos/contracts/openapi.yaml. `x-permiso`: permiso exigido (RNF-SEG-04).
+    POST /lecturas-placa usa la clave de integración (X-Clave-Integracion), no una sesión. Las notificaciones al cliente
+    (HU-61) son un servicio interno.
+servers:
+  - url: http://localhost:3000/api/v1
+security:
+  - bearerAuth: []
+tags:
+  - name: Lecturas de placa
+  - name: Alertas
+  - name: Notificaciones
+
+paths:
+  /lecturas-placa:
+    post:
+      tags: [Lecturas de placa]
+      summary: Recibir una placa leída (HU-59 · RF-MON-01, RF-MON-03)
+      security: [{ claveIntegracion: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [placa, confianza, idPuerta]
+              properties:
+                placa: { type: string, example: ABC123 }
+                confianza: { type: number, minimum: 0, maximum: 100 }
+                idPuerta: { type: integer }
+                fechaHora: { type: string, description: "'AAAA-MM-DDTHH:MM:SS' de Bogotá; por defecto, la del servidor" }
+                imagenUrl: { type: string, format: uri, maxLength: 255 }
+      responses:
+        '201': { description: 'Pendiente; dudosa si la confianza < umbral (con alerta)', content: { application/json: { schema: { $ref: '#/components/schemas/RespuestaLectura' } } } }
+        '401': { description: Sin clave de integración o clave errada }
+        '422': { $ref: '#/components/responses/Validacion' }
+    get:
+      tags: [Lecturas de placa]
+      summary: Lecturas de una puerta (HU-59 · RF-MON-02)
+      x-permiso: lecturas.ver
+      parameters:
+        - { name: puerta, in: query, schema: { type: integer } }
+        - { name: estado, in: query, schema: { type: string, enum: [pendiente, confirmada, descartada] } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }
+      responses:
+        '200': { description: Lecturas (la más reciente primero), content: { application/json: { schema: { type: object, properties: { ok: { const: true }, data: { type: array, items: { $ref: '#/components/schemas/Lectura' } }, meta: { $ref: '#/components/schemas/Meta' } } } } } }
+
+  /lecturas-placa/{id}/descarte:
+    parameters: [{ $ref: '#/components/parameters/id' }]
+    patch:
+      tags: [Lecturas de placa]
+      summary: Descartar una lectura errónea `[Propuesta]`
+      x-permiso: lecturas.ver
+      responses:
+        '200': { description: Descartada, content: { application/json: { schema: { $ref: '#/components/schemas/RespuestaLectura' } } } }
+        '404': { description: LECTURA_NO_ENCONTRADA }
+        '409': { description: LECTURA_NO_PENDIENTE }
+
+  /movimientos:
+    post:
+      tags: [Lecturas de placa]
+      summary: 'Entrada con lectura (HU-59; ver spec 007): agrega `idLectura` y `confirmarLectura`'
+      x-permiso: movimientos.crear
+      responses:
+        '201': { description: La lectura queda confirmada con el movimiento }
+        '409': { description: 'LECTURA_NO_PENDIENTE · LECTURA_POR_CONFIRMAR (dudosa sin confirmar)' }
+        '422': { description: 'idLectura de otra puerta' }
+
+  /alertas:
+    get:
+      tags: [Alertas]
+      summary: Bandeja de alertas (HU-60 · RF-MON-04, RF-MON-05)
+      x-permiso: alertas.ver
+      parameters:
+        - { name: leida, in: query, schema: { type: string, enum: ['true', 'false'] } }
+        - { name: tipo, in: query, schema: { type: string, enum: [pico_y_placa, ocupacion_alta, incidencia, permanencia_larga, sin_tarifa, lectura_dudosa] } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }
+      responses:
+        '200': { description: 'La más reciente primero; meta.noLeidas', content: { application/json: { schema: { type: object, properties: { ok: { const: true }, data: { type: array, items: { $ref: '#/components/schemas/Alerta' } }, meta: { $ref: '#/components/schemas/MetaNoLeidas' } } } } } }
+        '403': { $ref: '#/components/responses/SinPermiso' }
+
+  /alertas/{id}/lectura:
+    parameters: [{ $ref: '#/components/parameters/id' }]
+    patch:
+      tags: [Alertas]
+      summary: Marcar una alerta como leída (HU-60)
+      x-permiso: alertas.editar
+      responses:
+        '200': { description: Leída }
+        '404': { description: ALERTA_NO_ENCONTRADA }
+
+  /usuarios/me/notificaciones:
+    get:
+      tags: [Notificaciones]
+      summary: Mis notificaciones (HU-62 · RF-MON-08)
+      x-permiso: notificaciones.ver
+      parameters:
+        - { name: leida, in: query, schema: { type: string, enum: ['true', 'false'] } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }
+      responses:
+        '200': { description: 'La más reciente primero; meta.noLeidas', content: { application/json: { schema: { type: object, properties: { ok: { const: true }, data: { type: array, items: { $ref: '#/components/schemas/Notificacion' } }, meta: { $ref: '#/components/schemas/MetaNoLeidas' } } } } } }
+
+  /notificaciones/{id}/lectura:
+    parameters: [{ $ref: '#/components/parameters/id' }]
+    patch:
+      tags: [Notificaciones]
+      summary: Marcar mi notificación como leída (HU-62)
+      x-permiso: notificaciones.editar
+      responses:
+        '200': { description: Leída }
+        '404': { description: 'NOTIFICACION_NO_ENCONTRADA (también si es de otro usuario)' }
+
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+    claveIntegracion: { type: apiKey, in: header, name: X-Clave-Integracion }
+  parameters:
+    id: { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
+  schemas:
+    Meta: { type: object, properties: { page: { type: integer }, limit: { type: integer }, total: { type: integer } } }
+    MetaNoLeidas:
+      allOf:
+        - $ref: '#/components/schemas/Meta'
+        - type: object
+          properties: { noLeidas: { type: integer } }
+    Lectura:
+      type: object
+      properties:
+        idLectura: { type: integer }
+        placa: { type: string }
+        confianza: { type: number }
+        dudosa: { type: boolean }
+        estado: { type: string, enum: [pendiente, confirmada, descartada] }
+        puerta: { type: object }
+        fechaHora: { type: string }
+        imagenUrl: { type: [string, 'null'] }
+        idMovimiento: { type: [integer, 'null'] }
+    RespuestaLectura: { type: object, properties: { ok: { const: true }, data: { $ref: '#/components/schemas/Lectura' } } }
+    Alerta:
+      type: object
+      properties: { idAlerta: { type: integer }, tipo: { type: string }, mensaje: { type: string }, enlace: { type: [string, 'null'] }, fecha: { type: string }, leida: { type: boolean } }
+    Notificacion:
+      type: object
+      properties: { idNotificacion: { type: integer }, tipo: { type: string }, titulo: { type: string }, mensaje: { type: string }, fecha: { type: string }, leida: { type: boolean }, enviada: { type: boolean } }
+  responses:
+    SinPermiso: { description: Sin permiso (403 SIN_PERMISO) }
+    Validacion: { description: Datos inválidos (422) con detalle por campo }
