@@ -20,6 +20,12 @@ const placa = z.preprocess(
 
 const tipo = z.enum(['carro', 'moto'], { errorMap: () => ({ message: 'El tipo de vehículo debe ser «carro» o «moto».' }) });
 
+/** Spec 014 (RF-MON-02, RF-MON-03): la lectura de placa que se usa y, si es dudosa, la confirmación del operador. */
+const conLectura = {
+  idLectura: id('la lectura').optional(),
+  confirmarLectura: z.boolean({ invalid_type_error: 'confirmarLectura debe ser verdadero o falso.' }).default(false),
+};
+
 const entrada = z
   .object({
     placa,
@@ -30,6 +36,7 @@ const entrada = z
     color: z.string().trim().min(2, 'El color debe tener entre 2 y 30 caracteres.').max(30, 'El color debe tener entre 2 y 30 caracteres.').optional(),
     marca: z.string().trim().min(2, 'La marca debe tener entre 2 y 40 caracteres.').max(40, 'La marca debe tener entre 2 y 40 caracteres.').optional(),
     modelo: z.coerce.number({ invalid_type_error: 'El modelo debe ser un año.' }).int('El modelo debe ser un año.').min(1950, 'El modelo debe ser desde 1950.').optional(),
+    ...conLectura,
   })
   .strict(NO_PERMITIDOS);
 
@@ -37,6 +44,7 @@ const salida = z
   .object({
     idPuerta: id('la puerta'),
     ticketExtraviado: z.boolean({ invalid_type_error: 'ticketExtraviado debe ser verdadero o falso.' }).default(false),
+    ...conLectura,
   })
   .strict(NO_PERMITIDOS);
 

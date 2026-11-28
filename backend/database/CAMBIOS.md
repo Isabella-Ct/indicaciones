@@ -4,6 +4,12 @@ Historial de `schema.sql` y de las migraciones en `migrations/`. Cada entrada in
 
 ---
 
+## 2.2.0 (sin cambios) — 2026-11-27 · spec `014-monitoreo-alertas`
+
+La spec 014 usa `lectura_placa`, `alerta` y `notificacion` tal como están: el `CHECK` de confianza 0–100 de la lectura, sus estados (pendiente, confirmada, descartada) e `id_movimiento` (RF-MON-01..03); los 6 tipos de `alerta` de RF-MON-04 con su `referencia` al registro (la API la traduce en enlace, RF-MON-05); y en `notificacion` el canal, `enviada` e `intentos_envio` (hasta 3 intentos, RF-MON-07) y `leida` (RF-MON-08). La clave de integración del servicio de reconocimiento y el umbral de confianza (85 %, RN-29) son variables de entorno (`CLAVE_INTEGRACION_PLACAS`, `LECTURA_UMBRAL_CONFIANZA`). La semilla no cambia.
+
+---
+
 ## 2.2.0 (sin cambios) — 2026-11-27 · spec `013-incidencias`
 
 La spec 013 usa `incidencia` y `seguimiento_incidencia` tal como están: `UNIQUE uq_incidencia_codigo` (consecutivo `incidencia`, `INC-` + 6 dígitos, ya en la semilla, RF-INC-02), `CHECK ck_inc_cierre` (solución obligatoria al cerrar, RF-INC-08, RN-28) e índices por estado y fecha y por vehículo (RF-INC-05). `evidencia_url` guarda la clave del archivo privado `incidencias/<uuid>.<ext>` (en `backend/uploads/`, fuera de git y de la carpeta pública). La alerta al Administrador usa el tipo `incidencia` de `alerta` (RF-INC-04, RF-MON-04). La semilla no cambia.

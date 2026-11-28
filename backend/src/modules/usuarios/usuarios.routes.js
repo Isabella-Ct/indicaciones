@@ -34,6 +34,14 @@ router.get(
   require('../reservas/reservas.controller').mias
 );
 
+// GET /api/v1/usuarios/me/notificaciones — HU-62 · RF-MON-08 (spec 014)
+router.get(
+  '/me/notificaciones',
+  authorize('notificaciones.ver'),
+  validate({ query: require('../notificaciones/notificaciones.validator').listar }),
+  require('../notificaciones/notificaciones.controller').mias
+);
+
 // PUT /api/v1/usuarios/me — HU-11 · RF-USR-15, RF-USR-16, RF-USR-17
 router.put(
   '/me',

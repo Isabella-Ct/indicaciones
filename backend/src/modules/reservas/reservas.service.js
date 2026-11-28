@@ -1,13 +1,14 @@
 // Reservas (spec 012): RF-RES-01..09, RN-26, RN-27. La reserva se crea con la celda y el vehículo bloqueados para
 // que no haya franjas cruzadas (research R-03); la entrada del vehículo en su franja la cumple (R-08) y el control
 // de cada minuto marca la celda como reservada desde el inicio, la reasigna si está ocupada y vence las no
-// usadas (R-07). Los avisos al cliente van como notificación interna y por correo (después del commit).
+// usadas (R-07). Los avisos al cliente van como notificación interna y por correo (después del commit), con el
+// servicio de notificaciones de la spec 014 (reintentos del correo).
 const { withTransaction } = require('../../config/db');
 const env = require('../../config/env');
 const repositorio = require('./reservas.repository');
 const vehiculosRepositorio = require('../vehiculos/vehiculos.repository');
 const celdasRepositorio = require('../celdas/celdas.repository');
-const { enviarCorreo } = require('../../integrations/correo');
+const notificaciones = require('../notificaciones/notificaciones.service');
 const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
 const { registrarBitacora } = require('../../utils/bitacora');
@@ -26,30 +27,18 @@ const bitacora = (conexion, actor, accion, idRegistro, nuevo, anterior = null) =
 /** Reserva para la API: fechas en ISO de Bogotá y sin datos internos. */
 function publica(r) {
   if (!r) return r;
-  const { _correo: _c, _estadoCelda: _e, _tipoCelda: _t, ...resto } = r;
+  const { _estadoCelda: _e, _tipoCelda: _t, ...resto } = r;
   return { ...resto, fechaHoraInicio: aIsoBogota(r.fechaHoraInicio), finEspera: aIsoBogota(r.finEspera) };
 }
 
 const hora = (fecha) => formatearFechaHora(fecha).slice(11);
 
-/** Deja la notificación en la transacción y devuelve lo necesario para el correo posterior. */
-async function avisar(conexion, reserva, { titulo, mensaje }) {
-  const idNotificacion = await repositorio.insertarNotificacion({ idUsuario: reserva.cliente.idUsuario, titulo, mensaje, fecha: reloj.ahora() }, { conexion });
-  return { idNotificacion, para: reserva._correo, nombre: reserva.cliente.nombre, titulo, mensaje };
-}
+/** Deja la notificación «reserva» en la transacción (RF-RES-03, RF-MON-06); el correo sale después del commit. */
+const avisar = (conexion, reserva, { titulo, mensaje }) =>
+  notificaciones.crear(conexion, { idUsuario: reserva.cliente.idUsuario, tipo: 'reserva', titulo, mensaje });
 
-/** Correos después del commit; si uno falla, la notificación interna queda sin enviar (la spec 014 reintenta). */
-async function enviarAvisos(avisos) {
-  for (const a of avisos) {
-    if (!a.para) continue;
-    const enviado = await enviarCorreo({
-      para: a.para,
-      asunto: `PARKO · ${a.titulo}`,
-      texto: [`Hola, ${a.nombre}.`, '', a.mensaje, '', 'PARKO · Sistema de Gestión de Parqueadero'].join('\n'),
-    });
-    if (enviado) await repositorio.marcarNotificacionEnviada(a.idNotificacion);
-  }
-}
+/** Correos después del commit; si uno falla, el control de cada minuto lo reintenta (RF-MON-07, spec 014). */
+const enviarAvisos = (avisos) => notificaciones.enviar(avisos);
 
 /** Celda sugerida para el error de cruce (la primera libre del mismo parqueadero y tipo). */
 async function sugerida(conexion, { idParqueadero, tipo, f }) {

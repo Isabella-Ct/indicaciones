@@ -6,7 +6,7 @@ const { escapeLike } = require('../../utils/sql');
 const FIN = 'DATE_ADD(r.fecha_hora_inicio, INTERVAL r.minutos_espera MINUTE)';
 
 const COLUMNAS = `r.id_reserva, r.codigo, r.estado, r.fecha_hora_inicio, r.minutos_espera, ${FIN} AS fin_espera, r.id_movimiento,
-  r.id_cliente, u.nombre_completo AS cliente_nombre, u.tipo_documento, u.numero_documento, u.correo AS cliente_correo,
+  r.id_cliente, u.nombre_completo AS cliente_nombre, u.tipo_documento, u.numero_documento,
   r.id_vehiculo, v.placa, v.tipo AS vehiculo_tipo,
   r.id_celda, c.codigo AS celda_codigo, c.estado AS celda_estado, c.tipo_vehiculo AS celda_tipo, c.id_parqueadero, p.nombre AS parqueadero`;
 
@@ -32,7 +32,6 @@ const aReserva = (f) =>
     vehiculo: { idVehiculo: f.id_vehiculo, placa: f.placa, tipo: f.vehiculo_tipo },
     celda: { idCelda: f.id_celda, codigo: f.celda_codigo, idParqueadero: f.id_parqueadero, parqueadero: f.parqueadero },
     // Datos internos (no salen en la API).
-    _correo: f.cliente_correo,
     _estadoCelda: f.celda_estado,
     _tipoCelda: f.celda_tipo,
   };
@@ -163,19 +162,6 @@ async function listar({ desde, hasta, estado, q, idCliente, descendente = false,
   return { filas: filas.map(aReserva), total: Number(total) };
 }
 
-/** Notificación interna tipo «reserva» por correo y en la aplicación (RF-RES-03). */
-async function insertarNotificacion({ idUsuario, titulo, mensaje, fecha }, { conexion }) {
-  const [r] = await conexion.query(
-    "INSERT INTO notificacion (id_usuario, tipo, titulo, mensaje, canal, enviada, leida, fecha) VALUES (?, 'reserva', ?, ?, 'ambos', FALSE, FALSE, ?)",
-    [idUsuario, titulo.slice(0, 80), mensaje.slice(0, 300), fecha]
-  );
-  return r.insertId;
-}
-
-async function marcarNotificacionEnviada(idNotificacion) {
-  await pool.query('UPDATE notificacion SET enviada = TRUE, intentos_envio = intentos_envio + 1 WHERE id_notificacion = ?', [idNotificacion]);
-}
-
 module.exports = {
   obtenerPorId,
   cruceDeVehiculo,
@@ -190,6 +176,4 @@ module.exports = {
   porVencer,
   porActivar,
   listar,
-  insertarNotificacion,
-  marcarNotificacionEnviada,
 };

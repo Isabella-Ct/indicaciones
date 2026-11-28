@@ -8,32 +8,32 @@
 
 ## Fase 1: Preparación
 
-- [ ] T001 `CLAVE_INTEGRACION_PLACAS` y `LECTURA_UMBRAL_CONFIANZA` en `backend/src/config/env.js` y `.env.example`; `backend/src/middlewares/integracion.js` (research R-02); nota en `CAMBIOS.md`
+- [X] T001 `CLAVE_INTEGRACION_PLACAS` y `LECTURA_UMBRAL_CONFIANZA` en `backend/src/config/env.js` y `.env.example`; `backend/src/middlewares/integracion.js` (research R-02); nota en `CAMBIOS.md`
 
 ## Fase 2: Fundacional
 
-- [ ] T002 [P] `alertas.reglas.js` (enlace, ocupación alta, permanencia larga) y `notificaciones.reglas.js` (intentos) + pruebas unitarias
-- [ ] T003 `alertas.service.crear` (con `unica`) y `notificaciones.service` (`crear`, `enviar`, `reintentar`); `reservas.service` pasa a usarlo (las pruebas de la 012 siguen en verde)
+- [X] T002 [P] `alertas.reglas.js` (enlace, ocupación alta, permanencia larga) y `notificaciones.reglas.js` (intentos) + pruebas unitarias
+- [X] T003 `alertas.service.crear` (con `unica`) y `notificaciones.service` (`crear`, `enviar`, `reintentar`); `reservas.service` pasa a usarlo (las pruebas de la 012 siguen en verde)
 
 ## Fase 3: US2 — Alertas (P1) — HU-60
 
-- [ ] T004 [US2] `backend/tests/integration/alertas.test.js` HU-60 E1–E3
-- [ ] T005 [US2] Generadores: pico y placa y ocupación en `movimientos.service`; `controlarPermanencias` (R-04); módulo `alertas/` con GET y PATCH (data-model.md Alerta.leida)
+- [X] T004 [US2] `backend/tests/integration/alertas.test.js` HU-60 E1–E3
+- [X] T005 [US2] Generadores: pico y placa y ocupación en `movimientos.service`; `controlarPermanencias` (R-04); módulo `alertas/` con GET y PATCH (data-model.md Alerta.leida)
 
 ## Fase 4: US3 — Notificar a los clientes (P2) — HU-61
 
-- [ ] T006 [US3] `backend/tests/integration/notificaciones.test.js` HU-61 E1–E4
-- [ ] T007 [US3] `membresias.avisarVencimientos` en el proceso diario; `facturas.emitir` con la notificación «factura»; emitir al suscribir y renovar membresías; `reintentar` en el programador (R-06; data-model.md Notificacion.enviada, Notificacion.intentos_envio)
+- [X] T006 [US3] `backend/tests/integration/notificaciones.test.js` HU-61 E1–E4
+- [X] T007 [US3] `membresias.avisarVencimientos` en el proceso diario; `facturas.emitir` con la notificación «factura»; emitir al suscribir y renovar membresías; `reintentar` en el programador (R-06; data-model.md Notificacion.enviada, Notificacion.intentos_envio)
 
 ## Fase 5: US1 — Lecturas de placa (P3) — HU-59
 
-- [ ] T008 [US1] `backend/tests/integration/lecturas.test.js` HU-59 E1–E3 (incluye el uso en entrada y salida)
-- [ ] T009 [US1] Módulo `lecturas/` (data-model.md LecturaPlaca.placa_leida, LecturaPlaca.confianza, LecturaPlaca.estado) con POST (clave), GET y descarte; `idLectura` y `confirmarLectura` en la entrada y la salida (R-03)
+- [X] T008 [US1] `backend/tests/integration/lecturas.test.js` HU-59 E1–E3 (incluye el uso en entrada y salida)
+- [X] T009 [US1] Módulo `lecturas/` (data-model.md LecturaPlaca.placa_leida, LecturaPlaca.confianza, LecturaPlaca.estado) con POST (clave), GET y descarte; `idLectura` y `confirmarLectura` en la entrada y la salida (R-03)
 
 ## Fase 6: US4 — Mis notificaciones (P3) — HU-62
 
-- [ ] T010 [US4] Bloque HU-62 E1–E2 en `notificaciones.test.js`
-- [ ] T011 [US4] `GET /usuarios/me/notificaciones` y `PATCH /notificaciones/:id/lectura` (R-07; data-model.md Notificacion.leida)
+- [X] T010 [US4] Bloque HU-62 E1–E2 en `notificaciones.test.js`
+- [X] T011 [US4] `GET /usuarios/me/notificaciones` y `PATCH /notificaciones/:id/lectura` (R-07; data-model.md Notificacion.leida)
 
 ## Fase 7: Interfaz (Atomic Design)
 
