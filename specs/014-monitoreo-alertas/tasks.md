@@ -37,10 +37,10 @@
 
 ## Fase 7: Interfaz (Atomic Design)
 
-- [ ] T012 [P] Organismo `organismos/campana.js`; servicios `lecturas`, `alertas` y `notificaciones`
-- [ ] T013 Campanas en el encabezado (`armar-paginas.js`) + `views/campanas.view.js` en todas las páginas internas; `paginas-014.js`: `alertas.html` y `notificaciones.html`; menú
-- [ ] T014 [US1] Lectura precargada en `movimientos.html` / `views/movimientos.view.js`
-- [ ] T015 [US2] [US4] `views/alertas.view.js` y `views/notificaciones.view.js`
+- [X] T012 [P] Organismo `organismos/campana.js`; servicios `lecturas`, `alertas` y `notificaciones`
+- [X] T013 Campanas en el encabezado (`armar-paginas.js`) + `views/campanas.view.js` en todas las páginas internas; `paginas-014.js`: `alertas.html` y `notificaciones.html`; menú
+- [X] T014 [US1] Lectura precargada en `movimientos.html` / `views/movimientos.view.js`
+- [X] T015 [US2] [US4] `views/alertas.view.js` y `views/notificaciones.view.js`
 
 ## Fase 8: Pulido
 

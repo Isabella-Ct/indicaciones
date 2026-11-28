@@ -8,6 +8,7 @@ import { listarParqueaderos, listarPuertas } from '../services/parqueaderos.serv
 import { listarCeldas } from '../services/celdas.service.js';
 import { buscarPorPlaca } from '../services/vehiculos.service.js';
 import { restriccionHoy } from '../services/restricciones.service.js';
+import { lecturaPendiente, descartarLectura } from '../services/lecturas.service.js';
 import { cerrarSesion } from '../services/auth.service.js';
 import { montarMarco } from '../components/plantillas/marco-app.js';
 import { conectarTabla } from '../components/organismos/tabla-datos.js';
@@ -34,7 +35,7 @@ const marco = montarMarco({ permiso: 'movimientos.ver', alSalir: cerrarSesion })
 const TIPO = { carro: 'Carro', moto: 'Moto' };
 const puede = { registrar: tienePermiso('movimientos.crear'), anular: tienePermiso('movimientos.anular') };
 /** Estado de la página: los datos viven aquí, no en el DOM. */
-const estado = { sedes: [], idParqueadero: null, vehiculo: undefined, placaBuscada: '', salida: null, anulando: null, q: '', cobro: null };
+const estado = { sedes: [], idParqueadero: null, vehiculo: undefined, placaBuscada: '', salida: null, anulando: null, q: '', cobro: null, lecturas: { entrada: null, salida: null } };
 
 const sedeActual = () => estado.sedes.find((p) => p.idParqueadero === estado.idParqueadero);
 
@@ -138,6 +139,12 @@ formEntrada.addEventListener('submit', async (e) => {
 
   const datos = { placa, idPuerta: Number($('entrada-puerta').value) };
   if ($('entrada-celda').value) datos.idCelda = Number($('entrada-celda').value);
+  // Spec 014 (HU-59): la lectura de placa usada y, si es dudosa, la confirmación del operador.
+  const lecturaEntrada = estado.lecturas.entrada;
+  if (lecturaEntrada?.usada && lecturaEntrada.puerta.idPuerta === datos.idPuerta) {
+    datos.idLectura = lecturaEntrada.idLectura;
+    datos.confirmarLectura = $('entrada-confirmar-lectura').checked;
+  }
   if (!estado.vehiculo) {
     datos.tipo = tipo;
     if ($('entrada-color').value.trim()) datos.color = $('entrada-color').value.trim();
@@ -152,6 +159,7 @@ formEntrada.addEventListener('submit', async (e) => {
     const conReserva = movimiento.reserva ? ` · reserva ${movimiento.reserva.codigo} cumplida` : '';
     mostrarAviso(`Entrada registrada: ${movimiento.vehiculo.placa} en la celda ${movimiento.celda.codigo}${conReserva}`, 'success');
     formEntrada.reset();
+    if (datos.idLectura) ponerLectura('entrada', null);
     estado.placaBuscada = '';
     estado.vehiculo = undefined;
     mostrar($('entrada-tipo'), false);
@@ -229,10 +237,15 @@ formSalida.addEventListener('submit', async (e) => {
   const boton = $('salida-guardar');
   botonCargando(boton, true, 'Registrando…');
   try {
-    const m = await registrarSalida(estado.salida.idMovimiento, {
-      idPuerta: Number($('salida-puerta').value),
-      ticketExtraviado: $('salida-extraviado').checked,
-    });
+    const datosSalida = { idPuerta: Number($('salida-puerta').value), ticketExtraviado: $('salida-extraviado').checked };
+    // Spec 014 (HU-59): la lectura de la puerta de salida usada para buscar el vehículo.
+    const lecturaSalida = estado.lecturas.salida;
+    if (lecturaSalida?.usada && lecturaSalida.puerta.idPuerta === datosSalida.idPuerta) {
+      datosSalida.idLectura = lecturaSalida.idLectura;
+      datosSalida.confirmarLectura = $('salida-confirmar-lectura').checked;
+    }
+    const m = await registrarSalida(estado.salida.idMovimiento, datosSalida);
+    if (datosSalida.idLectura) ponerLectura('salida', null);
     mostrar(formSalida, false);
     $('salida-resultado').querySelector('p').textContent =
       `Salida registrada: ${m.vehiculo.placa} · ${formatearDuracion(m.minutosEstadia)} de estadía (${m.minutosEstadia} min). La celda ${m.celda.codigo} quedó disponible.`;
@@ -483,4 +496,65 @@ async function iniciar() {
   consulta = consultarCada(cargarDentro, 10000);
 }
 
-if (marco?.permitido) iniciar();
+// ---------------------------------------------------------------- lectura de placa precargada (spec 014: HU-59)
+const CADA_LECTURA_MS = 5000;
+
+/** Muestra (o esconde) la lectura pendiente más reciente de la puerta del panel `entrada` o `salida`. */
+function ponerLectura(panel, lectura) {
+  const caja = $(`${panel}-lectura`);
+  const anterior = estado.lecturas[panel];
+  // Una lectura que el operador ya usó se conserva hasta registrar el movimiento.
+  if (anterior?.usada && lectura?.idLectura === anterior.idLectura) return;
+  estado.lecturas[panel] = lectura ? { ...lectura, usada: false } : null;
+  mostrar(caja, Boolean(lectura));
+  if (!lectura) return;
+  caja.querySelector('.js-texto').textContent = lectura.dudosa
+    ? `Lectura dudosa en ${lectura.puerta.nombre}: ${lectura.placa} (${lectura.confianza} %). Revísela antes de usarla.`
+    : `Placa leída en ${lectura.puerta.nombre}: ${lectura.placa} (${lectura.confianza} %).`;
+  caja.classList.toggle('molecule-alert--info', !lectura.dudosa);
+  caja.classList.toggle('molecule-alert--error', lectura.dudosa);
+  mostrar(caja.querySelector('.js-confirmar-etiqueta'), lectura.dudosa);
+  $(`${panel}-confirmar-lectura`).checked = false;
+}
+
+async function consultarLecturas() {
+  for (const panel of ['entrada', 'salida']) {
+    const idPuerta = Number($(`${panel}-puerta`).value);
+    ponerLectura(panel, idPuerta ? await lecturaPendiente(idPuerta) : null);
+  }
+}
+
+for (const panel of ['entrada', 'salida']) {
+  const caja = $(`${panel}-lectura`);
+  caja.querySelector('.js-usar').addEventListener('click', () => {
+    const lectura = estado.lecturas[panel];
+    if (!lectura) return;
+    lectura.usada = true;
+    if (panel === 'entrada') {
+      campoPlaca.value = lectura.placa;
+      campoPlaca.dispatchEvent(new Event('change'));
+      campoPlaca.focus();
+    } else {
+      $('salida-buscar').value = lectura.placa;
+      $('form-buscar').requestSubmit();
+    }
+  });
+  caja.querySelector('.js-descartar').addEventListener('click', async () => {
+    const lectura = estado.lecturas[panel];
+    if (!lectura) return;
+    try {
+      await descartarLectura(lectura.idLectura);
+      estado.lecturas[panel] = null;
+      mostrar(caja, false);
+      mostrarAviso(`Lectura de ${lectura.placa} descartada`, 'success');
+    } catch (error) {
+      if (error.status !== 401) mostrarAviso(error.message, 'error');
+    }
+  });
+  $(`${panel}-puerta`).addEventListener('change', () => consultarLecturas().catch(() => {}));
+}
+
+if (marco?.permitido) {
+  iniciar();
+  if (tienePermiso('lecturas.ver')) consultarCada(consultarLecturas, CADA_LECTURA_MS);
+}

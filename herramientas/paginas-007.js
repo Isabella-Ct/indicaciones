@@ -10,6 +10,18 @@ module.exports = ({ pagina, tablaVacia, icono }) => {
             </div>`;
 
   /** Organismo · organism-ticket (maqueta, sección 8); lo rellena organismos/ticket.js. */
+  // Spec 014 (HU-59): lectura de placa pendiente de la puerta elegida, con «Usar placa» y «Descartar».
+  const lectura = (prefijo) => `<div class="molecule-alert molecule-alert--info molecule-field--full hidden" id="${prefijo}-lectura" aria-live="polite">
+                  ${icono('i-eye')}
+                  <div>
+                    <p class="js-texto"></p>
+                    <label class="molecule-check hidden js-confirmar-etiqueta"><input type="checkbox" id="${prefijo}-confirmar-lectura" />Confirmo la placa leída (lectura dudosa)</label>
+                    <div class="organism-data-table-row-actions">
+                      <button class="atom-button atom-button--sm js-usar" type="button"><span>Usar placa</span></button>
+                      <button class="atom-button atom-button--ghost atom-button--sm js-descartar" type="button"><span>Descartar</span></button>
+                    </div>
+                  </div>
+                </div>`;
   const ticket = (id) => `<aside class="organism-ticket" id="${id}" aria-labelledby="${id}-titulo">
               <div class="organism-ticket-head"><span id="${id}-titulo">TICKET DE INGRESO</span></div>
               <dl>
@@ -52,6 +64,7 @@ module.exports = ({ pagina, tablaVacia, icono }) => {
             <div class="molecule-panel-body">
               <form class="organism-form--grid" id="form-entrada" novalidate>
                 <div class="molecule-field--full">${alerta('entrada-alerta')}</div>
+                ${lectura('entrada')}
                 <div class="molecule-field molecule-field--full">
                   <label for="entrada-placa">Placa${requerido}</label>
                   <input class="atom-input atom-input--plate" id="entrada-placa" type="text" maxlength="9" required autocomplete="off" spellcheck="false" placeholder="ABC123" aria-describedby="entrada-placa-hint entrada-placa-error" />
@@ -112,6 +125,7 @@ module.exports = ({ pagina, tablaVacia, icono }) => {
         <section class="molecule-panel" aria-labelledby="salida-titulo">
           <div class="molecule-panel-head"><h2 id="salida-titulo">Registrar salida</h2></div>
           <div class="molecule-panel-body">
+            ${lectura('salida')}
             <form class="molecule-filters" id="form-buscar" role="search">
               <div class="molecule-search-box">
                 <label class="molecule-search-box-label" for="salida-buscar">Placa o ticket</label>
