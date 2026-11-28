@@ -2,6 +2,8 @@
 // bloqueo de las restricciones del día y tipo, y bitácora. `evaluar` lo usa la entrada (spec 007).
 const { withTransaction } = require('../../config/db');
 const repositorio = require('./restricciones.repository');
+const festivos = require('../festivos/festivos.service');
+const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
 const { registrarBitacora } = require('../../utils/bitacora');
 const { aLimites, meta } = require('../../utils/paginacion');
@@ -93,14 +95,20 @@ async function eliminar(id, actor) {
 
 // ---------------------------------------------------------------- HU-30
 /** RF-PYP-05 (R-06): restricción vigente hoy por tipo, o «Sin restricción hoy». */
-async function hoy(ahora = new Date()) {
+async function hoy(ahora = reloj.ahora()) {
   const { fecha, diaSemana } = enBogota(ahora);
+  // spec 016 (HU-68): en un festivo activo no hay pico y placa.
+  const festivo = await festivos.activoEn(fecha);
+  if (festivo) {
+    const sin = { carro: null, moto: null };
+    return { fecha, diaSemana, nombreDia: nombreDia(diaSemana), tipos: sin, festivo: { fecha: festivo.fecha, nombre: festivo.nombre }, mensaje: `Festivo: sin pico y placa (${festivo.nombre})` };
+  }
   const delDia = (await repositorio.activasDeDia(diaSemana)).filter((r) => vigenteEn(r, fecha));
   const tipos = {
     carro: delDia.find((r) => r.tipoVehiculo === 'carro') ?? null,
     moto: delDia.find((r) => r.tipoVehiculo === 'moto') ?? null,
   };
-  return { fecha, diaSemana, nombreDia: nombreDia(diaSemana), tipos, mensaje: tipos.carro || tipos.moto ? null : 'Sin restricción hoy' };
+  return { fecha, diaSemana, nombreDia: nombreDia(diaSemana), tipos, festivo: null, mensaje: tipos.carro || tipos.moto ? null : 'Sin restricción hoy' };
 }
 
 /**
@@ -109,9 +117,12 @@ async function hoy(ahora = new Date()) {
  */
 async function evaluar({ placa, tipo, fechaHora = new Date() }, { conexion } = {}) {
   const momento = { placa, ...enBogota(fechaHora) };
+  // spec 016 (HU-68): un festivo activo levanta la restricción ese día.
+  const festivo = await festivos.activoEn(momento.fecha, { conexion });
+  if (festivo) return { restringido: false, motivo: null, restriccion: null, festivo };
   const candidatas = await repositorio.activasDeDia(momento.diaSemana, { conexion });
   const restriccion = candidatas.find((r) => r.tipoVehiculo === tipo && restringe(r, momento)) ?? null;
-  return { restringido: Boolean(restriccion), motivo: restriccion ? motivo(restriccion) : null, restriccion };
+  return { restringido: Boolean(restriccion), motivo: restriccion ? motivo(restriccion) : null, restriccion, festivo: null };
 }
 
 module.exports = { listar, crear, actualizar, eliminar, hoy, evaluar };

@@ -36,6 +36,16 @@ function script(lineas) {
 
 /** Pruebas comunes: status, sobre { ok } y code de error esperado. */
 function pruebas(caso) {
+  // Varios estados posibles (spec 016: la API externa Nager.Date puede no responder): 200 o 502/503/504.
+  if (Array.isArray(caso.status)) {
+    const lineas = [
+      `pm.test('HTTP uno de ${caso.status.join(", ")}', () => pm.expect(pm.response.code).to.be.oneOf(${JSON.stringify(caso.status)}));`,
+      'const cuerpo = pm.response.json();',
+      "pm.test('sobre ok según el estado', () => pm.expect(cuerpo.ok).to.eql(pm.response.code < 400));",
+      ...(caso.pruebas ?? []),
+    ];
+    return script(lineas.join('\n'));
+  }
   const lineas = [
     `pm.test('HTTP ${caso.status}', () => pm.response.to.have.status(${caso.status}));`,
   ];

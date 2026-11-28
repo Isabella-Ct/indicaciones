@@ -3,6 +3,7 @@
 // Los listados en JSON se paginan; al exportar se incluyen todas las filas hasta 10.000.
 const repositorio = require('./reportes.repository');
 const restriccionesRepositorio = require('../restricciones/restricciones.repository');
+const festivos = require('../festivos/festivos.service');
 const reloj = require('../../utils/reloj');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { enBogota, nombreDia } = require('../../utils/fechas');
@@ -122,7 +123,9 @@ const fechaDe = (filtros) => filtros.fecha ?? enBogota(reloj.ahora()).fecha;
 async function restringidos(filtros) {
   const fecha = fechaDe(filtros);
   const diaSemana = enBogota(new Date(`${fecha}T12:00:00-05:00`)).diaSemana;
-  const delDia = (await restriccionesRepositorio.activasDeDia(diaSemana)).filter((r) => vigenteEn(r, fecha));
+  // spec 016 (HU-68): en un festivo activo nadie está restringido.
+  const festivo = await festivos.activoEn(fecha);
+  const delDia = festivo ? [] : (await restriccionesRepositorio.activasDeDia(diaSemana)).filter((r) => vigenteEn(r, fecha));
   const filas = [];
   for (const v of await repositorio.vehiculosActivos()) {
     const r = delDia.find((x) => x.tipoVehiculo === v.tipo && x.digitos.includes(digitoEvaluado(v.placa, x.posicionDigito)));
@@ -130,11 +133,11 @@ async function restringidos(filtros) {
   }
   const rechazos = (await repositorio.rechazos(rango({ desde: fecha, hasta: fecha }))).map((x) => ({ hora: hora(x.fecha), placa: x.placa, tipo: x.tipo, puerta: x.puerta, motivo: x.motivo }));
   return {
-    titulo: `Vehículos restringidos el ${nombreDia(diaSemana)} ${fecha}`,
+    titulo: `Vehículos restringidos el ${nombreDia(diaSemana)} ${fecha}${festivo ? ` (festivo: ${festivo.nombre})` : ''}`,
     periodo: { desde: fecha, hasta: fecha },
     columnas: [col('placa', 'Placa'), col('tipo', 'Tipo'), col('propietario', 'Propietario'), col('franja', 'Franja'), col('restriccion', 'Restricción')],
     filas,
-    resumen: { total: filas.length, rechazados: rechazos.length },
+    resumen: { total: filas.length, rechazados: rechazos.length, festivo: festivo ? festivo.nombre : null },
     rechazos,
   };
 }

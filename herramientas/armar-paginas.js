@@ -26,6 +26,7 @@ const MENU = [
   ['usuarios', 'Usuarios', '/usuarios.html'],
   ['parqueaderos', 'Parqueaderos', '/parqueaderos.html'],
   ['pico-placa', 'Pico y placa', '/pico-placa.html'],
+  ['festivos', 'Festivos', '/festivos.html'],
   ['tarifas', 'Tarifas', '/tarifas.html'],
   ['planes', 'Planes', '/planes.html'],
   ['descuentos', 'Descuentos', '/descuentos.html'],
@@ -487,4 +488,5 @@ require('./paginas-012.js')({ pagina, tablaVacia, icono });
 require('./paginas-013.js')({ pagina, tablaVacia, icono });
 require('./paginas-014.js')({ pagina, tablaVacia, icono });
 require('./paginas-015.js')({ pagina, tablaVacia, icono });
+require('./paginas-016.js')({ pagina, tablaVacia, icono });
 console.log('Páginas escritas en', destino);

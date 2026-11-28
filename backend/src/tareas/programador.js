@@ -3,13 +3,16 @@
 //   Bogotá con setTimeout encadenado;
 // - spec 012 (research R-07): control de reservas (RF-RES-08, RF-RES-09), al iniciar y cada minuto;
 // - spec 014 (research R-04, R-06): alertas de permanencia larga y reintentos del correo (RF-MON-04, RF-MON-07) cada
-//   minuto, y el aviso de membresías por vencer (RF-MON-06) en el proceso diario.
+//   minuto, y el aviso de membresías por vencer (RF-MON-06) en el proceso diario;
+// - spec 016 (research R-06): sincronización de festivos con Nager.Date del año actual (y del siguiente desde
+//   diciembre) si aún no los tiene, al iniciar y en el proceso diario. Si la API externa falla, se reintenta al día siguiente.
 // No se programan con NODE_ENV=test: las pruebas llaman directamente a membresias.vencer(hoy) y reservas.controlar(ahora).
 const env = require('../config/env');
 const membresias = require('../modules/membresias/membresias.service');
 const reservas = require('../modules/reservas/reservas.service');
 const alertas = require('../modules/alertas/alertas.service');
 const notificaciones = require('../modules/notificaciones/notificaciones.service');
+const festivos = require('../modules/festivos/festivos.service');
 
 const CADA_MINUTO = 60 * 1000;
 
@@ -35,6 +38,18 @@ async function vencerMembresias() {
   }
 }
 
+/** Festivos del año (HU-67): si Nager.Date no responde, quedan los guardados y se intenta de nuevo mañana. */
+async function asegurarFestivos() {
+  for (const anio of festivos.aniosPorAsegurar()) {
+    try {
+      const resultado = await festivos.asegurarAnio(anio);
+      if (resultado) console.log(`Festivos ${anio}: ${resultado.agregados} agregados desde Nager.Date`);
+    } catch (error) {
+      console.error(`No se pudieron sincronizar los festivos de ${anio}:`, error.message);
+    }
+  }
+}
+
 /** Una tarea del control de cada minuto: si falla, se registra y las demás siguen. */
 async function correr(nombre, tarea) {
   try {
@@ -57,6 +72,7 @@ async function controlarReservas() {
 function programarSiguiente() {
   temporizador = setTimeout(async () => {
     await vencerMembresias();
+    await asegurarFestivos();
     programarSiguiente();
   }, msHastaLaMedianoche());
   temporizador.unref();
@@ -66,6 +82,7 @@ function programarSiguiente() {
 function iniciar() {
   if (env.NODE_ENV === 'test') return;
   vencerMembresias();
+  asegurarFestivos();
   programarSiguiente();
   controlarReservas();
   intervaloReservas = setInterval(controlarReservas, CADA_MINUTO);

@@ -52,6 +52,9 @@ const esquema = z
       .optional()
       .transform((v) => v || (process.env.NODE_ENV === 'production' ? '' : 'parko-desarrollo-clave-placas')),
     LECTURA_UMBRAL_CONFIANZA: z.coerce.number().min(0).max(100).default(85),
+    // Festivos (spec 016): API externa Nager.Date y espera máxima de su respuesta.
+    NAGER_URL: z.string().url('NAGER_URL debe ser una URL').default('https://date.nager.at/api/v3'),
+    NAGER_TIEMPO_ESPERA_MS: z.coerce.number().int().min(500).max(30000).default(5000),
   })
   .refine((e) => e.NODE_ENV !== 'test' || e.DB_NAME.endsWith('_test'), {
     message: 'Con NODE_ENV=test, DB_NAME debe terminar en _test (protege la base de desarrollo)',

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Sistema de Gestión de Parqueadero (Parking Lot ABC) · esquema v2.2.0
+-- Sistema de Gestión de Parqueadero (Parking Lot ABC) · esquema v2.3.0
 -- Fuente: SRS v2.0 §6.1 (modelo lógico) + tablas [Propuesta] de
 -- specs/001-roles-permisos/research.md R-09. Cambios: database/CAMBIOS.md
 -- MySQL 8 · InnoDB · utf8mb4_0900_ai_ci · hora America/Bogota (-05:00)
@@ -287,6 +287,21 @@ CREATE TABLE restriccion_placa (
   CONSTRAINT ck_restriccion_horas CHECK (hora_fin > hora_inicio),
   CONSTRAINT ck_restriccion_vigencia CHECK (vigente_hasta IS NULL OR vigente_hasta >= vigente_desde)
 ) ENGINE=InnoDB;
+
+-- [Propuesta] spec 016 (research R-03; TBD-03): días sin pico y placa. Los nacionales vienen de la API externa
+-- Nager.Date (fuente 'nager'); el Administrador agrega días locales ('manual') y activa o desactiva cualquiera.
+CREATE TABLE festivo (
+  id_festivo INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  fecha      DATE         NOT NULL,
+  nombre     VARCHAR(80)  NOT NULL,
+  fuente     ENUM('nager','manual') NOT NULL,
+  estado     ENUM('activo','inactivo') NOT NULL DEFAULT 'activo',
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id_festivo),
+  UNIQUE KEY uq_festivo_fecha (fecha)
+) ENGINE=InnoDB;
+
 
 -- ---------------------------------------------------------------------
 -- 4.7 Control de ingreso y salida (spec 007)
