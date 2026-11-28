@@ -38,10 +38,10 @@
 
 ## Fase 7: Pulido
 
-- [ ] T013 Carpeta Postman `casos/016-festivos-pico-placa.js`; `npm run test:api` en verde dos veces seguidas
-- [ ] T014 [P] `README.md` (endpoints, variables, esquema 2.3.0 y pantalla)
-- [ ] T015 Cobertura del service ≥ 80 %, lint, `herramientas/verificar-front.js`, revisión de que no queden textos en inglés y prueba manual en escritorio y a 375 px
-- [ ] T016 Verificar que cada escenario HU-67..HU-69 tenga su prueba y su caso Postman y marcar `[X]`
+- [X] T013 Carpeta Postman `casos/016-festivos-pico-placa.js`; `npm run test:api` en verde dos veces seguidas
+- [X] T014 [P] `README.md` (endpoints, variables, esquema 2.3.0 y pantalla)
+- [X] T015 Cobertura del service ≥ 80 %, lint, `herramientas/verificar-front.js`, revisión de que no queden textos en inglés y prueba manual en escritorio y a 375 px (cobertura 99 %, lint y verificar-front en verde; la prueba manual en el navegador queda a cargo de la usuaria)
+- [X] T016 Verificar que cada escenario HU-67..HU-69 tenga su prueba y su caso Postman y marcar `[X]`
 
 ## Dependencias
 

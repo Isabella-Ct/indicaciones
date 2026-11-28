@@ -17328,6 +17328,730 @@
           }
         }
       ]
+    },
+    {
+      "name": "016 Festivos y pico y placa",
+      "description": "Propuesta (TBD-03) — HU-67..HU-69. API externa Nager.Date. Ejecutar con la BD sembrada.",
+      "item": [
+        {
+          "name": "HU-69 GET /festivos?anio=2027 — 200 por fecha con origen y estado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('año en meta', () => pm.expect(cuerpo.meta).to.include({ anio: 2027, page: 1, limit: 50 }));",
+                  "pm.test('festivos de 2027', () => pm.expect(cuerpo.data.length).to.be.above(0));",
+                  "pm.test('Año Nuevo primero', () => pm.expect(cuerpo.data[0]).to.include({ fecha: '2027-01-01', nombre: 'Año Nuevo', diaSemana: 'viernes' }));",
+                  "pm.test('ordenados por fecha', () => { const f = cuerpo.data.map((x) => x.fecha); pm.expect(f).to.eql([...f].sort()); });",
+                  "pm.test('origen y estado', () => cuerpo.data.forEach((x) => { pm.expect(['nager', 'manual']).to.include(x.fuente); pm.expect(['activo', 'inactivo']).to.include(x.estado); }));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos?anio=2027&limit=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos"
+              ],
+              "query": [
+                {
+                  "key": "anio",
+                  "value": "2027"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-69 GET /festivos?anio=1990 — 422 año fuera de rango",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code VALIDACION', () => pm.expect(cuerpo.error.code).to.eql('VALIDACION'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos?anio=1990",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos"
+              ],
+              "query": [
+                {
+                  "key": "anio",
+                  "value": "1990"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-69 GET /festivos — 401 sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-69 POST /festivos — 201 manual y activo",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const anio = 2050 + Math.floor(Math.random() * 46);",
+                  "const mes = String(1 + Math.floor(Math.random() * 12)).padStart(2, '0');",
+                  "const dia = String(1 + Math.floor(Math.random() * 28)).padStart(2, '0');",
+                  "pm.collectionVariables.set('fechaFestivo', anio + '-' + mes + '-' + dia);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('manual y activo', () => pm.expect(cuerpo.data).to.include({ fecha: pm.collectionVariables.get('fechaFestivo'), nombre: 'Día cívico Postman', fuente: 'manual', estado: 'activo' }));",
+                  "pm.test('con el día de la semana', () => pm.expect(cuerpo.data.diaSemana).to.be.a('string'));",
+                  "pm.collectionVariables.set('idFestivo', cuerpo.data.idFestivo);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"{{fechaFestivo}}\",\n  \"nombre\": \"Día cívico Postman\"\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-69 POST /festivos — 409 fecha repetida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code FESTIVO_DUPLICADO', () => pm.expect(cuerpo.error.code).to.eql('FESTIVO_DUPLICADO'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"{{fechaFestivo}}\",\n  \"nombre\": \"Otro nombre\"\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-69 POST /festivos — 422 fecha que no existe y nombre corto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code VALIDACION', () => pm.expect(cuerpo.error.code).to.eql('VALIDACION'));",
+                  "pm.test('dos campos con error', () => pm.expect(cuerpo.error.details.map((d) => d.campo)).to.include.members(['fecha', 'nombre']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2090-02-30\",\n  \"nombre\": \"ab\"\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-69 POST /festivos — 403 Operador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2090-01-02\",\n  \"nombre\": \"Día del operador\"\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-69 PATCH /festivos/:id/estado — 200 desactivado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('inactivo', () => pm.expect(cuerpo.data).to.include({ estado: 'inactivo', fuente: 'manual' }));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos/{{idFestivo}}/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos",
+                "{{idFestivo}}",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"inactivo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-69 PATCH /festivos/:id/estado — 422 estado inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code VALIDACION', () => pm.expect(cuerpo.error.code).to.eql('VALIDACION'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos/{{idFestivo}}/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos",
+                "{{idFestivo}}",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"borrado\"\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-69 PATCH /festivos/999999/estado — 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code FESTIVO_NO_ENCONTRADO', () => pm.expect(cuerpo.error.code).to.eql('FESTIVO_NO_ENCONTRADO'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos/999999/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos",
+                "999999",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"activo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-69 PATCH /festivos/:id/estado — 403 Operador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos/{{idFestivo}}/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos",
+                "{{idFestivo}}",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"activo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-67 POST /festivos/sincronizacion — 200 (o 502/503/504 si Nager.Date no responde)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP uno de 200, 502, 503, 504', () => pm.expect(pm.response.code).to.be.oneOf([200,502,503,504]));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok según el estado', () => pm.expect(cuerpo.ok).to.eql(pm.response.code < 400));",
+                  "if (pm.response.code === 200) {",
+                  "  pm.test('conteo de la sincronización', () => pm.expect(cuerpo.data).to.have.all.keys('anio', 'recibidos', 'agregados', 'actualizados', 'sinCambios'));",
+                  "  pm.test('no duplica los de la semilla', () => pm.expect(cuerpo.data.recibidos).to.eql(cuerpo.data.agregados + cuerpo.data.actualizados + cuerpo.data.sinCambios));",
+                  "} else {",
+                  "  pm.test('error de la API externa', () => pm.expect(['FESTIVOS_RESPUESTA_INVALIDA', 'FESTIVOS_NO_DISPONIBLE', 'FESTIVOS_TIEMPO_AGOTADO']).to.include(cuerpo.error.code));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos/sincronizacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos",
+                "sincronizacion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anio\": 2027\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-67 POST /festivos/sincronizacion — 422 año 1999",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code VALIDACION', () => pm.expect(cuerpo.error.code).to.eql('VALIDACION'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos/sincronizacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos",
+                "sincronizacion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anio\": 1999\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-67 POST /festivos/sincronizacion — 403 Operador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/festivos/sincronizacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "festivos",
+                "sincronizacion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anio\": 2027\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-68 GET /restricciones-placa/hoy — 200 con el festivo de hoy (o null)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('trae el campo festivo', () => pm.expect(cuerpo.data).to.have.property('festivo'));",
+                  "if (cuerpo.data.festivo) pm.test('mensaje de festivo', () => pm.expect(cuerpo.data.mensaje).to.eql('Festivo: sin pico y placa (' + cuerpo.data.festivo.nombre + ')'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/restricciones-placa/hoy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "restricciones-placa",
+                "hoy"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }
