@@ -13,6 +13,7 @@
     />
     <link rel="stylesheet" href="/css/estilos.css" />
     <script type="module" src="/js/views/rol-detalle.view.js"></script>
+    <script type="module" src="/js/views/campanas.view.js"></script>
   </head>
   <body>
     <div class="template-app-layout hidden" id="app">
@@ -28,6 +29,31 @@
           <div class="molecule-shift">
             <div>Fecha<strong id="marco-fecha">—</strong></div>
             <div>Hora<strong id="marco-hora">—</strong></div>
+          </div>
+          <!-- organism-notification-bell (spec 014): alertas del Administrador y notificaciones de cada usuario -->
+          <div class="organism-notification-bell hidden" id="campana-alertas">
+            <button class="organism-notification-bell-button" id="campana-alertas-boton" type="button" aria-expanded="false" aria-controls="campana-alertas-panel" aria-label="Alertas">
+              <svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-alert"></use></svg>
+              <span class="organism-notification-bell-count hidden js-contador" aria-hidden="true"></span>
+            </button>
+            <div class="organism-notification-bell-panel hidden" id="campana-alertas-panel" role="region" aria-label="Alertas">
+              <div class="organism-notification-bell-head"><span>Alertas</span></div>
+              <ul class="organism-notification-bell-list js-lista"></ul>
+              <p class="organism-notification-bell-empty hidden js-vacio">Nada por leer.</p>
+              <a class="organism-notification-bell-all" href="/alertas.html">Ver todas</a>
+            </div>
+          </div>
+          <div class="organism-notification-bell hidden" id="campana-notificaciones">
+            <button class="organism-notification-bell-button" id="campana-notificaciones-boton" type="button" aria-expanded="false" aria-controls="campana-notificaciones-panel" aria-label="Notificaciones">
+              <svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-bell"></use></svg>
+              <span class="organism-notification-bell-count hidden js-contador" aria-hidden="true"></span>
+            </button>
+            <div class="organism-notification-bell-panel hidden" id="campana-notificaciones-panel" role="region" aria-label="Notificaciones">
+              <div class="organism-notification-bell-head"><span>Notificaciones</span></div>
+              <ul class="organism-notification-bell-list js-lista"></ul>
+              <p class="organism-notification-bell-empty hidden js-vacio">Nada por leer.</p>
+              <a class="organism-notification-bell-all" href="/notificaciones.html">Ver todas</a>
+            </div>
           </div>
           <div class="molecule-user-menu" id="menu-usuario">
             <button
@@ -141,6 +167,12 @@
             </li>
             <li class="hidden">
               <a class="organism-navbar-item" data-id="permisos" href="/permisos.html">Permisos</a>
+            </li>
+            <li class="hidden">
+              <a class="organism-navbar-item" data-id="alertas" href="/alertas.html">Alertas</a>
+            </li>
+            <li class="hidden">
+              <a class="organism-navbar-item" data-id="notificaciones" href="/notificaciones.html">Notificaciones</a>
             </li>
             <li class="hidden">
               <a class="organism-navbar-item" data-id="mi-perfil" href="/mi-perfil.html">Mi perfil</a>
@@ -257,6 +289,17 @@
         </div>
       </footer>
     </div>
+
+    <!-- Elemento de las campanas del encabezado (spec 014; lo copia organismos/campana.js) -->
+    <template id="tpl-campana-item">
+      <li>
+        <button class="organism-notification-bell-item" type="button">
+          <strong class="js-titulo"></strong>
+          <span class="organism-notification-bell-item-text js-texto"></span>
+          <small class="js-fecha"></small>
+        </button>
+      </li>
+    </template>
 
     <!-- Diálogo de confirmación (constitución §V: <dialog>) -->
     <dialog class="organism-modal organism-modal--sm" id="dialogo-confirmar" aria-labelledby="confirmar-titulo">

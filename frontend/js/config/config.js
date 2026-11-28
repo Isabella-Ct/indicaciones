@@ -43,6 +43,9 @@ export const MENU = [
   { id: 'descuentos', texto: 'Descuentos', href: '/descuentos.html', permiso: 'descuentos.ver', grupo: 'Configuración' },
   { id: 'roles', texto: 'Roles', href: '/roles.html', permiso: 'roles.ver', grupo: 'Configuración' },
   { id: 'permisos', texto: 'Permisos', href: '/permisos.html', permiso: 'roles.ver', grupo: 'Configuración' },
+  // spec 014: bandeja de alertas del Administrador y de notificaciones de cada usuario (también en las campanas).
+  { id: 'alertas', texto: 'Alertas', href: '/alertas.html', permiso: 'alertas.ver' },
+  { id: 'notificaciones', texto: 'Notificaciones', href: '/notificaciones.html', permiso: 'notificaciones.ver' },
   { id: 'mi-perfil', texto: 'Mi perfil', href: '/mi-perfil.html', permiso: 'perfil.ver' },
 ];
 

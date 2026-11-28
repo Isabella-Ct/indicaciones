@@ -6,12 +6,13 @@ const repositorio = require('./membresias.repository');
 const planesRepositorio = require('../planes/planes.repository');
 const vehiculosRepositorio = require('../vehiculos/vehiculos.repository');
 const facturas = require('../facturas/facturas.service');
+const notificaciones = require('../notificaciones/notificaciones.service');
 const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
 const { registrarBitacora } = require('../../utils/bitacora');
 const { aLimites, meta } = require('../../utils/paginacion');
-const { enBogota } = require('../../utils/fechas');
-const { finDe, periodoRenovacion, diasRestantes, avisoRenovacion, fechaColombiana } = require('./membresias.reglas');
+const { enBogota, sumarDias } = require('../../utils/fechas');
+const { finDe, periodoRenovacion, diasRestantes, avisoRenovacion, fechaColombiana, DIAS_AVISO } = require('./membresias.reglas');
 
 const NO_ENCONTRADA = () => errores.noEncontrado('Membresía no encontrada.', 'MEMBRESIA_NO_ENCONTRADA');
 const PLAN_INACTIVO = () => errores.conflicto('El plan está inactivo: no admite suscripciones ni renovaciones.', 'PLAN_INACTIVO');
@@ -42,6 +43,9 @@ async function planActivo(conexion, idPlan, { comoCampo }) {
   if (plan.estado !== 'activo') throw PLAN_INACTIVO();
   return plan;
 }
+
+/** Spec 014 (RF-MON-06): la factura del plan llega al cliente en PDF; si el envío falla, el cobro queda igual. */
+const emitirFactura = (idFactura, actor) => facturas.emitir({ idFactura }, actor).catch(() => null);
 
 // ---------------------------------------------------------------- HU-46
 /** RF-MEM-03..05, RN-23, RN-24: suscribe un vehículo con propietario a un plan activo de su tipo, con el pago. */
@@ -81,6 +85,7 @@ async function suscribir({ idVehiculo, idPlan, pago }, actor) {
   } catch (error) {
     traducirDuplicado(error);
   }
+  await emitirFactura(resultado.idFactura, actor);
   const membresia = publica(await repositorio.obtenerPorId(resultado.idMembresia));
   return { membresia, factura: await facturas.obtener(resultado.idFactura) };
 }
@@ -127,6 +132,7 @@ async function renovar(id, { pago }, actor) {
   } catch (error) {
     traducirDuplicado(error);
   }
+  await emitirFactura(resultado.idFactura, actor);
   return {
     membresia: publica(await repositorio.obtenerPorId(id)),
     periodo: resultado.periodo,
@@ -177,4 +183,29 @@ async function mias(actor) {
   return { membresias, planesDisponibles: tieneActiva ? [] : await planesRepositorio.activos() };
 }
 
-module.exports = { suscribir, renovar, cancelar, vencer, listar, mias, hoy };
+/**
+ * Spec 014 (RF-MON-06, HU-61 E2): aviso de renovación a las activas con 5 días restantes (fin = hoy + 4), una vez por
+ * membresía y día (el proceso diario puede correr de nuevo al reiniciar el servidor). Devuelve cuántas avisó.
+ */
+async function avisarVencimientos(dia = hoy()) {
+  const fin = sumarDias(dia, DIAS_AVISO - 1);
+  const avisos = [];
+  for (const m of await repositorio.activasQueTerminan(fin)) {
+    const titulo = `Membresía de ${m.vehiculo.placa} vence el ${fechaColombiana(m.fechaFin)}`;
+    const aviso = await withTransaction(async (conexion) => {
+      // El título identifica la membresía y su fecha de fin: si ya existe, ya se avisó (aunque el servidor se reinicie).
+      if (await notificaciones.yaAvisado(conexion, { idUsuario: m.cliente.idUsuario, tipo: 'membresia', titulo, desde: new Date(0) })) return null;
+      return notificaciones.crear(conexion, {
+        idUsuario: m.cliente.idUsuario,
+        tipo: 'membresia',
+        titulo,
+        mensaje: `Su plan «${m.plan.nombre}» para ${m.vehiculo.placa} vence el ${fechaColombiana(m.fechaFin)} (quedan ${DIAS_AVISO} días). Renuévelo en Mi membresía o en la caseta para no pagar por evento.`,
+      });
+    });
+    if (aviso) avisos.push(aviso);
+  }
+  await notificaciones.enviar(avisos);
+  return avisos.length;
+}
+
+module.exports = { avisarVencimientos, suscribir, renovar, cancelar, vencer, listar, mias, hoy };

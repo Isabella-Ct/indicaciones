@@ -45,6 +45,13 @@ const esquema = z
     // Reservas (spec 012, TBD-07): anticipación máxima en días y minutos de espera antes de vencer.
     RESERVA_ANTICIPACION_DIAS: z.coerce.number().int().min(1).max(60).default(7),
     RESERVA_MINUTOS_ESPERA: z.coerce.number().int().min(5).max(240).default(30),
+    // Monitoreo (spec 014): clave del servicio de reconocimiento de placas (RF-MON-01) y umbral de confianza (RN-29).
+    // En producción la clave es obligatoria para usar POST /lecturas-placa; vacía, el endpoint responde 401.
+    CLAVE_INTEGRACION_PLACAS: z
+      .string()
+      .optional()
+      .transform((v) => v || (process.env.NODE_ENV === 'production' ? '' : 'parko-desarrollo-clave-placas')),
+    LECTURA_UMBRAL_CONFIANZA: z.coerce.number().min(0).max(100).default(85),
   })
   .refine((e) => e.NODE_ENV !== 'test' || e.DB_NAME.endsWith('_test'), {
     message: 'Con NODE_ENV=test, DB_NAME debe terminar en _test (protege la base de desarrollo)',

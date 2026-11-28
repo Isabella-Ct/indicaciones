@@ -30,6 +30,8 @@ const MENU = [
   ['descuentos', 'Descuentos', '/descuentos.html'],
   ['roles', 'Roles', '/roles.html'],
   ['permisos', 'Permisos', '/permisos.html'],
+  ['alertas', 'Alertas', '/alertas.html'],
+  ['notificaciones', 'Notificaciones', '/notificaciones.html'],
   ['mi-perfil', 'Mi perfil', '/mi-perfil.html'],
 ];
 
@@ -54,6 +56,7 @@ function pagina({ archivo, titulo, vista, activo, contenido, extra = '' }) {
     />
     <link rel="stylesheet" href="/css/estilos.css" />
     <script type="module" src="/js/views/${vista}"></script>
+    <script type="module" src="/js/views/campanas.view.js"></script>
   </head>
   <body>
     <div class="template-app-layout hidden" id="app">
@@ -69,6 +72,31 @@ function pagina({ archivo, titulo, vista, activo, contenido, extra = '' }) {
           <div class="molecule-shift">
             <div>Fecha<strong id="marco-fecha">—</strong></div>
             <div>Hora<strong id="marco-hora">—</strong></div>
+          </div>
+          <!-- organism-notification-bell (spec 014): alertas del Administrador y notificaciones de cada usuario -->
+          <div class="organism-notification-bell hidden" id="campana-alertas">
+            <button class="organism-notification-bell-button" id="campana-alertas-boton" type="button" aria-expanded="false" aria-controls="campana-alertas-panel" aria-label="Alertas">
+              ${icono('i-alert')}
+              <span class="organism-notification-bell-count hidden js-contador" aria-hidden="true"></span>
+            </button>
+            <div class="organism-notification-bell-panel hidden" id="campana-alertas-panel" role="region" aria-label="Alertas">
+              <div class="organism-notification-bell-head"><span>Alertas</span></div>
+              <ul class="organism-notification-bell-list js-lista"></ul>
+              <p class="organism-notification-bell-empty hidden js-vacio">Nada por leer.</p>
+              <a class="organism-notification-bell-all" href="/alertas.html">Ver todas</a>
+            </div>
+          </div>
+          <div class="organism-notification-bell hidden" id="campana-notificaciones">
+            <button class="organism-notification-bell-button" id="campana-notificaciones-boton" type="button" aria-expanded="false" aria-controls="campana-notificaciones-panel" aria-label="Notificaciones">
+              ${icono('i-bell')}
+              <span class="organism-notification-bell-count hidden js-contador" aria-hidden="true"></span>
+            </button>
+            <div class="organism-notification-bell-panel hidden" id="campana-notificaciones-panel" role="region" aria-label="Notificaciones">
+              <div class="organism-notification-bell-head"><span>Notificaciones</span></div>
+              <ul class="organism-notification-bell-list js-lista"></ul>
+              <p class="organism-notification-bell-empty hidden js-vacio">Nada por leer.</p>
+              <a class="organism-notification-bell-all" href="/notificaciones.html">Ver todas</a>
+            </div>
           </div>
           <div class="molecule-user-menu" id="menu-usuario">
             <button
@@ -146,6 +174,17 @@ ${contenido}
         </div>
       </footer>
     </div>
+
+    <!-- Elemento de las campanas del encabezado (spec 014; lo copia organismos/campana.js) -->
+    <template id="tpl-campana-item">
+      <li>
+        <button class="organism-notification-bell-item" type="button">
+          <strong class="js-titulo"></strong>
+          <span class="organism-notification-bell-item-text js-texto"></span>
+          <small class="js-fecha"></small>
+        </button>
+      </li>
+    </template>
 
     <!-- Diálogo de confirmación (constitución §V: <dialog>) -->
     <dialog class="organism-modal organism-modal--sm" id="dialogo-confirmar" aria-labelledby="confirmar-titulo">
@@ -444,4 +483,5 @@ require('./paginas-010.js')({ pagina, tablaVacia, icono });
 require('./paginas-011.js')({ pagina, tablaVacia, icono });
 require('./paginas-012.js')({ pagina, tablaVacia, icono });
 require('./paginas-013.js')({ pagina, tablaVacia, icono });
+require('./paginas-014.js')({ pagina, tablaVacia, icono });
 console.log('Páginas escritas en', destino);

@@ -8,6 +8,8 @@ const celdasRepositorio = require('../celdas/celdas.repository');
 const celdas = require('../celdas/celdas.service');
 const restricciones = require('../restricciones/restricciones.service');
 const reservas = require('../reservas/reservas.service');
+const lecturas = require('../lecturas/lecturas.service');
+const alertas = require('../alertas/alertas.service');
 const reloj = require('../../utils/reloj');
 const { AppError, errores } = require('../../utils/errores');
 const { registrarBitacora } = require('../../utils/bitacora');
@@ -67,9 +69,14 @@ async function registrarEntrada(datos, actor) {
   let rechazo = null;
   let idMovimiento;
   let reserva = null;
+  let ocupacion = null;
   try {
     idMovimiento = await withTransaction(async (conexion) => {
       const puerta = await puertaPara('entrada', datos.idPuerta, conexion);
+      // Spec 014 (RF-MON-02, RF-MON-03): la lectura de placa de esta puerta que el operador usa.
+      const lectura = datos.idLectura
+        ? await lecturas.paraMovimiento(conexion, { idLectura: datos.idLectura, idPuerta: puerta.idPuerta, placa, confirmar: datos.confirmarLectura })
+        : null;
 
       let vehiculo = await vehiculos.obtenerPorPlaca(placa, { conexion, bloquear: true });
       if (!vehiculo && !datos.tipo) {
@@ -132,16 +139,26 @@ async function registrarEntrada(datos, actor) {
       await repositorio.insertarTicket(id, codigo, ahora, { conexion });
       await bitacora(conexion, actor, 'registrar_entrada', 'movimiento', id, { placa, idCelda, idPuerta: puerta.idPuerta, ticket: codigo, reserva: reserva?.codigo });
       if (reserva) await reservas.cumplir(conexion, reserva, id, actor);
+      if (lectura) await lecturas.confirmar(conexion, lectura, id);
+      ocupacion = { idParqueadero: puerta.idParqueadero, tipo };
       return id;
     });
   } catch (error) {
-    if (rechazo) await repositorio.insertarRechazo(rechazo);
+    if (rechazo) {
+      await repositorio.insertarRechazo(rechazo);
+      // Spec 014 (RF-MON-04): alerta al Administrador por cada rechazo de pico y placa.
+      await withTransaction((conexion) =>
+        alertas.crear(conexion, { tipo: 'pico_y_placa', mensaje: `Entrada rechazada por pico y placa: ${placa} (${rechazo.motivo})`, referencia: `rechazo:${placa}` })
+      );
+    }
     if (error.code === 'ER_DUP_ENTRY') {
       // Carrera: otra entrada de la misma placa ganó (uq_movimiento_abierto o uq_vehiculo_placa).
       throw errores.conflicto('El vehículo ya se encuentra dentro', 'VEHICULO_DENTRO');
     }
     throw error;
   }
+  // Spec 014 (RF-MON-04): ocupación del tipo mayor al 90 % (después del commit; si falla, la entrada queda igual).
+  await alertas.revisarOcupacion(ocupacion).catch(() => {});
   const movimiento = publico(await repositorio.obtenerPorId(idMovimiento), ahora);
   // Spec 012: la reserva cumplida con esta entrada (aviso en la caseta).
   return { ...movimiento, reserva: reserva ? { idReserva: reserva.idReserva, codigo: reserva.codigo } : null };
@@ -149,7 +166,7 @@ async function registrarEntrada(datos, actor) {
 
 // ---------------------------------------------------------------- HU-33
 /** RF-MOV-09..12 (research R-06). */
-async function registrarSalida(id, { idPuerta, ticketExtraviado }, actor) {
+async function registrarSalida(id, { idPuerta, ticketExtraviado, idLectura, confirmarLectura }, actor) {
   const ahora = reloj.ahora();
   await withTransaction(async (conexion) => {
     const movimiento = await repositorio.obtenerPorId(id, { conexion, bloquear: true });
@@ -158,10 +175,15 @@ async function registrarSalida(id, { idPuerta, ticketExtraviado }, actor) {
     if (puerta.idParqueadero !== movimiento.parqueadero.idParqueadero) {
       throw errores.conflicto(`La puerta «${puerta.nombre}» es de otro parqueadero.`, 'PUERTA_NO_VALIDA');
     }
+    // Spec 014: la lectura de placa de la puerta de salida (debe ser del vehículo o estar confirmada).
+    const lectura = idLectura
+      ? await lecturas.paraMovimiento(conexion, { idLectura, idPuerta: puerta.idPuerta, placa: movimiento.vehiculo.placa, confirmar: confirmarLectura })
+      : null;
     const minutos = minutosEstadia(movimiento._entrada, ahora);
     await repositorio.cerrar(id, { idPuerta, salida: ahora, minutos, idOperador: actor.idUsuario, ticketExtraviado }, { conexion });
     await celdas.liberar(conexion, movimiento.celda.idCelda);
     await bitacora(conexion, actor, 'registrar_salida', 'movimiento', id, { idPuerta, minutosEstadia: minutos, ticketExtraviado });
+    if (lectura) await lecturas.confirmar(conexion, lectura, id);
   });
   // Spec 009: la salida devuelve la liquidación (RF-MOV-11, RF-FAC-01). Si no hay tarifa vigente, la salida
   // queda registrada igual y la liquidación queda pendiente (con alerta al Administrador).

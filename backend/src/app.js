@@ -52,6 +52,10 @@ function rutasProtegidas() {
     { ruta: '/reservas', router: require('./modules/reservas/reservas.routes') },
     // spec 013-incidencias
     { ruta: '/incidencias', router: require('./modules/incidencias/incidencias.routes') },
+    // spec 014-monitoreo-alertas (POST /lecturas-placa usa la clave de integración: ver arriba)
+    { ruta: '/lecturas-placa', router: require('./modules/lecturas/lecturas.routes').lecturasRouter },
+    { ruta: '/alertas', router: require('./modules/alertas/alertas.routes') },
+    { ruta: '/notificaciones', router: require('./modules/notificaciones/notificaciones.routes') },
   ];
 }
 
@@ -97,6 +101,8 @@ function crearApp() {
   api.use('/auth', authRoutes);
   api.use('/disponibilidad', require('./modules/disponibilidad/disponibilidad.routes'));
   api.use('/tarifas', require('./modules/tarifas/tarifas.routes').tarifasPublicasRouter);
+  // Servicio de reconocimiento de placas: clave de integración, no sesión (spec 014, RF-MON-01).
+  api.use('/lecturas-placa', require('./modules/lecturas/lecturas.routes').lecturasIntegracionRouter);
   // Protegidas
   for (const { ruta, router } of rutasProtegidas()) api.use(ruta, authenticate, router);
   app.use('/api/v1', api);

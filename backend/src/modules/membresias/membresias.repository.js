@@ -121,4 +121,10 @@ async function facturasDe(idsMembresia) {
   return porMembresia;
 }
 
-module.exports = { obtenerPorId, activaDelVehiculo, insertar, renovar, cancelar, vencidasPendientes, marcarVencidas, listar, delCliente, facturasDe };
+/** Spec 014 (RF-MON-06): activas que terminan en `fechaFin` ('AAAA-MM-DD'). */
+async function activasQueTerminan(fechaFin) {
+  const [filas] = await pool.query(`SELECT ${COLUMNAS} ${DESDE} WHERE m.estado = 'activa' AND m.fecha_fin = ? ORDER BY m.id_membresia`, [fechaFin]);
+  return filas.map(aMembresia);
+}
+
+module.exports = { activasQueTerminan, obtenerPorId, activaDelVehiculo, insertar, renovar, cancelar, vencidasPendientes, marcarVencidas, listar, delCliente, facturasDe };

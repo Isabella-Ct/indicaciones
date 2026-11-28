@@ -5,7 +5,7 @@ const repositorio = require('./facturas.repository');
 const liquidacionesRepositorio = require('../liquidaciones/liquidaciones.repository');
 const liquidaciones = require('../liquidaciones/liquidaciones.service');
 const { generarPdf } = require('./factura.pdf');
-const { enviarCorreo } = require('../../integrations/correo');
+const notificaciones = require('../notificaciones/notificaciones.service');
 const reloj = require('../../utils/reloj');
 const { AppError, errores } = require('../../utils/errores');
 const { registrarBitacora } = require('../../utils/bitacora');
@@ -117,20 +117,21 @@ async function emitir({ idFactura, tercero }, actor) {
   });
   const { factura, liquidacion } = await detalle(idFactura);
   let enviadaA = null;
-  if (factura._correo) {
-    const pdf = await generarPdf(factura, liquidacion);
-    const enviado = await enviarCorreo({
-      para: factura._correo,
-      asunto: `PARKO · Factura ${factura.numero}`,
-      texto: [
-        `Hola, ${factura.cliente.nombre}.`,
-        '',
-        `Adjuntamos la factura ${factura.numero} de ${factura.parqueadero?.nombre ?? 'PARKO'} por ${pesos(factura.total)}${factura.movimiento ? ` (placa ${factura.movimiento.placa})` : ''}.`,
-        '',
-        'Comprobante interno; la facturación electrónica está pendiente de envío.',
-        'PARKO · Sistema de Gestión de Parqueadero',
-      ].join('\n'),
-      adjuntos: [{ nombre: `factura-${factura.numero}.pdf`, contenido: pdf, tipo: 'application/pdf' }],
+  if (factura.cliente) {
+    // Spec 014 (RF-MON-06, RF-MON-07): notificación «factura» en la aplicación y el PDF por correo; si el correo
+    // falla, el control de cada minuto lo reintenta (sin el adjunto) y la notificación queda en la aplicación.
+    const placa = factura.movimiento?.placa ?? factura.membresia?.placa;
+    const aviso = await withTransaction((conexion) =>
+      notificaciones.crear(conexion, {
+        idUsuario: factura.cliente.idUsuario,
+        tipo: 'factura',
+        titulo: `Factura ${factura.numero}`,
+        mensaje: `Adjuntamos la factura ${factura.numero} de ${factura.parqueadero?.nombre ?? 'PARKO'} por ${pesos(factura.total)}${placa ? ` (placa ${placa})` : ''}. Comprobante interno; la facturación electrónica está pendiente de envío. También la encuentra en Mis facturas.`,
+      })
+    );
+    const pdf = factura._correo ? await generarPdf(factura, liquidacion) : null;
+    const [enviado] = await notificaciones.enviar([aviso], {
+      adjuntos: pdf ? [{ nombre: `factura-${factura.numero}.pdf`, contenido: pdf, tipo: 'application/pdf' }] : [],
     });
     if (enviado) {
       await withTransaction((conexion) => bitacora(conexion, actor, 'enviar_factura', 'factura', idFactura, { para: enmascararCorreo(factura._correo) }));
