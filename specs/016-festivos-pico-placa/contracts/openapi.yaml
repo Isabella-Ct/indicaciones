@@ -1,0 +1,80 @@
+openapi: 3.1.0
+info:
+  title: Parking Lot ABC — API v1 · 016 Festivos para el pico y placa
+  version: 1.0.0
+  description: |
+    Contrato de la spec 016 `[Propuesta]` (rúbrica: consumo de API externa; TBD-03). Sobre común { ok, data, meta, error };
+    errores y paginación como en specs/001-roles-permisos/contracts/openapi.yaml. `x-permiso`: permiso exigido.
+    La API externa es Nager.Date (GET https://date.nager.at/api/v3/PublicHolidays/{año}/CO); sus fallos se responden
+    con 502 (respuesta inválida), 503 (no disponible) o 504 (tiempo agotado).
+servers:
+  - url: http://localhost:3000/api/v1
+security:
+  - bearerAuth: []
+tags:
+  - name: Festivos
+
+paths:
+  /festivos:
+    get:
+      tags: [Festivos]
+      summary: Festivos de un año (HU-69)
+      x-permiso: restricciones.ver
+      parameters:
+        - { name: anio, in: query, schema: { type: integer, minimum: 2000, maximum: 2100 }, description: el año en curso por defecto }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }
+      responses:
+        '200': { description: Festivos por fecha, content: { application/json: { schema: { type: object, properties: { ok: { const: true }, data: { type: array, items: { $ref: '#/components/schemas/Festivo' } }, meta: { $ref: '#/components/schemas/Meta' } } } } } }
+    post:
+      tags: [Festivos]
+      summary: Agregar un día sin pico y placa (HU-69)
+      x-permiso: restricciones.crear
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [fecha, nombre], properties: { fecha: { type: string, format: date }, nombre: { type: string, minLength: 3, maxLength: 80 } } } } } }
+      responses:
+        '201': { description: Manual y activo, content: { application/json: { schema: { $ref: '#/components/schemas/RespuestaFestivo' } } } }
+        '409': { description: FESTIVO_DUPLICADO }
+        '422': { $ref: '#/components/responses/Validacion' }
+
+  /festivos/{id}/estado:
+    parameters: [{ name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }]
+    patch:
+      tags: [Festivos]
+      summary: Activar o desactivar un festivo (HU-69)
+      x-permiso: restricciones.cambiar_estado
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [estado], properties: { estado: { type: string, enum: [activo, inactivo] } } } } } }
+      responses:
+        '200': { description: Estado cambiado, content: { application/json: { schema: { $ref: '#/components/schemas/RespuestaFestivo' } } } }
+        '404': { description: FESTIVO_NO_ENCONTRADO }
+
+  /festivos/sincronizacion:
+    post:
+      tags: [Festivos]
+      summary: Sincronizar un año desde Nager.Date (HU-67)
+      x-permiso: restricciones.crear
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [anio], properties: { anio: { type: integer, minimum: 2000, maximum: 2100 } } } } } }
+      responses:
+        '200': { description: '{ anio, recibidos, agregados, actualizados, sinCambios }' }
+        '403': { description: SIN_PERMISO }
+        '422': { $ref: '#/components/responses/Validacion' }
+        '502': { description: FESTIVOS_RESPUESTA_INVALIDA }
+        '503': { description: FESTIVOS_NO_DISPONIBLE }
+        '504': { description: FESTIVOS_TIEMPO_AGOTADO }
+
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    Meta: { type: object, properties: { page: { type: integer }, limit: { type: integer }, total: { type: integer } } }
+    Festivo:
+      type: object
+      properties:
+        idFestivo: { type: integer }
+        fecha: { type: string, format: date }
+        nombre: { type: string }
+        fuente: { type: string, enum: [nager, manual] }
+        estado: { type: string, enum: [activo, inactivo] }
+        diaSemana: { type: string }
+    RespuestaFestivo: { type: object, properties: { ok: { const: true }, data: { $ref: '#/components/schemas/Festivo' } } }
+  responses:
+    Validacion: { description: Datos inválidos (422) con detalle por campo }
