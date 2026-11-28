@@ -9,6 +9,7 @@ const icono = (id) =>
   `<svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#${id}"></use></svg>`;
 
 const MENU = [
+  ['tablero', 'Tablero', '/tablero.html'],
   ['movimientos', 'Movimientos', '/movimientos.html'],
   ['facturas', 'Facturación', '/facturas.html'],
   ['caja', 'Caja', '/caja.html'],
@@ -30,6 +31,7 @@ const MENU = [
   ['descuentos', 'Descuentos', '/descuentos.html'],
   ['roles', 'Roles', '/roles.html'],
   ['permisos', 'Permisos', '/permisos.html'],
+  ['reportes', 'Reportes', '/reportes.html'],
   ['alertas', 'Alertas', '/alertas.html'],
   ['notificaciones', 'Notificaciones', '/notificaciones.html'],
   ['mi-perfil', 'Mi perfil', '/mi-perfil.html'],
@@ -484,4 +486,5 @@ require('./paginas-011.js')({ pagina, tablaVacia, icono });
 require('./paginas-012.js')({ pagina, tablaVacia, icono });
 require('./paginas-013.js')({ pagina, tablaVacia, icono });
 require('./paginas-014.js')({ pagina, tablaVacia, icono });
+require('./paginas-015.js')({ pagina, tablaVacia, icono });
 console.log('Páginas escritas en', destino);

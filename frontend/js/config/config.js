@@ -11,6 +11,8 @@ export const RUTA_CAMBIAR_CONTRASENA = '/cambiar-contrasena.html';
  * (la autorización real la hace el servidor, RNF-SEG-04). Las specs siguientes agregan los suyos.
  */
 export const MENU = [
+  // spec 015: el tablero es el Inicio de quien ve los indicadores (el Administrador); va primero.
+  { id: 'tablero', texto: 'Tablero', href: '/tablero.html', permiso: 'indicadores.ver' },
   // spec 007: la caseta es la primera pantalla del personal (entradas, salidas y vehículos dentro).
   { id: 'movimientos', texto: 'Movimientos', href: '/movimientos.html', permiso: 'movimientos.ver' },
   // spec 009: facturación y caja del personal; el Cliente ve solo sus facturas.
@@ -44,6 +46,7 @@ export const MENU = [
   { id: 'roles', texto: 'Roles', href: '/roles.html', permiso: 'roles.ver', grupo: 'Configuración' },
   { id: 'permisos', texto: 'Permisos', href: '/permisos.html', permiso: 'roles.ver', grupo: 'Configuración' },
   // spec 014: bandeja de alertas del Administrador y de notificaciones de cada usuario (también en las campanas).
+  { id: 'reportes', texto: 'Reportes', href: '/reportes.html', permiso: 'reportes.ver' },
   { id: 'alertas', texto: 'Alertas', href: '/alertas.html', permiso: 'alertas.ver' },
   { id: 'notificaciones', texto: 'Notificaciones', href: '/notificaciones.html', permiso: 'notificaciones.ver' },
   { id: 'mi-perfil', texto: 'Mi perfil', href: '/mi-perfil.html', permiso: 'perfil.ver' },

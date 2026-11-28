@@ -37,10 +37,10 @@
 
 ## Fase 7: Interfaz (Atomic Design)
 
-- [ ] T012 [P] Organismo `tabla-reporte.js`, molécula `mapa-calor.js`; servicio `reportes.service.js`
-- [ ] T013 `herramientas/paginas-015.js` + regenerar: `reportes.html`, `tablero.html`; menú «Tablero» (primero) y «Reportes»
-- [ ] T014 [US1] [US2] [US3] `views/reportes.view.js` (pestañas, filtros, generar, CSV, PDF)
-- [ ] T015 [US4] `views/tablero.view.js`
+- [X] T012 [P] Organismo `tabla-reporte.js`, molécula `mapa-calor.js`; servicio `reportes.service.js`
+- [X] T013 `herramientas/paginas-015.js` + regenerar: `reportes.html`, `tablero.html`; menú «Tablero» (primero) y «Reportes»
+- [X] T014 [US1] [US2] [US3] `views/reportes.view.js` (pestañas, filtros, generar, CSV, PDF)
+- [X] T015 [US4] `views/tablero.view.js`
 
 ## Fase 8: Pulido
 
