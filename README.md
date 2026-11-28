@@ -31,7 +31,7 @@ Se construye con **Spec-Driven Development (GitHub spec-kit)** y **Gitflow**, un
 | `012-reservas` | Reservar, cancelar, reservas del día, entrada con reserva y control cada minuto | ✅ implementada |
 | `013-incidencias` | Registro con código y evidencia, alerta al Administrador, consulta, seguimiento y cierre | ✅ implementada |
 | `014-monitoreo-alertas` | Lecturas de placa, alertas para el Administrador, notificaciones con reintentos y bandejas | ✅ implementada |
-| `015-reportes-indicadores` | reportes e indicadores | pendiente |
+| `015-reportes-indicadores` | Reportes operativos, de ocupación y financiero con CSV/PDF y tablero de indicadores | ✅ implementada |
 | `016-festivos-pico-placa` | API externa Nager.Date (festivos para pico y placa, TBD-03) | pendiente |
 
 La versión anterior (PARKO v1, trazabilidad `REQ-`) se conserva en el tag `v0.9.0-legado`.
@@ -238,6 +238,12 @@ Autenticación con `Authorization: Bearer <token>`. Listados con `?page&limit&q`
 | PATCH | `/api/v1/alertas/:id/lectura` | `alertas.editar` | HU-60 |
 | GET | `/api/v1/usuarios/me/notificaciones?leida&page&limit` (`meta.noLeidas`) | `notificaciones.ver` | HU-62 |
 | PATCH | `/api/v1/notificaciones/:id/lectura` (solo las propias) | `notificaciones.editar` | HU-62 |
+| GET | `/api/v1/reportes/usuarios` · `/vehiculos` (`formato=json|csv|pdf`, `page`, `limit`) | `reportes.ver` (+ `reportes.exportar` para archivos) | HU-63 |
+| GET | `/api/v1/reportes/entradas` · `/salidas` · `/incidencias?desde&hasta` | `reportes.ver` | HU-63 |
+| GET | `/api/v1/reportes/restringidos` · `/ocupacion-diaria?fecha` | `reportes.ver` | HU-64 |
+| GET | `/api/v1/reportes/celdas-top` · `/vehiculos-top` · `/horas-pico?desde&hasta` | `reportes.ver` | HU-64 |
+| GET | `/api/v1/reportes/ingresos?desde&hasta` (anuladas aparte) | `reportes.ver` | HU-65 |
+| GET | `/api/v1/indicadores?periodo=hoy|semana|mes|mes_anterior` | `indicadores.ver` | HU-66 |
 
 Pantallas de la 004: `celdas.html` (mapa por piso que se refresca cada 10 s; personal), `parqueaderos.html`, `parqueadero-detalle.html` (puertas), `disponibilidad.html` (Cliente) y la portada `index.html` (cupos por tipo con «Lleno», sin sesión). El paso de la celda a ocupada y a disponible con cada entrada y salida (HU-23) lo usan los movimientos de la spec 007.
 
@@ -260,6 +266,8 @@ Pantallas de la 012: `mis-reservas.html` (Cliente: reservar con fecha, hora y ce
 Pantallas de la 013: `incidencias.html` (listado con búsqueda por código o placa y filtros; «Nueva incidencia» con placa registrada u ocasional, fecha no futura, descripción y evidencia) e `incidencia.html` (detalle con la evidencia privada, historial de seguimiento, nota y cierre con solución). Cada incidencia genera una alerta de tipo «incidencia» para el Administrador (la bandeja es de la spec 014); una cerrada ya no admite cambios. La evidencia se guarda en `backend/uploads/incidencias/` (fuera de git).
 
 Pantallas de la 014: campanas de Alertas (Administrador) y Notificaciones (todos) en el encabezado de todas las páginas internas, `alertas.html` y `notificaciones.html`; en `movimientos.html`, la lectura de placa pendiente de la puerta de entrada y de salida con «Usar placa» (las dudosas piden confirmación) y «Descartar». Alertas: pico y placa, incidencia, ocupación de más del 90 % por tipo, permanencia de 24 horas, salida sin tarifa y lectura dudosa. Las entradas y salidas aceptan `idLectura` y `confirmarLectura`. Las notificaciones al cliente (reservas, membresía 5 días antes, facturas con PDF) se reintentan por correo hasta 3 veces; el control de permanencias y los reintentos corren cada minuto y el aviso de membresías cada día.
+
+Pantallas de la 015: `tablero.html` (Inicio del Administrador: ocupación actual por tipo, membresías activas, incidencias abiertas y, por periodo, entradas, salidas, estadía promedio e ingresos) y `reportes.html` (selector agrupado de los 11 reportes con su rango o fecha, resumen, tabla, tabla de calor de horas pico, detalle de anuladas o rechazos y descarga en CSV o PDF). Los reportes no cuentan movimientos ni facturas anulados y el de usuarios no incluye datos de autenticación.
 
 El contrato completo de cada spec está en `specs/NNN-*/contracts/openapi.yaml`.
 

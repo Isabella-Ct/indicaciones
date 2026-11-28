@@ -1,0 +1,120 @@
+openapi: 3.1.0
+info:
+  title: Parking Lot ABC — API v1 · 015 Reportes e indicadores
+  version: 1.0.0
+  description: |
+    Contrato de la spec 015 (SRS v2.0 Apéndice B.1 §4.15). Sobre común { ok, data, meta, error }; errores y paginación
+    como en specs/001-roles-permisos/contracts/openapi.yaml. `x-permiso`: permiso exigido (RNF-SEG-04).
+    Todos los reportes aceptan `formato=csv|pdf` (exige además reportes.exportar) y devuelven el archivo en lugar del
+    sobre JSON. Fechas 'AAAA-MM-DD' de Bogotá; `desde` y `hasta` incluidos.
+servers:
+  - url: http://localhost:3000/api/v1
+security:
+  - bearerAuth: []
+tags:
+  - name: Reportes
+  - name: Indicadores
+
+paths:
+  /reportes/usuarios:
+    get:
+      tags: [Reportes]
+      summary: Listado de usuarios sin datos de autenticación (HU-63 · RF-REP-01)
+      x-permiso: reportes.ver
+      parameters: [{ $ref: '#/components/parameters/formato' }, { $ref: '#/components/parameters/page' }, { $ref: '#/components/parameters/limit' }]
+      responses: { '200': { $ref: '#/components/responses/Reporte' }, '403': { $ref: '#/components/responses/SinPermiso' } }
+  /reportes/vehiculos:
+    get:
+      tags: [Reportes]
+      summary: Vehículos con su propietario (HU-63 · RF-REP-02)
+      x-permiso: reportes.ver
+      parameters: [{ $ref: '#/components/parameters/formato' }, { $ref: '#/components/parameters/page' }, { $ref: '#/components/parameters/limit' }]
+      responses: { '200': { $ref: '#/components/responses/Reporte' } }
+  /reportes/entradas:
+    get:
+      tags: [Reportes]
+      summary: Entradas del rango (HU-63 · RF-REP-03)
+      x-permiso: reportes.ver
+      parameters: [{ $ref: '#/components/parameters/desde' }, { $ref: '#/components/parameters/hasta' }, { $ref: '#/components/parameters/formato' }, { $ref: '#/components/parameters/page' }, { $ref: '#/components/parameters/limit' }]
+      responses: { '200': { $ref: '#/components/responses/Reporte' }, '422': { $ref: '#/components/responses/Validacion' } }
+  /reportes/salidas:
+    get:
+      tags: [Reportes]
+      summary: Salidas del rango (HU-63 · RF-REP-03)
+      x-permiso: reportes.ver
+      parameters: [{ $ref: '#/components/parameters/desde' }, { $ref: '#/components/parameters/hasta' }, { $ref: '#/components/parameters/formato' }, { $ref: '#/components/parameters/page' }, { $ref: '#/components/parameters/limit' }]
+      responses: { '200': { $ref: '#/components/responses/Reporte' } }
+  /reportes/incidencias:
+    get:
+      tags: [Reportes]
+      summary: Incidencias del rango (HU-63 · RF-REP-04)
+      x-permiso: reportes.ver
+      parameters: [{ $ref: '#/components/parameters/desde' }, { $ref: '#/components/parameters/hasta' }, { $ref: '#/components/parameters/formato' }, { $ref: '#/components/parameters/page' }, { $ref: '#/components/parameters/limit' }]
+      responses: { '200': { $ref: '#/components/responses/Reporte' } }
+  /reportes/restringidos:
+    get:
+      tags: [Reportes]
+      summary: Vehículos con pico y placa en una fecha y rechazos (HU-64 · RF-REP-06)
+      x-permiso: reportes.ver
+      parameters: [{ $ref: '#/components/parameters/fecha' }, { $ref: '#/components/parameters/formato' }]
+      responses: { '200': { description: 'Reporte con resumen { total, rechazados } y `rechazos`' } }
+  /reportes/ocupacion-diaria:
+    get:
+      tags: [Reportes]
+      summary: Celdas ocupadas por tipo en una fecha (HU-64 · RF-REP-07)
+      x-permiso: reportes.ver
+      parameters: [{ $ref: '#/components/parameters/fecha' }, { $ref: '#/components/parameters/formato' }]
+      responses: { '200': { $ref: '#/components/responses/Reporte' } }
+  /reportes/celdas-top:
+    get:
+      tags: [Reportes]
+      summary: Top 10 de celdas por movimientos y horas (HU-64 · RF-REP-08)
+      x-permiso: reportes.ver
+      parameters: [{ $ref: '#/components/parameters/desde' }, { $ref: '#/components/parameters/hasta' }, { $ref: '#/components/parameters/formato' }]
+      responses: { '200': { $ref: '#/components/responses/Reporte' } }
+  /reportes/vehiculos-top:
+    get:
+      tags: [Reportes]
+      summary: Top 10 de vehículos frecuentes (HU-64 · RF-REP-08)
+      x-permiso: reportes.ver
+      parameters: [{ $ref: '#/components/parameters/desde' }, { $ref: '#/components/parameters/hasta' }, { $ref: '#/components/parameters/formato' }]
+      responses: { '200': { $ref: '#/components/responses/Reporte' } }
+  /reportes/horas-pico:
+    get:
+      tags: [Reportes]
+      summary: Ocupación promedio por día de la semana y hora (HU-64 · RF-REP-09)
+      x-permiso: reportes.ver
+      parameters: [{ $ref: '#/components/parameters/desde' }, { $ref: '#/components/parameters/hasta' }, { $ref: '#/components/parameters/formato' }]
+      responses: { '200': { description: 'Reporte con `calor`: 7 días × 24 horas { promedio, porcentaje } (máximo 92 días)' } }
+  /reportes/ingresos:
+    get:
+      tags: [Reportes]
+      summary: Reporte financiero (HU-65 · RF-REP-10..12)
+      x-permiso: reportes.ver
+      parameters: [{ $ref: '#/components/parameters/desde' }, { $ref: '#/components/parameters/hasta' }, { $ref: '#/components/parameters/formato' }]
+      responses: { '200': { description: 'Reporte con resumen { total, numero, promedio, porMetodo, porTipoVehiculo, porConcepto } y `anuladas`' } }
+  /indicadores:
+    get:
+      tags: [Indicadores]
+      summary: Tablero de indicadores (HU-66 · RF-REP-13, RF-REP-14)
+      x-permiso: indicadores.ver
+      parameters:
+        - { name: periodo, in: query, schema: { type: string, enum: [hoy, semana, mes, mes_anterior], default: hoy } }
+      responses:
+        '200': { description: Indicadores (0 sin datos) }
+        '403': { $ref: '#/components/responses/SinPermiso' }
+
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    desde: { name: desde, in: query, required: true, schema: { type: string, format: date } }
+    hasta: { name: hasta, in: query, required: true, schema: { type: string, format: date } }
+    fecha: { name: fecha, in: query, schema: { type: string, format: date }, description: hoy por defecto }
+    formato: { name: formato, in: query, schema: { type: string, enum: [json, csv, pdf] }, description: 'csv o pdf exigen reportes.exportar' }
+    page: { name: page, in: query, schema: { type: integer, minimum: 1 } }
+    limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }
+  responses:
+    Reporte: { description: 'JSON { titulo, columnas, filas, resumen } o el archivo CSV/PDF' }
+    SinPermiso: { description: Sin permiso (403 SIN_PERMISO) }
+    Validacion: { description: Datos inválidos (422) con detalle por campo }

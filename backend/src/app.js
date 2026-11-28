@@ -56,6 +56,9 @@ function rutasProtegidas() {
     { ruta: '/lecturas-placa', router: require('./modules/lecturas/lecturas.routes').lecturasRouter },
     { ruta: '/alertas', router: require('./modules/alertas/alertas.routes') },
     { ruta: '/notificaciones', router: require('./modules/notificaciones/notificaciones.routes') },
+    // spec 015-reportes-indicadores
+    { ruta: '/reportes', router: require('./modules/reportes/reportes.routes').reportesRouter },
+    { ruta: '/indicadores', router: require('./modules/reportes/reportes.routes').indicadoresRouter },
   ];
 }
 

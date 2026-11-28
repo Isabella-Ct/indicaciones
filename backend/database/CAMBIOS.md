@@ -4,6 +4,12 @@ Historial de `schema.sql` y de las migraciones en `migrations/`. Cada entrada in
 
 ---
 
+## 2.2.0 (sin cambios) — 2026-11-28 · spec `015-reportes-indicadores`
+
+La spec 015 solo lee: los reportes y el tablero consultan `usuario`, `vehiculo`, `movimiento`, `ticket`, `celda`, `restriccion_placa`, `ingreso_rechazado`, `factura`, `pago`, `liquidacion`, `membresia` e `incidencia` con los índices existentes por fechas y estados. Excluyen los movimientos y facturas anulados (RN-30) y nunca leen columnas de autenticación de `usuario` (RNF-PRI-02). Los permisos `reportes.ver`, `reportes.exportar` e `indicadores.ver` ya estaban en la semilla. Ni el esquema ni la semilla cambian.
+
+---
+
 ## 2.2.0 (sin cambios) — 2026-11-27 · spec `014-monitoreo-alertas`
 
 La spec 014 usa `lectura_placa`, `alerta` y `notificacion` tal como están: el `CHECK` de confianza 0–100 de la lectura, sus estados (pendiente, confirmada, descartada) e `id_movimiento` (RF-MON-01..03); los 6 tipos de `alerta` de RF-MON-04 con su `referencia` al registro (la API la traduce en enlace, RF-MON-05); y en `notificacion` el canal, `enviada` e `intentos_envio` (hasta 3 intentos, RF-MON-07) y `leida` (RF-MON-08). La clave de integración del servicio de reconocimiento y el umbral de confianza (85 %, RN-29) son variables de entorno (`CLAVE_INTEGRACION_PLACAS`, `LECTURA_UMBRAL_CONFIANZA`). La semilla no cambia.
