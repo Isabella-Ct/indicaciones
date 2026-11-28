@@ -44,10 +44,10 @@
 
 ## Fase 8: Pulido
 
-- [ ] T016 Carpeta Postman `casos/015-reportes-indicadores.js`; `npm run test:api` en verde dos veces seguidas
-- [ ] T017 [P] `README.md` (endpoints y pantallas)
-- [ ] T018 Cobertura del service ≥ 80 %, lint, `herramientas/verificar-front.js`, revisión de que no queden textos en inglés y prueba manual en escritorio y a 375 px
-- [ ] T019 Verificar que cada escenario HU-63..HU-66 tenga su prueba y su caso Postman y marcar `[X]`
+- [X] T016 Carpeta Postman `casos/015-reportes-indicadores.js`; `npm run test:api` en verde dos veces seguidas
+- [X] T017 [P] `README.md` (endpoints y pantallas)
+- [X] T018 Cobertura del service ≥ 80 %, lint, `herramientas/verificar-front.js`, revisión de que no queden textos en inglés y prueba manual en escritorio y a 375 px
+- [X] T019 Verificar que cada escenario HU-63..HU-66 tenga su prueba y su caso Postman y marcar `[X]`
 
 ## Dependencias
 

@@ -16191,6 +16191,1143 @@
           }
         }
       ]
+    },
+    {
+      "name": "015 Reportes e indicadores",
+      "description": "SRS B.1 §4.15 — HU-63..HU-66. Ejecutar con la BD sembrada y después de las carpetas anteriores; usa la hora real.",
+      "item": [
+        {
+          "name": "HU-63 GET /reportes/usuarios — 200 sin datos de autenticación",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const hoy = new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 10);",
+                  "pm.collectionVariables.set('hoyRep', hoy);",
+                  "pm.collectionVariables.set('inicioMesRep', hoy.slice(0, 8) + '01');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('columnas y filas', () => pm.expect(cuerpo.data).to.include.keys('titulo', 'columnas', 'filas'));",
+                  "pm.test('sin contraseña', () => pm.expect(JSON.stringify(cuerpo)).to.not.match(/contrasena|\\$2[aby]\\$/i));",
+                  "pm.test('paginado', () => pm.expect(cuerpo.meta).to.include.keys('page', 'limit', 'total'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/usuarios?limit=100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-63 GET /reportes/usuarios?formato=csv — 200 CSV",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('text/csv', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv'));",
+                  "pm.test('descarga', () => pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/usuarios?formato=csv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "formato",
+                  "value": "csv"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-63 GET /reportes/usuarios?formato=pdf — 200 PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('application/pdf', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/pdf'));",
+                  "pm.test('descarga', () => pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/usuarios?formato=pdf",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "formato",
+                  "value": "pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-63 GET /reportes/usuarios — 403 operador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code SIN_PERMISO', () => pm.expect(cuerpo.error.code).to.eql('SIN_PERMISO'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "usuarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-63 GET /reportes/usuarios — 403 cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code SIN_PERMISO', () => pm.expect(cuerpo.error.code).to.eql('SIN_PERMISO'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "usuarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-63 GET /reportes/vehiculos — 200 con propietario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('columnas y filas', () => pm.expect(cuerpo.data).to.include.keys('titulo', 'columnas', 'filas'));",
+                  "pm.test('columna propietario', () => pm.expect(cuerpo.data.columnas.map((c) => c.clave)).to.include('propietario'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/vehiculos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "vehiculos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-63 GET /reportes/entradas — 200 del mes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('columnas y filas', () => pm.expect(cuerpo.data).to.include.keys('titulo', 'columnas', 'filas'));",
+                  "pm.test('fecha, hora, placa, puerta y celda', () => pm.expect(cuerpo.data.columnas.map((c) => c.clave)).to.include.members(['fecha', 'hora', 'placa', 'puerta', 'celda']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/entradas?desde={{inicioMesRep}}&hasta={{hoyRep}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "entradas"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{inicioMesRep}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "{{hoyRep}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-63 GET /reportes/entradas — 422 sin rango",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code VALIDACION', () => pm.expect(cuerpo.error.code).to.eql('VALIDACION'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/entradas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "entradas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-63 GET /reportes/salidas — 422 rango invertido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code VALIDACION', () => pm.expect(cuerpo.error.code).to.eql('VALIDACION'));",
+                  "pm.test('campo hasta', () => pm.expect(cuerpo.error.details[0].campo).to.eql('hasta'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/salidas?desde={{hoyRep}}&hasta=2020-01-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "salidas"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{hoyRep}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2020-01-01"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-63 GET /reportes/salidas — 200 del mes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('columnas y filas', () => pm.expect(cuerpo.data).to.include.keys('titulo', 'columnas', 'filas'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/salidas?desde={{inicioMesRep}}&hasta={{hoyRep}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "salidas"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{inicioMesRep}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "{{hoyRep}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-63 GET /reportes/incidencias — 200 del mes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('columnas y filas', () => pm.expect(cuerpo.data).to.include.keys('titulo', 'columnas', 'filas'));",
+                  "pm.test('código, tipo, vehículo, fecha y estado', () => pm.expect(cuerpo.data.columnas.map((c) => c.clave)).to.include.members(['codigo', 'tipo', 'placa', 'fecha', 'estado']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/incidencias?desde={{inicioMesRep}}&hasta={{hoyRep}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "incidencias"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{inicioMesRep}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "{{hoyRep}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-64 GET /reportes/restringidos — 200 con rechazos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('columnas y filas', () => pm.expect(cuerpo.data).to.include.keys('titulo', 'columnas', 'filas'));",
+                  "pm.test('resumen y rechazos', () => { pm.expect(cuerpo.data.resumen).to.include.keys('total', 'rechazados'); pm.expect(cuerpo.data).to.have.property('rechazos'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/restringidos?fecha={{hoyRep}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "restringidos"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "{{hoyRep}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-64 GET /reportes/restringidos — 422 fecha inválida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code VALIDACION', () => pm.expect(cuerpo.error.code).to.eql('VALIDACION'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/restringidos?fecha=2026-02-30",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "restringidos"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-02-30"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-64 GET /reportes/ocupacion-diaria — 200 por tipo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('columnas y filas', () => pm.expect(cuerpo.data).to.include.keys('titulo', 'columnas', 'filas'));",
+                  "pm.test('carro y moto', () => pm.expect(cuerpo.data.filas.map((f) => f.tipo)).to.eql(['carro', 'moto']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/ocupacion-diaria?fecha={{hoyRep}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "ocupacion-diaria"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "{{hoyRep}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-64 GET /reportes/celdas-top — 200 máximo 10",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('columnas y filas', () => pm.expect(cuerpo.data).to.include.keys('titulo', 'columnas', 'filas'));",
+                  "pm.test('top 10', () => pm.expect(cuerpo.data.filas.length).to.be.at.most(10));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/celdas-top?desde={{inicioMesRep}}&hasta={{hoyRep}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "celdas-top"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{inicioMesRep}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "{{hoyRep}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-64 GET /reportes/vehiculos-top — 200 máximo 10",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('columnas y filas', () => pm.expect(cuerpo.data).to.include.keys('titulo', 'columnas', 'filas'));",
+                  "pm.test('top 10', () => pm.expect(cuerpo.data.filas.length).to.be.at.most(10));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/vehiculos-top?desde={{inicioMesRep}}&hasta={{hoyRep}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "vehiculos-top"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{inicioMesRep}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "{{hoyRep}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-64 GET /reportes/horas-pico — 200 tabla de calor 7 × 24",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('columnas y filas', () => pm.expect(cuerpo.data).to.include.keys('titulo', 'columnas', 'filas'));",
+                  "pm.test('168 celdas', () => pm.expect(cuerpo.data.calor.length).to.eql(168));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/horas-pico?desde={{inicioMesRep}}&hasta={{hoyRep}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "horas-pico"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{inicioMesRep}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "{{hoyRep}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-64 GET /reportes/horas-pico — 422 más de 92 días",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code VALIDACION', () => pm.expect(cuerpo.error.code).to.eql('VALIDACION'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/horas-pico?desde=2026-01-01&hasta=2026-12-31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "horas-pico"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-01-01"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-12-31"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-65 GET /reportes/ingresos — 200 total, número, promedio y distribuciones",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('columnas y filas', () => pm.expect(cuerpo.data).to.include.keys('titulo', 'columnas', 'filas'));",
+                  "pm.test('resumen', () => pm.expect(cuerpo.data.resumen).to.include.keys('total', 'numero', 'promedio', 'porMetodo', 'porTipoVehiculo', 'porConcepto'));",
+                  "pm.test('anuladas aparte', () => pm.expect(cuerpo.data.anuladas.every((f) => f.estado === 'anulada')).to.eql(true));",
+                  "pm.test('el total no incluye anuladas', () => pm.expect(cuerpo.data.resumen.total).to.eql(cuerpo.data.filas.filter((f) => f.estado === 'emitida').reduce((s, f) => s + f.valor, 0)));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/ingresos?desde={{inicioMesRep}}&hasta={{hoyRep}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "ingresos"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{inicioMesRep}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "{{hoyRep}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-65 GET /reportes/ingresos?formato=csv — 200 una fila por factura",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('text/csv', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv'));",
+                  "pm.test('descarga', () => pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/ingresos?desde={{inicioMesRep}}&hasta={{hoyRep}}&formato=csv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "ingresos"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "{{inicioMesRep}}"
+                },
+                {
+                  "key": "hasta",
+                  "value": "{{hoyRep}}"
+                },
+                {
+                  "key": "formato",
+                  "value": "csv"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-66 GET /indicadores — 200 hoy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('indicadores', () => pm.expect(cuerpo.data).to.include.keys('ocupacionActual', 'entradas', 'salidas', 'ingresos', 'ingresosHoy', 'ingresosMes', 'tiempoPromedioMinutos', 'membresiasActivas', 'incidenciasAbiertas'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/indicadores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "indicadores"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-66 GET /indicadores?periodo=mes_anterior — 200 recalculado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('periodo del mes anterior', () => pm.expect(cuerpo.data.periodo.clave).to.eql('mes_anterior'));",
+                  "pm.test('números', () => pm.expect(cuerpo.data.entradas).to.be.a('number'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/indicadores?periodo=mes_anterior",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "indicadores"
+              ],
+              "query": [
+                {
+                  "key": "periodo",
+                  "value": "mes_anterior"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-66 GET /indicadores — 422 periodo inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code VALIDACION', () => pm.expect(cuerpo.error.code).to.eql('VALIDACION'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/indicadores?periodo=anio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "indicadores"
+              ],
+              "query": [
+                {
+                  "key": "periodo",
+                  "value": "anio"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-66 GET /indicadores — 403 operador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code SIN_PERMISO', () => pm.expect(cuerpo.error.code).to.eql('SIN_PERMISO'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/indicadores",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "indicadores"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }
