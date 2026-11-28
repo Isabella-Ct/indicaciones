@@ -15282,6 +15282,915 @@
           }
         }
       ]
+    },
+    {
+      "name": "014 Monitoreo y alertas",
+      "description": "SRS B.1 §4.14 — HU-59..HU-62. Ejecutar con la BD sembrada; usa la hora real del servidor.",
+      "item": [
+        {
+          "name": "HU-59 POST /lecturas-placa — 201 al 95 % (no dudosa)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const base = pm.environment.get('baseUrl');",
+                  "const letra = () => String.fromCharCode(65 + Math.floor(Math.random() * 26));",
+                  "pm.sendRequest({ url: base + '/restricciones-placa/hoy', header: { Authorization: 'Bearer ' + pm.collectionVariables.get('tokenOperador') } }, (err, res) => {",
+                  "  const hoy = res.json().data;",
+                  "  const prohibidos = hoy.tipos.carro ? hoy.tipos.carro.digitos : [];",
+                  "  const libres = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter((d) => !prohibidos.includes(d));",
+                  "  const placa = () => letra() + letra() + letra() + Math.floor(Math.random() * 10) + Math.floor(Math.random() * 10) + libres[Math.floor(Math.random() * libres.length)];",
+                  "  pm.collectionVariables.set('placaLectura', placa());",
+                  "  pm.collectionVariables.set('placaDudosa', placa());",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('pendiente y no dudosa', () => pm.expect(cuerpo.data).to.include({ estado: 'pendiente', dudosa: false }));",
+                  "pm.collectionVariables.set('idLectura', cuerpo.data.idLectura);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Clave-Integracion",
+                "value": "{{claveIntegracion}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lecturas-placa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecturas-placa"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"{{placaLectura}}\",\n  \"confianza\": 95,\n  \"idPuerta\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-59 POST /lecturas-placa — 201 al 70 % (dudosa)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('dudosa', () => pm.expect(cuerpo.data.dudosa).to.eql(true));",
+                  "pm.collectionVariables.set('idLecturaDudosa', cuerpo.data.idLectura);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Clave-Integracion",
+                "value": "{{claveIntegracion}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lecturas-placa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecturas-placa"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"{{placaDudosa}}\",\n  \"confianza\": 70,\n  \"idPuerta\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-59 POST /lecturas-placa — 401 sin clave",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code CLAVE_INTEGRACION_INVALIDA', () => pm.expect(cuerpo.error.code).to.eql('CLAVE_INTEGRACION_INVALIDA'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lecturas-placa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecturas-placa"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"ABC123\",\n  \"confianza\": 95,\n  \"idPuerta\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-59 POST /lecturas-placa — 401 clave errada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code CLAVE_INTEGRACION_INVALIDA', () => pm.expect(cuerpo.error.code).to.eql('CLAVE_INTEGRACION_INVALIDA'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Clave-Integracion",
+                "value": "clave-errada"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lecturas-placa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecturas-placa"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"ABC123\",\n  \"confianza\": 95,\n  \"idPuerta\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-59 POST /lecturas-placa — 422 confianza 120",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code VALIDACION', () => pm.expect(cuerpo.error.code).to.eql('VALIDACION'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Clave-Integracion",
+                "value": "{{claveIntegracion}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lecturas-placa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecturas-placa"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"ABC123\",\n  \"confianza\": 120,\n  \"idPuerta\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-59 GET /lecturas-placa?puerta=1&estado=pendiente — 200 la más reciente primero",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('la dudosa es la más reciente', () => pm.expect(cuerpo.data[0].idLectura).to.eql(Number(pm.collectionVariables.get('idLecturaDudosa'))));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lecturas-placa?puerta=1&estado=pendiente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecturas-placa"
+              ],
+              "query": [
+                {
+                  "key": "puerta",
+                  "value": "1"
+                },
+                {
+                  "key": "estado",
+                  "value": "pendiente"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /lecturas-placa — 403 cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code SIN_PERMISO', () => pm.expect(cuerpo.error.code).to.eql('SIN_PERMISO'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lecturas-placa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecturas-placa"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-59 POST /movimientos — 409 lectura dudosa sin confirmar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code LECTURA_POR_CONFIRMAR', () => pm.expect(cuerpo.error.code).to.eql('LECTURA_POR_CONFIRMAR'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movimientos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"{{placaDudosa}}\",\n  \"tipo\": \"carro\",\n  \"idPuerta\": 1,\n  \"idLectura\": \"{{idLecturaDudosa}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-59 POST /movimientos — 201 con la lectura confirmada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.collectionVariables.set('idMovLectura', cuerpo.data.idMovimiento);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movimientos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"{{placaDudosa}}\",\n  \"tipo\": \"carro\",\n  \"idPuerta\": 1,\n  \"idLectura\": \"{{idLecturaDudosa}}\",\n  \"confirmarLectura\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /movimientos/:id/salida — 200 cierra la entrada de la lectura",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos/{{idMovLectura}}/salida",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movimientos",
+                "{{idMovLectura}}",
+                "salida"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idPuerta\": 3\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-59 PATCH /lecturas-placa/:id/descarte — 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('descartada', () => pm.expect(cuerpo.data.estado).to.eql('descartada'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lecturas-placa/{{idLectura}}/descarte",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecturas-placa",
+                "{{idLectura}}",
+                "descarte"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-59 PATCH /lecturas-placa/:id/descarte — 409 ya descartada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code LECTURA_NO_PENDIENTE', () => pm.expect(cuerpo.error.code).to.eql('LECTURA_NO_PENDIENTE'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lecturas-placa/{{idLectura}}/descarte",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lecturas-placa",
+                "{{idLectura}}",
+                "descarte"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-60 GET /alertas?tipo=lectura_dudosa — 200 con enlace y no leídas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('la de la lectura dudosa', () => pm.expect(cuerpo.data[0].referencia).to.eql('lectura:' + pm.collectionVariables.get('idLecturaDudosa')));",
+                  "pm.test('enlace y noLeidas', () => { pm.expect(cuerpo.data[0].enlace).to.eql('/movimientos.html'); pm.expect(cuerpo.meta).to.have.property('noLeidas'); });",
+                  "pm.collectionVariables.set('idAlerta', cuerpo.data[0].idAlerta);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alertas?tipo=lectura_dudosa&limit=5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alertas"
+              ],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "lectura_dudosa"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /alertas — 403 operador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code SIN_PERMISO', () => pm.expect(cuerpo.error.code).to.eql('SIN_PERMISO'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alertas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alertas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-60 PATCH /alertas/:id/lectura — 200 leída",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('leída', () => pm.expect(cuerpo.data.leida).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alertas/{{idAlerta}}/lectura",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alertas",
+                "{{idAlerta}}",
+                "lectura"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-60 PATCH /alertas/999999/lectura — 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code ALERTA_NO_ENCONTRADA', () => pm.expect(cuerpo.error.code).to.eql('ALERTA_NO_ENCONTRADA'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alertas/999999/lectura",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alertas",
+                "999999",
+                "lectura"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-62 GET /usuarios/me/notificaciones — 200 la más reciente primero",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "const fechas = cuerpo.data.map((n) => n.fecha);",
+                  "pm.test('orden descendente', () => pm.expect(fechas).to.eql([...fechas].sort().reverse()));",
+                  "pm.test('noLeidas', () => pm.expect(cuerpo.meta).to.have.property('noLeidas'));",
+                  "if (cuerpo.data.length) pm.collectionVariables.set('idNotificacion', cuerpo.data[0].idNotificacion);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/me/notificaciones?limit=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "me",
+                "notificaciones"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /usuarios/me/notificaciones — 401 sin sesión",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/me/notificaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "me",
+                "notificaciones"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-62 PATCH /notificaciones/:id/lectura — 200 la propia queda leída",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=true', () => pm.expect(cuerpo.ok).to.eql(true));",
+                  "pm.test('leída', () => pm.expect(cuerpo.data.leida).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenCliente}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/notificaciones/{{idNotificacion}}/lectura",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notificaciones",
+                "{{idNotificacion}}",
+                "lectura"
+              ]
+            }
+          }
+        },
+        {
+          "name": "HU-62 PATCH /notificaciones/:id/lectura — 404 la de otro usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('sobre ok=false', () => pm.expect(cuerpo.ok).to.eql(false));",
+                  "pm.test('code NOTIFICACION_NO_ENCONTRADA', () => pm.expect(cuerpo.error.code).to.eql('NOTIFICACION_NO_ENCONTRADA'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenOperador}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/notificaciones/{{idNotificacion}}/lectura",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notificaciones",
+                "{{idNotificacion}}",
+                "lectura"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

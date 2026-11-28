@@ -30,7 +30,8 @@ Se construye con **Spec-Driven Development (GitHub spec-kit)** y **Gitflow**, un
 | `011-descuentos` | Descuentos por porcentaje o valor fijo, el de mayor valor en la liquidación, activar/inactivar | ✅ implementada |
 | `012-reservas` | Reservar, cancelar, reservas del día, entrada con reserva y control cada minuto | ✅ implementada |
 | `013-incidencias` | Registro con código y evidencia, alerta al Administrador, consulta, seguimiento y cierre | ✅ implementada |
-| `014`–`015` | monitoreo, reportes | pendientes |
+| `014-monitoreo-alertas` | Lecturas de placa, alertas para el Administrador, notificaciones con reintentos y bandejas | ✅ implementada |
+| `015-reportes-indicadores` | reportes e indicadores | pendiente |
 | `016-festivos-pico-placa` | API externa Nager.Date (festivos para pico y placa, TBD-03) | pendiente |
 
 La versión anterior (PARKO v1, trazabilidad `REQ-`) se conserva en el tag `v0.9.0-legado`.
@@ -78,6 +79,8 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 | `URL_PUBLICA` | Base de los enlaces de recuperación que llegan por correo | `http://localhost:3000` |
 | `RESERVA_ANTICIPACION_DIAS` | Días máximos de anticipación de una reserva (spec 012, TBD-07) | `7` |
 | `RESERVA_MINUTOS_ESPERA` | Minutos que la celda reservada espera al vehículo antes de vencer (TBD-07) | `30` |
+| `CLAVE_INTEGRACION_PLACAS` | Clave del servicio de reconocimiento de placas (`X-Clave-Integracion`); obligatoria en producción | en desarrollo, `parko-desarrollo-clave-placas` |
+| `LECTURA_UMBRAL_CONFIANZA` | Confianza mínima (%) de una lectura para no pedir confirmación (RN-29) | `85` |
 | `CORREO_TRANSPORTE` | `smtp`, `archivo` (`.eml` en `backend/correos/`) o `memoria` (pruebas) | `archivo` |
 | `CORREO_REMITENTE` | Remitente de los correos | `Parking Lot ABC <no-responder@…>` |
 | `SMTP_HOST`, `SMTP_PUERTO`, `SMTP_SEGURO`, `SMTP_USUARIO`, `SMTP_CLAVE` | Servidor SMTP (solo con `smtp`; TBD-09) | — |
@@ -228,6 +231,13 @@ Autenticación con `Authorization: Bearer <token>`. Listados con `?page&limit&q`
 | GET | `/api/v1/incidencias/:id/evidencia` `[Propuesta]` | `incidencias.ver` | HU-57 |
 | POST | `/api/v1/incidencias/:id/seguimientos` | `incidencias.editar` | HU-58 |
 | PATCH | `/api/v1/incidencias/:id/cierre` | `incidencias.editar` | HU-58 |
+| POST | `/api/v1/lecturas-placa` (clave `X-Clave-Integracion`, sin sesión) | servicio de reconocimiento | HU-59 |
+| GET | `/api/v1/lecturas-placa?puerta&estado&page&limit` | `lecturas.ver` | HU-59 |
+| PATCH | `/api/v1/lecturas-placa/:id/descarte` `[Propuesta]` | `lecturas.ver` | HU-59 |
+| GET | `/api/v1/alertas?leida&tipo&page&limit` (`meta.noLeidas`, `enlace`) | `alertas.ver` | HU-60 |
+| PATCH | `/api/v1/alertas/:id/lectura` | `alertas.editar` | HU-60 |
+| GET | `/api/v1/usuarios/me/notificaciones?leida&page&limit` (`meta.noLeidas`) | `notificaciones.ver` | HU-62 |
+| PATCH | `/api/v1/notificaciones/:id/lectura` (solo las propias) | `notificaciones.editar` | HU-62 |
 
 Pantallas de la 004: `celdas.html` (mapa por piso que se refresca cada 10 s; personal), `parqueaderos.html`, `parqueadero-detalle.html` (puertas), `disponibilidad.html` (Cliente) y la portada `index.html` (cupos por tipo con «Lleno», sin sesión). El paso de la celda a ocupada y a disponible con cada entrada y salida (HU-23) lo usan los movimientos de la spec 007.
 
@@ -248,6 +258,8 @@ Pantallas de la 011: `descuentos.html` (Configuración › Descuentos: listado, 
 Pantallas de la 012: `mis-reservas.html` (Cliente: reservar con fecha, hora y celda libre o automática; cancelar) y `reservas.html` (personal: las del día por hora, con estado y búsqueda). La entrada de un vehículo dentro de su franja (inicio + 30 min) usa la celda reservada y cumple la reserva (`reserva` en la respuesta de `POST /movimientos`). El servidor corre cada minuto el control de reservas (`src/tareas/programador.js`): marca la celda como reservada desde la hora de inicio (o reasigna otra si está ocupada) y vence las no usadas, liberando la celda y avisando al cliente por correo.
 
 Pantallas de la 013: `incidencias.html` (listado con búsqueda por código o placa y filtros; «Nueva incidencia» con placa registrada u ocasional, fecha no futura, descripción y evidencia) e `incidencia.html` (detalle con la evidencia privada, historial de seguimiento, nota y cierre con solución). Cada incidencia genera una alerta de tipo «incidencia» para el Administrador (la bandeja es de la spec 014); una cerrada ya no admite cambios. La evidencia se guarda en `backend/uploads/incidencias/` (fuera de git).
+
+Pantallas de la 014: campanas de Alertas (Administrador) y Notificaciones (todos) en el encabezado de todas las páginas internas, `alertas.html` y `notificaciones.html`; en `movimientos.html`, la lectura de placa pendiente de la puerta de entrada y de salida con «Usar placa» (las dudosas piden confirmación) y «Descartar». Alertas: pico y placa, incidencia, ocupación de más del 90 % por tipo, permanencia de 24 horas, salida sin tarifa y lectura dudosa. Las entradas y salidas aceptan `idLectura` y `confirmarLectura`. Las notificaciones al cliente (reservas, membresía 5 días antes, facturas con PDF) se reintentan por correo hasta 3 veces; el control de permanencias y los reintentos corren cada minuto y el aviso de membresías cada día.
 
 El contrato completo de cada spec está en `specs/NNN-*/contracts/openapi.yaml`.
 

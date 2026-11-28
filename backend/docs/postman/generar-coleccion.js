@@ -71,6 +71,8 @@ function peticion(caso) {
   }
   const header = [{ key: 'Accept', value: 'application/json' }];
   if (caso.token) header.push({ key: 'Authorization', value: `Bearer {{${caso.token}}}` });
+  // Encabezados propios del caso (p. ej. X-Clave-Integracion del servicio de placas, spec 014).
+  for (const { key, value } of caso.encabezados ?? []) header.push({ key, value });
   const request = { method: caso.metodo, header, url };
   if (caso.formdata) {
     // multipart/form-data (fotos): Newman resuelve `src` desde la carpeta backend/.

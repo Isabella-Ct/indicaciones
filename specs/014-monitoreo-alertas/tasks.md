@@ -44,10 +44,10 @@
 
 ## Fase 8: Pulido
 
-- [ ] T016 Carpeta Postman `casos/014-monitoreo-alertas.js` (+ clave en `local.postman_environment.json`); `npm run test:api` en verde dos veces seguidas
-- [ ] T017 [P] `README.md` (endpoints, variables y pantallas)
-- [ ] T018 Cobertura de los services ≥ 80 %, lint, `herramientas/verificar-front.js`, revisión de que no queden textos en inglés y prueba manual en escritorio y a 375 px
-- [ ] T019 Verificar que cada escenario HU-59..HU-62 tenga su prueba (y su caso Postman cuando no depende del reloj ni del correo) y marcar `[X]`
+- [X] T016 Carpeta Postman `casos/014-monitoreo-alertas.js` (+ clave en `local.postman_environment.json`); `npm run test:api` en verde dos veces seguidas
+- [X] T017 [P] `README.md` (endpoints, variables y pantallas)
+- [X] T018 Cobertura de los services ≥ 80 %, lint, `herramientas/verificar-front.js`, revisión de que no queden textos en inglés y prueba manual en escritorio y a 375 px
+- [X] T019 Verificar que cada escenario HU-59..HU-62 tenga su prueba (y su caso Postman cuando no depende del reloj ni del correo) y marcar `[X]`
 
 ## Dependencias
 
