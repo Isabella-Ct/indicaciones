@@ -226,13 +226,13 @@ INSERT INTO rol_permiso (id_rol, id_permiso) VALUES
 
 -- Usuarios de prueba (contraseñas en README; bcrypt costo 10)
 INSERT INTO usuario (id_usuario, tipo_documento, numero_documento, nombre_completo, correo, celular, id_rol, contrasena_hash, debe_cambiar_contrasena, estado, acepta_tratamiento_datos, fecha_autorizacion) VALUES
-  (1, 'CC', '1000000001', 'Laura Gómez Restrepo', 'admin@parqueaderoabc.co', '3001000001', 1, '$2b$10$oCC0WfP5/yu5Qq01uOb1dOGAo7RbwSH0dEC5b0/9bWhHTEh7aEU0e', FALSE, 'activo', TRUE, NOW()),
-  (2, 'CC', '1000000002', 'Juan Pérez Álvarez', 'operador@parqueaderoabc.co', '3001000002', 2, '$2b$10$QeJIV09/V13XOLs1TSD1guZEd4HGFOUeW9zsk.TjPDO/Nu2sWFny6', FALSE, 'activo', TRUE, NOW()),
-  (3, 'CC', '1000000003', 'Sebastián Duque Mejía', 'supervisor@parqueaderoabc.co', '3001000003', 4, '$2b$10$rWg3PpHwmN161oDWKXnvU.Qn.2rpZqZoHow08vgOlZIeFBjv1K0Pa', FALSE, 'activo', TRUE, NOW()),
-  (4, 'CC', '1000000004', 'Andrea Salcedo Ríos', 'andrea.salcedo@correo.co', '3101000004', 3, '$2b$10$IjO1OyumJyEp93HY3w3LJOAQGYwWG6aoL4XTB/oYNF1f0Avxu.UvG', FALSE, 'activo', TRUE, NOW()),
-  (5, 'CE', '1000000005', 'Carlos Medina Toro', 'carlos.medina@correo.co', '3101000005', 3, '$2b$10$h25e8/4AumlUgCZSMg5cAelRoVH5Q51WZ5SUvBLO6q7k3MLpJI6uW', FALSE, 'activo', TRUE, NOW()),
-  (6, 'CC', '1000000006', 'Valentina Ospina Gil', 'valentina.ospina@correo.co', '3101000006', 3, '$2b$10$bXugYPqUwktNE9b0zhzrIun7KE1phJi2pywG1U1mzfscMIAH0T3pa', TRUE, 'activo', TRUE, NOW()),
-  (7, 'CC', '1000000009', 'Mateo Cardona Ruiz', 'mateo.cardona@correo.co', '3101000009', 3, '$2b$10$/SgTY.eMR6ZfrjrwHG87WODsZ5CqkHYrUxykRey931CAPI/UZKgVm', FALSE, 'inactivo', TRUE, NOW());
+  (1, 'CC', '1000000001', 'Laura Gómez Restrepo', 'admin@parqueaderoabc.co', '3001000001', 1, '$2b$10$jNz9tbN2DzmQ87lNxY.3VOtc17nel1l4TYmu3hMkVBXEYS/HD4h6S', FALSE, 'activo', TRUE, NOW()),
+  (2, 'CC', '1000000002', 'Juan Pérez Álvarez', 'operador@parqueaderoabc.co', '3001000002', 2, '$2b$10$1H/YFhNpUJWJkayxFM8j2uPEJCy683rsH30ngHiPpvfcWD2PyVHcK', FALSE, 'activo', TRUE, NOW()),
+  (3, 'CC', '1000000003', 'Sebastián Duque Mejía', 'supervisor@parqueaderoabc.co', '3001000003', 4, '$2b$10$.4vK.D3eqlDmy5rNZp2l6eE6bYNeuX1vNEsIXQe2GU0EsAWsg7C3q', FALSE, 'activo', TRUE, NOW()),
+  (4, 'CC', '1000000004', 'Andrea Salcedo Ríos', 'andrea.salcedo@correo.co', '3101000004', 3, '$2b$10$Lkfa8S35yDdnHEvbs9pVN.1B04Zj64q7lcUFLuQ2VHvtV7uEpOaX.', FALSE, 'activo', TRUE, NOW()),
+  (5, 'CE', '1000000005', 'Carlos Medina Toro', 'carlos.medina@correo.co', '3101000005', 3, '$2b$10$oBsJKMTIBFNbsxvrDGJD/OyKm9XPZDqn9VodsxpEsiaWfkBB0p6DO', FALSE, 'activo', TRUE, NOW()),
+  (6, 'CC', '1000000006', 'Valentina Ospina Gil', 'valentina.ospina@correo.co', '3101000006', 3, '$2b$10$xfqSoQuQBZBj7qJ.qwXFcu8TUFvi0o2q5aoqXrFkK/5zJB4W6Uy5O', TRUE, 'activo', TRUE, NOW()),
+  (7, 'CC', '1000000009', 'Mateo Cardona Ruiz', 'mateo.cardona@correo.co', '3101000009', 3, '$2b$10$2ByI/Dg1xcHlgto.29GXaeQE8gO56GbpeJG23UZTVqKJ6R9m7m.kO', FALSE, 'inactivo', TRUE, NOW());
 
 -- Parqueaderos, puertas y celdas (spec 004, RF-CLD-01, RF-CLD-07, RF-CLD-09)
 INSERT INTO parqueadero (id_parqueadero, nombre, direccion, pisos, horario, estado) VALUES
@@ -328,6 +328,47 @@ INSERT INTO plan_membresia (nombre, tipo_vehiculo, valor_mensual, dias_vigencia,
   ('Trimestral carro', 'carro', 480000, 90, 'Tres meses al precio de 2,7 mensualidades.', 'activo'),
   ('Anual moto', 'moto', 700000, 365, 'Un año completo con el mejor precio por día.', 'activo'),
   ('Mensual carro nocturno', 'carro', 90000, 30, 'Solo de 7:00 p. m. a 7:00 a. m. (plan descontinuado).', 'inactivo');
+
+-- Festivos de Colombia 2026–2027 de Nager.Date (spec 016, TBD-03)
+INSERT INTO festivo (fecha, nombre, fuente, estado) VALUES
+  ('2026-01-01', 'Año Nuevo', 'nager', 'activo'),
+  ('2026-01-12', 'Día de los Reyes Magos', 'nager', 'activo'),
+  ('2026-03-23', 'Día de San José', 'nager', 'activo'),
+  ('2026-04-02', 'Jueves Santo', 'nager', 'activo'),
+  ('2026-04-03', 'Viernes Santo', 'nager', 'activo'),
+  ('2026-05-01', 'Primero de Mayo', 'nager', 'activo'),
+  ('2026-05-18', 'Ascensión del señor', 'nager', 'activo'),
+  ('2026-06-08', 'Corpus Christi', 'nager', 'activo'),
+  ('2026-06-15', 'Sagrado Corazón', 'nager', 'activo'),
+  ('2026-06-29', 'San Pedro y San Pablo', 'nager', 'activo'),
+  ('2026-07-13', 'Día de la Virgen de Chiquinquirá', 'nager', 'activo'),
+  ('2026-07-20', 'Declaracion de la Independencia de Colombia', 'nager', 'activo'),
+  ('2026-08-07', 'Batalla de Boyacá', 'nager', 'activo'),
+  ('2026-08-17', 'La Asunción', 'nager', 'activo'),
+  ('2026-10-12', 'Día de la Raza', 'nager', 'activo'),
+  ('2026-11-02', 'Dia de los Santos', 'nager', 'activo'),
+  ('2026-11-16', 'Independencia de Cartagena', 'nager', 'activo'),
+  ('2026-12-08', 'La Inmaculada Concepción', 'nager', 'activo'),
+  ('2026-12-25', 'Navidad', 'nager', 'activo'),
+  ('2027-01-01', 'Año Nuevo', 'nager', 'activo'),
+  ('2027-01-11', 'Día de los Reyes Magos', 'nager', 'activo'),
+  ('2027-03-22', 'Día de San José', 'nager', 'activo'),
+  ('2027-03-25', 'Jueves Santo', 'nager', 'activo'),
+  ('2027-03-26', 'Viernes Santo', 'nager', 'activo'),
+  ('2027-05-01', 'Primero de Mayo', 'nager', 'activo'),
+  ('2027-05-10', 'Ascensión del señor', 'nager', 'activo'),
+  ('2027-05-31', 'Corpus Christi', 'nager', 'activo'),
+  ('2027-06-07', 'Sagrado Corazón', 'nager', 'activo'),
+  ('2027-07-05', 'San Pedro y San Pablo', 'nager', 'activo'),
+  ('2027-07-12', 'Día de la Virgen de Chiquinquirá', 'nager', 'activo'),
+  ('2027-07-20', 'Declaracion de la Independencia de Colombia', 'nager', 'activo'),
+  ('2027-08-07', 'Batalla de Boyacá', 'nager', 'activo'),
+  ('2027-08-16', 'La Asunción', 'nager', 'activo'),
+  ('2027-10-18', 'Día de la Raza', 'nager', 'activo'),
+  ('2027-11-01', 'Dia de los Santos', 'nager', 'activo'),
+  ('2027-11-15', 'Independencia de Cartagena', 'nager', 'activo'),
+  ('2027-12-08', 'La Inmaculada Concepción', 'nager', 'activo'),
+  ('2027-12-25', 'Navidad', 'nager', 'activo');
 
 -- Descuentos y promociones (spec 011, RF-DES-01)
 INSERT INTO descuento (nombre, tipo, valor, aplica_tipo_cliente, aplica_tipo_vehiculo, minutos_minimos, vigente_desde, vigente_hasta, estado) VALUES

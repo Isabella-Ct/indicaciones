@@ -120,6 +120,50 @@ const DESCUENTOS = [
   ['Promoción de apertura', 'valor_fijo', 1000, 'todos', 'todos', null, '2026-01-01 00:00:00', '2026-01-31 23:59:59', 'inactivo'],
 ];
 
+// Festivos (spec 016, research R-03): los nacionales de 2026 y 2027 que devolvió Nager.Date
+// (GET /api/v3/PublicHolidays/{año}/CO) el 28/11/2026, para que el pico y placa funcione sin red.
+// [fecha, nombre, fuente, estado]
+const FESTIVOS = [
+  ["2026-01-01","Año Nuevo","nager","activo"],
+  ["2026-01-12","Día de los Reyes Magos","nager","activo"],
+  ["2026-03-23","Día de San José","nager","activo"],
+  ["2026-04-02","Jueves Santo","nager","activo"],
+  ["2026-04-03","Viernes Santo","nager","activo"],
+  ["2026-05-01","Primero de Mayo","nager","activo"],
+  ["2026-05-18","Ascensión del señor","nager","activo"],
+  ["2026-06-08","Corpus Christi","nager","activo"],
+  ["2026-06-15","Sagrado Corazón","nager","activo"],
+  ["2026-06-29","San Pedro y San Pablo","nager","activo"],
+  ["2026-07-13","Día de la Virgen de Chiquinquirá","nager","activo"],
+  ["2026-07-20","Declaracion de la Independencia de Colombia","nager","activo"],
+  ["2026-08-07","Batalla de Boyacá","nager","activo"],
+  ["2026-08-17","La Asunción","nager","activo"],
+  ["2026-10-12","Día de la Raza","nager","activo"],
+  ["2026-11-02","Dia de los Santos","nager","activo"],
+  ["2026-11-16","Independencia de Cartagena","nager","activo"],
+  ["2026-12-08","La Inmaculada Concepción","nager","activo"],
+  ["2026-12-25","Navidad","nager","activo"],
+  ["2027-01-01","Año Nuevo","nager","activo"],
+  ["2027-01-11","Día de los Reyes Magos","nager","activo"],
+  ["2027-03-22","Día de San José","nager","activo"],
+  ["2027-03-25","Jueves Santo","nager","activo"],
+  ["2027-03-26","Viernes Santo","nager","activo"],
+  ["2027-05-01","Primero de Mayo","nager","activo"],
+  ["2027-05-10","Ascensión del señor","nager","activo"],
+  ["2027-05-31","Corpus Christi","nager","activo"],
+  ["2027-06-07","Sagrado Corazón","nager","activo"],
+  ["2027-07-05","San Pedro y San Pablo","nager","activo"],
+  ["2027-07-12","Día de la Virgen de Chiquinquirá","nager","activo"],
+  ["2027-07-20","Declaracion de la Independencia de Colombia","nager","activo"],
+  ["2027-08-07","Batalla de Boyacá","nager","activo"],
+  ["2027-08-16","La Asunción","nager","activo"],
+  ["2027-10-18","Día de la Raza","nager","activo"],
+  ["2027-11-01","Dia de los Santos","nager","activo"],
+  ["2027-11-15","Independencia de Cartagena","nager","activo"],
+  ["2027-12-08","La Inmaculada Concepción","nager","activo"],
+  ["2027-12-25","Navidad","nager","activo"],
+];
+
 // [id_parqueadero, nombre, tipo, estado]
 const PUERTAS = [
   [1, 'Carrera 43', 'mixta', 'activo'],
@@ -269,6 +313,11 @@ async function generarSeed() {
   lineas.push(valores(PLANES));
   lineas.push('');
 
+  lineas.push('-- Festivos de Colombia 2026–2027 de Nager.Date (spec 016, TBD-03)');
+  lineas.push('INSERT INTO festivo (fecha, nombre, fuente, estado) VALUES');
+  lineas.push(valores(FESTIVOS));
+  lineas.push('');
+
   lineas.push('-- Descuentos y promociones (spec 011, RF-DES-01)');
   lineas.push('INSERT INTO descuento (nombre, tipo, valor, aplica_tipo_cliente, aplica_tipo_vehiculo, minutos_minimos, vigente_desde, vigente_hasta, estado) VALUES');
   lineas.push(valores(DESCUENTOS));
@@ -280,7 +329,7 @@ async function generarSeed() {
   lineas.push('');
 
   fs.writeFileSync(DESTINO, lineas.filter((l) => l !== null).join('\n'));
-  return { permisos: permisos.length, usuarios: USUARIOS.length, roles: ROLES.length, parqueaderos: PARQUEADEROS.length, puertas: PUERTAS.length, celdas: construirCeldas().length, vehiculos: VEHICULOS.length, restricciones: PICO_PLACA.length * 2, tarifas: TARIFAS.length, planes: PLANES.length, descuentos: DESCUENTOS.length };
+  return { permisos: permisos.length, usuarios: USUARIOS.length, roles: ROLES.length, parqueaderos: PARQUEADEROS.length, puertas: PUERTAS.length, celdas: construirCeldas().length, vehiculos: VEHICULOS.length, restricciones: PICO_PLACA.length * 2, tarifas: TARIFAS.length, planes: PLANES.length, descuentos: DESCUENTOS.length, festivos: FESTIVOS.length };
 }
 
 if (require.main === module) {

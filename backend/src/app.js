@@ -59,6 +59,8 @@ function rutasProtegidas() {
     // spec 015-reportes-indicadores
     { ruta: '/reportes', router: require('./modules/reportes/reportes.routes').reportesRouter },
     { ruta: '/indicadores', router: require('./modules/reportes/reportes.routes').indicadoresRouter },
+    // spec 016-festivos-pico-placa (API externa Nager.Date)
+    { ruta: '/festivos', router: require('./modules/festivos/festivos.routes') },
   ];
 }
 

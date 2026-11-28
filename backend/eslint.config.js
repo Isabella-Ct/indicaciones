@@ -15,6 +15,9 @@ const globalesNode = {
   setInterval: 'readonly',
   clearInterval: 'readonly',
   setImmediate: 'readonly',
+  // Node 20: fetch global para la API externa Nager.Date (spec 016).
+  fetch: 'readonly',
+  AbortController: 'readonly',
 };
 
 const globalesJest = {

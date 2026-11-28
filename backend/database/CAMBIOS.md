@@ -4,6 +4,12 @@ Historial de `schema.sql` y de las migraciones en `migrations/`. Cada entrada in
 
 ---
 
+## 2.3.0 — 2026-11-28 · spec `016-festivos-pico-placa`
+
+Nueva tabla `festivo` (RN-13, TBD-03; rúbrica: consumo de la API externa Nager.Date): `fecha` única (`uq_festivo_fecha`), `nombre` (3–80), `fuente` (`nager` o `manual`) y `estado` (`activo`/`inactivo`, borrado lógico). Un festivo activo levanta el pico y placa de ese día. Migración `migrations/003_festivos.sql` para bases existentes. La semilla agrega los 38 festivos nacionales de Colombia de 2026 y 2027 tal como los entrega Nager.Date (fuente `nager`), así la aplicación funciona sin red; la sincronización (`POST /festivos/sincronizacion`) agrega los que falten y actualiza el nombre de los de Nager.Date sin tocar los manuales ni el estado. Los permisos son los de pico y placa (`restricciones.ver`, `restricciones.crear`, `restricciones.cambiar_estado`). Variables nuevas: `NAGER_URL` y `NAGER_TIEMPO_ESPERA_MS`.
+
+---
+
 ## 2.2.0 (sin cambios) — 2026-11-28 · spec `015-reportes-indicadores`
 
 La spec 015 solo lee: los reportes y el tablero consultan `usuario`, `vehiculo`, `movimiento`, `ticket`, `celda`, `restriccion_placa`, `ingreso_rechazado`, `factura`, `pago`, `liquidacion`, `membresia` e `incidencia` con los índices existentes por fechas y estados. Excluyen los movimientos y facturas anulados (RN-30) y nunca leen columnas de autenticación de `usuario` (RNF-PRI-02). Los permisos `reportes.ver`, `reportes.exportar` e `indicadores.ver` ya estaban en la semilla. Ni el esquema ni la semilla cambian.
