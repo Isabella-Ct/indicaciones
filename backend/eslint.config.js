@@ -46,6 +46,7 @@ const globalesNavegador = {
   URL: 'readonly',
   URLSearchParams: 'readonly',
   Blob: 'readonly',
+  File: 'readonly',
   FormData: 'readonly',
   Intl: 'readonly',
   HTMLElement: 'readonly',
@@ -60,7 +61,7 @@ const globalesNavegador = {
 };
 
 const reglasComunes = {
-  'no-unused-vars': ['error', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
+  'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' }],
   eqeqeq: ['error', 'always'],
   'no-var': 'error',
   'prefer-const': 'error',
