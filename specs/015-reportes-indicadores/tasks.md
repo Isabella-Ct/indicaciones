@@ -8,32 +8,32 @@
 
 ## Fase 1: Preparación
 
-- [ ] T001 Nota en `backend/database/CAMBIOS.md` (sin cambios de esquema ni de semilla)
+- [X] T001 Nota en `backend/database/CAMBIOS.md` (sin cambios de esquema ni de semilla)
 
 ## Fase 2: Fundacional
 
-- [ ] T002 [P] `backend/src/modules/reportes/reportes.reglas.js` (rangos, periodos, tabla de calor, resumen de ingresos) + `backend/tests/unit/reportes.reglas.test.js`
-- [ ] T003 [P] `reportes.pdf.js` (tabla A4 horizontal) y la exportación común CSV/PDF en el controlador; middleware que exige `reportes.exportar` con `formato`
+- [X] T002 [P] `backend/src/modules/reportes/reportes.reglas.js` (rangos, periodos, tabla de calor, resumen de ingresos) + `backend/tests/unit/reportes.reglas.test.js`
+- [X] T003 [P] `reportes.pdf.js` (tabla A4 horizontal) y la exportación común CSV/PDF en el controlador; middleware que exige `reportes.exportar` con `formato`
 
 ## Fase 3: US1 — Operativos (P1) — HU-63
 
-- [ ] T004 [US1] `backend/tests/integration/reportes.test.js` bloque HU-63 E1–E5
-- [ ] T005 [US1] Repository, service, validator y rutas de usuarios, vehículos, entradas, salidas e incidencias (R-04); registro en `rutasProtegidas()`
+- [X] T004 [US1] `backend/tests/integration/reportes.test.js` bloque HU-63 E1–E5
+- [X] T005 [US1] Repository, service, validator y rutas de usuarios, vehículos, entradas, salidas e incidencias (R-04); registro en `rutasProtegidas()`
 
 ## Fase 4: US3 — Financiero (P1) — HU-65
 
-- [ ] T006 [US3] Bloque HU-65 E1–E3 en `reportes.test.js`
-- [ ] T007 [US3] `ingresos` (R-06)
+- [X] T006 [US3] Bloque HU-65 E1–E3 en `reportes.test.js`
+- [X] T007 [US3] `ingresos` (R-06)
 
 ## Fase 5: US2 — Ocupación y uso (P2) — HU-64
 
-- [ ] T008 [US2] Bloque HU-64 E1–E4 en `reportes.test.js`
-- [ ] T009 [US2] `restringidos`, `ocupacionDiaria`, `celdasTop`, `vehiculosTop`, `horasPico` (R-05)
+- [X] T008 [US2] Bloque HU-64 E1–E4 en `reportes.test.js`
+- [X] T009 [US2] `restringidos`, `ocupacionDiaria`, `celdasTop`, `vehiculosTop`, `horasPico` (R-05)
 
 ## Fase 6: US4 — Tablero (P2) — HU-66
 
-- [ ] T010 [US4] `backend/tests/integration/indicadores.test.js` HU-66 E1–E3
-- [ ] T011 [US4] `indicadores` (R-07) y `GET /indicadores`
+- [X] T010 [US4] `backend/tests/integration/indicadores.test.js` HU-66 E1–E3
+- [X] T011 [US4] `indicadores` (R-07) y `GET /indicadores`
 
 ## Fase 7: Interfaz (Atomic Design)
 
