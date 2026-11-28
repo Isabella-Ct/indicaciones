@@ -37,6 +37,8 @@ export const MENU = [
   { id: 'parqueaderos', texto: 'Parqueaderos', href: '/parqueaderos.html', permiso: 'parqueaderos.ver', grupo: 'Configuración' },
   // spec 006: solo quien configura ve la tabla semanal en el menú (el aviso de hoy está en otras pantallas).
   { id: 'pico-placa', texto: 'Pico y placa', href: '/pico-placa.html', permiso: 'restricciones.crear', grupo: 'Configuración' },
+  // spec 016: festivos sin pico y placa (sincronizados con la API externa Nager.Date); solo quien configura.
+  { id: 'festivos', texto: 'Festivos', href: '/festivos.html', permiso: 'restricciones.crear', grupo: 'Configuración' },
   // spec 008: la lista la ven Operador y Cliente (solo lectura); solo el Administrador la edita.
   { id: 'tarifas', texto: 'Tarifas', href: '/tarifas.html', permiso: 'tarifas.ver', grupo: 'Configuración' },
   // spec 010: solo quien configura los planes los ve en el menú (el Cliente los ve en Mi membresía).

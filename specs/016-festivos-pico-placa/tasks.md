@@ -32,9 +32,9 @@
 
 ## Fase 6: Interfaz (Atomic Design)
 
-- [ ] T010 [P] Servicio `js/services/festivos.service.js`; caso festivo en `moleculas/aviso-pico-placa.js` (+ marcado en `partes-pico-placa.js`)
-- [ ] T011 `herramientas/paginas-016.js` + regenerar: `festivos.html`; menú «Festivos» (`restricciones.crear`, Configuración)
-- [ ] T012 [US1] [US3] `views/festivos.view.js`
+- [X] T010 [P] Servicio `js/services/festivos.service.js`; caso festivo en `moleculas/aviso-pico-placa.js` (+ marcado en `partes-pico-placa.js`)
+- [X] T011 `herramientas/paginas-016.js` + regenerar: `festivos.html`; menú «Festivos» (`restricciones.crear`, Configuración)
+- [X] T012 [US1] [US3] `views/festivos.view.js`
 
 ## Fase 7: Pulido
 
