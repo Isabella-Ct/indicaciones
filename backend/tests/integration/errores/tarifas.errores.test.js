@@ -31,7 +31,7 @@ const casos = {
   E07: { na: 'Las tarifas son un catálogo sin propietario: el Cliente solo ve las vigentes por la consulta pública y no existen tarifas de otra persona.' },
   E08: { metodo: 'put', ruta: '/tarifas/999999', cuerpo: valida, quien: 'admin', esperado: [404] },
   E09: { metodo: 'post', ruta: '/tarifas', cuerpo: valida, quien: 'admin', esperado: [409], code: 'TARIFA_SUPERPUESTA', nota: 'RN-18: se cruza con la vigente' },
-  E10: { metodo: 'patch', ruta: '/tarifas/1/estado', cuerpo: { estado: 'inactivo' }, quien: 'admin', esperado: [409], code: 'UNICA_TARIFA_VIGENTE', nota: 'RF-TAR-06 sin confirmar' },
+  E10: { metodo: 'post', ruta: '/tarifas', cuerpo: { ...valida, topeDiario: 100 }, quien: 'admin', esperado: [422], detalles: true, campo: 'topeDiario', nota: 'RF-TAR-02: el tope diario no puede ser menor que la primera hora' },
 };
 
 registrar('008 tarifas', casos);

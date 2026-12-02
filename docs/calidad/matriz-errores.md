@@ -189,7 +189,7 @@ Archivo: `backend/tests/integration/errores/tarifas.errores.test.js`
 | E07 | **N/A** | Las tarifas son un catálogo sin propietario: el Cliente solo ve las vigentes por la consulta pública y no existen tarifas de otra persona. |
 | E08 | `E08 · PUT /tarifas/999999 · admin` | 404 |
 | E09 | `E09 · POST /tarifas · admin · RN-18: se cruza con la vigente` | 409 · `TARIFA_SUPERPUESTA` |
-| E10 | `E10 · PATCH /tarifas/1/estado · admin · RF-TAR-06 sin confirmar` | 409 · `UNICA_TARIFA_VIGENTE` |
+| E10 | `E10 · POST /tarifas · admin · RF-TAR-02: el tope diario no puede ser menor que la primera hora` | 422 |
 
 ### 009-facturacion-pagos
 
