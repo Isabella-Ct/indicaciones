@@ -2,7 +2,7 @@
 const express = require('express');
 const { authenticate } = require('../middleware/auth');
 const saludRoutes = require('./salud.routes');
-const authRoutes = require('../modules/auth/auth.routes');
+const authRoutes = require('./auth.routes');
 
 /**
  * Rutas protegidas: cada módulo exporta { ruta, router }. Todas pasan por authenticate
@@ -16,7 +16,7 @@ function rutasProtegidas() {
     { ruta: '/roles', router: rolesRouter },
     { ruta: '/permisos', router: permisosRouter },
     // spec 002-gestion-usuarios
-    { ruta: '/usuarios', router: require('../modules/usuarios/usuarios.routes') },
+    { ruta: '/usuarios', router: require('./usuarios.routes') },
     // spec 004-parqueaderos-celdas
     { ruta: '/parqueaderos', router: require('../modules/parqueaderos/parqueaderos.routes').parqueaderosRouter },
     { ruta: '/puertas', router: require('../modules/parqueaderos/parqueaderos.routes').puertasRouter },

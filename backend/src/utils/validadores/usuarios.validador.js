@@ -3,9 +3,9 @@
 // Usuario.acepta_tratamiento_datos, Usuario.estado). Aceptan JSON o multipart (research R-04):
 // en multipart todo llega como texto, por eso se convierten booleanos y números.
 const { z } = require('zod');
-const { camposPaginacion } = require('../../utils/paginacion');
-const { TIPOS_DOCUMENTO } = require('../../utils/constantes');
-const r = require('./usuarios.reglas');
+const { camposPaginacion } = require('../paginacion');
+const { TIPOS_DOCUMENTO } = require('../constantes');
+const r = require('../../services/reglas/usuarios.reglas');
 
 const NOMBRE_VALIDO = /^\p{L}[\p{L} '-]*$/u;
 const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

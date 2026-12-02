@@ -141,4 +141,13 @@ async function cambiarEstado(id, estado, { conexion }) {
   await conexion.query('UPDATE rol SET estado = ? WHERE id_rol = ?', [estado, id]);
 }
 
-module.exports = { Rol, listar, obtenerPorId, permisosDeRol, usuariosDeRol, insertar, actualizar, reemplazarPermisos, cambiarEstado };
+async function codigosPermisoDeRol(idRol) {
+  const [filas] = await pool.query(
+    `SELECT p.codigo FROM rol_permiso rp JOIN permiso p ON p.id_permiso = rp.id_permiso
+      WHERE rp.id_rol = ? ORDER BY p.codigo`,
+    [idRol]
+  );
+  return filas.map((f) => f.codigo);
+}
+
+module.exports = { Rol, listar, obtenerPorId, permisosDeRol, usuariosDeRol, insertar, actualizar, reemplazarPermisos, cambiarEstado, codigosPermisoDeRol };

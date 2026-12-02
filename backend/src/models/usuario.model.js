@@ -1,16 +1,36 @@
 // Único lugar con SQL de usuarios. Nunca selecciona contrasena_hash (RNF-SEG-02); acepta una
 // conexión opcional para participar en la transacción del servicio. snake_case ↔ camelCase.
-const { pool } = require('../../config/database');
-const { escapeLike } = require('../../utils/sql');
-const { aIsoBogota } = require('../../utils/fechas');
-const { ROL_ADMINISTRADOR } = require('../../utils/constantes');
+const { pool } = require('../config/database');
+const { escapeLike } = require('../utils/sql');
+const { aIsoBogota } = require('../utils/fechas');
+const { ROL_ADMINISTRADOR } = require('../utils/constantes');
+
+/** Entidad Usuario: campos en camelCase (API) ↔ columnas snake_case (BD). */
+class Usuario {
+  constructor({ idUsuario, tipoDocumento, numeroDocumento, nombreCompleto, correo, celular, fotoUrl, rol, estado, debeCambiarContrasena, aceptaTratamientoDatos, fechaAutorizacion, createdAt, updatedAt }) {
+    Object.assign(this, { idUsuario, tipoDocumento, numeroDocumento, nombreCompleto, correo, celular, fotoUrl, rol, estado, debeCambiarContrasena, aceptaTratamientoDatos, fechaAutorizacion, createdAt, updatedAt });
+  }
+
+  static fromRow(fila) {
+    return aUsuario(fila);
+  }
+
+  /** Columnas simples de la entidad (los campos derivados, como conteos o textos compuestos, no se incluyen). */
+  toRow() {
+    return { id_usuario: this.idUsuario, tipo_documento: this.tipoDocumento, numero_documento: this.numeroDocumento, nombre_completo: this.nombreCompleto, correo: this.correo, celular: this.celular, estado: this.estado, debe_cambiar_contrasena: this.debeCambiarContrasena, acepta_tratamiento_datos: this.aceptaTratamientoDatos };
+  }
+
+  toJSON() {
+    return { ...this };
+  }
+}
 
 const COLUMNAS = `u.id_usuario, u.tipo_documento, u.numero_documento, u.nombre_completo, u.correo,
   u.celular, u.foto_url, u.id_rol, r.nombre AS rol_nombre, u.estado, u.debe_cambiar_contrasena,
   u.acepta_tratamiento_datos, u.fecha_autorizacion, u.created_at, u.updated_at`;
 
 function aUsuario(f) {
-  return {
+  return new Usuario({
     idUsuario: f.id_usuario,
     tipoDocumento: f.tipo_documento,
     numeroDocumento: f.numero_documento,
@@ -25,7 +45,7 @@ function aUsuario(f) {
     fechaAutorizacion: aIsoBogota(f.fecha_autorizacion),
     createdAt: aIsoBogota(f.created_at),
     updatedAt: aIsoBogota(f.updated_at),
-  };
+  });
 }
 
 function filtros({ q, idRol, estado }) {
@@ -207,18 +227,31 @@ async function marcarNotificacionEnviada(idNotificacion) {
   );
 }
 
-module.exports = {
-  listar,
-  obtenerPorId,
-  rolAsignable,
-  idRolCliente,
-  insertar,
-  actualizar,
-  cambiarEstado,
-  revocarSesiones,
-  vehiculosDe,
-  membresiaVigente,
-  administradoresActivos,
-  insertarNotificaciones,
-  marcarNotificacionEnviada,
-};
+/** Único lugar donde se lee contrasena_hash junto con el documento (login y recuperación). */
+async function buscarPorDocumento(tipoDocumento, numeroDocumento) {
+  const [filas] = await pool.query(
+    `SELECT u.id_usuario, u.nombre_completo, u.correo, u.contrasena_hash, u.estado, u.debe_cambiar_contrasena,
+            r.id_rol, r.nombre AS rol
+       FROM usuario u
+       JOIN rol r ON r.id_rol = u.id_rol
+      WHERE u.tipo_documento = ? AND u.numero_documento = ?`,
+    [tipoDocumento, numeroDocumento]
+  );
+  return filas[0] ?? null;
+}
+
+// ---------------------------------------------------------------- contraseña
+async function hashDeUsuario(idUsuario) {
+  const [[fila]] = await pool.query('SELECT contrasena_hash FROM usuario WHERE id_usuario = ?', [idUsuario]);
+  return fila?.contrasena_hash ?? null;
+}
+
+/** Guarda el nuevo hash y deja de exigir el cambio (RF-ACC-04, RF-ACC-12). */
+async function guardarContrasena(idUsuario, contrasenaHash, { conexion }) {
+  await conexion.query(
+    'UPDATE usuario SET contrasena_hash = ?, debe_cambiar_contrasena = FALSE WHERE id_usuario = ?',
+    [contrasenaHash, idUsuario]
+  );
+}
+
+module.exports = { Usuario, listar, obtenerPorId, rolAsignable, idRolCliente, insertar, actualizar, cambiarEstado, revocarSesiones, vehiculosDe, membresiaVigente, administradoresActivos, insertarNotificaciones, marcarNotificacionEnviada, buscarPorDocumento, hashDeUsuario, guardarContrasena };

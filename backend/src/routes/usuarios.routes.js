@@ -1,11 +1,11 @@
 // /api/v1/usuarios — SRS Apéndice B.1 §4.2 (spec 002-gestion-usuarios) + /:id/foto [Propuesta].
 // authenticate se aplica al montar el router (app.js). Las rutas /me van antes de /:id.
 const { Router } = require('express');
-const controller = require('./usuarios.controller');
-const esquemas = require('./usuarios.validator');
-const { authorize } = require('../../middleware/authorize');
-const { validate } = require('../../middleware/validate');
-const { subirFoto } = require('../../middleware/upload');
+const controller = require('../controllers/usuarios.controller');
+const esquemas = require('../utils/validadores/usuarios.validador');
+const { authorize } = require('../middleware/authorize');
+const { validate } = require('../middleware/validate');
+const { subirFoto } = require('../middleware/upload');
 
 const router = Router();
 
@@ -13,33 +13,33 @@ const router = Router();
 router.get('/me', authorize('perfil.ver'), controller.misDatos);
 
 // GET /api/v1/usuarios/me/vehiculos — HU-28 · RF-VEH-12 (spec 005)
-router.get('/me/vehiculos', authorize('perfil.ver'), require('../vehiculos/vehiculos.controller').misVehiculos);
+router.get('/me/vehiculos', authorize('perfil.ver'), require('../modules/vehiculos/vehiculos.controller').misVehiculos);
 
 // GET /api/v1/usuarios/me/facturas — HU-43 · RF-FAC-16 (spec 009)
 router.get(
   '/me/facturas',
   authorize('perfil.ver'),
-  validate({ query: require('../facturas/facturas.validator').listar }),
-  require('../facturas/facturas.controller').misFacturas
+  validate({ query: require('../modules/facturas/facturas.validator').listar }),
+  require('../modules/facturas/facturas.controller').misFacturas
 );
 
 // GET /api/v1/usuarios/me/membresias — HU-48 · RF-MEM-09, RF-MEM-10 (spec 010)
-router.get('/me/membresias', authorize('perfil.ver'), require('../membresias/membresias.controller').mias);
+router.get('/me/membresias', authorize('perfil.ver'), require('../modules/membresias/membresias.controller').mias);
 
 // GET /api/v1/usuarios/me/reservas — HU-53 (spec 012)
 router.get(
   '/me/reservas',
   authorize('perfil.ver'),
-  validate({ query: require('../reservas/reservas.validator').mias }),
-  require('../reservas/reservas.controller').mias
+  validate({ query: require('../modules/reservas/reservas.validator').mias }),
+  require('../modules/reservas/reservas.controller').mias
 );
 
 // GET /api/v1/usuarios/me/notificaciones — HU-62 · RF-MON-08 (spec 014)
 router.get(
   '/me/notificaciones',
   authorize('notificaciones.ver'),
-  validate({ query: require('../notificaciones/notificaciones.validator').listar }),
-  require('../notificaciones/notificaciones.controller').mias
+  validate({ query: require('../modules/notificaciones/notificaciones.validator').listar }),
+  require('../modules/notificaciones/notificaciones.controller').mias
 );
 
 // PUT /api/v1/usuarios/me — HU-11 · RF-USR-15, RF-USR-16, RF-USR-17

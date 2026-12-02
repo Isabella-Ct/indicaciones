@@ -2,15 +2,15 @@
 // No conoce req/res. Escrituras en transacción con bitácora; correos y borrado de archivos
 // viejos solo después del commit (research R-01, R-03).
 const bcrypt = require('bcrypt');
-const env = require('../../config/env');
-const { withTransaction } = require('../../config/database');
-const repositorio = require('./usuarios.repository');
-const { generarContrasenaTemporal, diferencias, mensajeCambioDatos } = require('./usuarios.reglas');
-const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../models/bitacora.model');
-const { aLimites, meta } = require('../../utils/paginacion');
-const { guardarFoto, borrarFoto, rutaFoto, tipoDeClave } = require('../../utils/archivos');
-const { enviarCorreo } = require('../../services/correo.service');
+const env = require('../config/env');
+const { withTransaction } = require('../config/database');
+const repositorio = require('../models/usuario.model');
+const { generarContrasenaTemporal, diferencias, mensajeCambioDatos } = require('./reglas/usuarios.reglas');
+const { errores } = require('../utils/errores');
+const { registrarBitacora } = require('../models/bitacora.model');
+const { aLimites, meta } = require('../utils/paginacion');
+const { guardarFoto, borrarFoto, rutaFoto, tipoDeClave } = require('../utils/archivos');
+const { enviarCorreo } = require('./correo.service');
 
 const NO_ENCONTRADO = () => errores.noEncontrado('Usuario no encontrado.', 'USUARIO_NO_ENCONTRADO');
 const ROL_NO_ASIGNABLE = () =>

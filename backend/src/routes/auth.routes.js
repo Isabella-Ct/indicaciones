@@ -2,11 +2,11 @@
 // Públicas: login, registro, recuperar y restablecer (RNF-SEG-03), con límite por IP.
 // Con token (aun con la contraseña temporal pendiente, research R-02): contrasena y logout.
 const { Router } = require('express');
-const controller = require('./auth.controller');
-const esquemas = require('./auth.validator');
-const { validate } = require('../../middleware/validate');
-const { limiteLogin } = require('../../middleware/rate-limit');
-const { authenticate } = require('../../middleware/auth');
+const controller = require('../controllers/auth.controller');
+const esquemas = require('../utils/validadores/auth.validador');
+const { validate } = require('../middleware/validate');
+const { limiteLogin } = require('../middleware/rate-limit');
+const { authenticate } = require('../middleware/auth');
 
 const router = Router();
 

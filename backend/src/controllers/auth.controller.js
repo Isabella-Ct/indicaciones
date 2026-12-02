@@ -1,6 +1,6 @@
 // Traduce HTTP ↔ servicio de acceso (sin reglas ni SQL).
-const authService = require('./auth.service');
-const { ok, creado, sinContenido } = require('../../utils/respuesta');
+const authService = require('../services/auth.service');
+const { ok, creado, sinContenido } = require('../utils/respuesta');
 
 const actor = (req) => ({ ...req.usuario, ip: req.ip });
 

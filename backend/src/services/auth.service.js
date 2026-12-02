@@ -4,16 +4,19 @@
 const crypto = require('node:crypto');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
-const env = require('../../config/env');
-const { withTransaction } = require('../../config/database');
-const { LOGIN_MAX_FALLIDOS, LOGIN_VENTANA_MIN, TOKEN_RECUPERACION_MIN } = require('../../utils/constantes');
-const repositorio = require('./auth.repository');
-const usuariosRepositorio = require('../usuarios/usuarios.repository');
-const { generarTokenRecuperacion, hashToken } = require('./auth.reglas');
-const { errores, AppError } = require('../../utils/errores');
-const { registrarBitacora } = require('../../models/bitacora.model');
-const { aIsoBogota } = require('../../utils/fechas');
-const { enviarCorreo } = require('../../services/correo.service');
+const env = require('../config/env');
+const { withTransaction } = require('../config/database');
+const { LOGIN_MAX_FALLIDOS, LOGIN_VENTANA_MIN, TOKEN_RECUPERACION_MIN } = require('../utils/constantes');
+const sesiones = require('../models/sesion.model');
+const intentos = require('../models/intento-acceso.model');
+const tokens = require('../models/token-recuperacion.model');
+const rolesModel = require('../models/rol.model');
+const usuariosRepositorio = require('../models/usuario.model');
+const { generarTokenRecuperacion, hashToken } = require('./reglas/auth.reglas');
+const { errores, AppError } = require('../utils/errores');
+const { registrarBitacora } = require('../models/bitacora.model');
+const { aIsoBogota } = require('../utils/fechas');
+const { enviarCorreo } = require('./correo.service');
 
 const MENSAJE_GENERICO = 'Documento o contraseña incorrectos.';
 const MENSAJE_RECUPERAR = 'Si el documento está registrado, recibirá un correo.';
@@ -28,21 +31,21 @@ const HASH_FICTICIO = bcrypt.hashSync(crypto.randomUUID(), env.BCRYPT_COSTO);
  * HU-10 E2 / RN-06: con la contraseña correcta, un usuario inactivo recibe el motivo (spec 002 R-05).
  */
 async function iniciarSesion({ tipoDocumento, numeroDocumento, contrasena }, { ip } = {}) {
-  if ((await repositorio.fallosRecientes(numeroDocumento)) >= LOGIN_MAX_FALLIDOS) {
+  if ((await intentos.fallosRecientes(numeroDocumento)) >= LOGIN_MAX_FALLIDOS) {
     throw new AppError(429, 'CUENTA_BLOQUEADA', `Demasiados intentos. Intente en ${LOGIN_VENTANA_MIN} minutos.`);
   }
-  const usuario = await repositorio.buscarPorDocumento(tipoDocumento, numeroDocumento);
+  const usuario = await usuariosRepositorio.buscarPorDocumento(tipoDocumento, numeroDocumento);
   const coincide = await bcrypt.compare(contrasena, usuario?.contrasena_hash ?? HASH_FICTICIO);
   if (!usuario || !coincide) {
-    await repositorio.registrarIntento({ numeroDocumento, exitoso: false, ip });
+    await intentos.registrarIntento({ numeroDocumento, exitoso: false, ip });
     throw errores.noAutenticado(MENSAJE_GENERICO, 'CREDENCIALES_INVALIDAS');
   }
   if (usuario.estado !== 'activo') {
     throw errores.noAutenticado('Usuario inactivo. Comuníquese con el administrador.', 'USUARIO_INACTIVO');
   }
-  await repositorio.registrarIntento({ numeroDocumento, exitoso: true, ip });
+  await intentos.registrarIntento({ numeroDocumento, exitoso: true, ip });
 
-  const permisos = await repositorio.codigosPermisoDeRol(usuario.id_rol);
+  const permisos = await rolesModel.codigosPermisoDeRol(usuario.id_rol);
   const jti = crypto.randomUUID();
   const token = jwt.sign({ rol: usuario.rol, permisos }, env.JWT_SECRET, {
     subject: String(usuario.id_usuario),
@@ -51,7 +54,7 @@ async function iniciarSesion({ tipoDocumento, numeroDocumento, contrasena }, { i
     algorithm: 'HS256',
   });
   const { exp } = jwt.decode(token);
-  await repositorio.crearSesion({ jti, idUsuario: usuario.id_usuario, expiraEn: exp, ip });
+  await sesiones.crearSesion({ jti, idUsuario: usuario.id_usuario, expiraEn: exp, ip });
 
   return {
     token,
@@ -74,7 +77,7 @@ async function verificarToken(token) {
   } catch {
     throw errores.noAutenticado();
   }
-  const sesion = carga.jti ? await repositorio.buscarSesionVigente(carga.jti) : null;
+  const sesion = carga.jti ? await sesiones.buscarSesionVigente(carga.jti) : null;
   if (!sesion || String(sesion.id_usuario) !== carga.sub) throw errores.noAutenticado();
   return {
     idUsuario: sesion.id_usuario,
@@ -88,7 +91,7 @@ async function verificarToken(token) {
 // ---------------------------------------------------------------- HU-12 · cambiar contraseña
 /** RF-ACC-04: con la actual correcta y una nueva distinta; deja de exigir el cambio. */
 async function cambiarContrasena({ contrasenaActual, contrasenaNueva }, actor) {
-  const hashActual = await repositorio.hashDeUsuario(actor.idUsuario);
+  const hashActual = await usuariosRepositorio.hashDeUsuario(actor.idUsuario);
   if (!hashActual || !(await bcrypt.compare(contrasenaActual, hashActual))) {
     throw errores.noAutenticado('La contraseña actual no es correcta.', 'CONTRASENA_ACTUAL_INCORRECTA');
   }
@@ -97,7 +100,7 @@ async function cambiarContrasena({ contrasenaActual, contrasenaNueva }, actor) {
   }
   const hashNuevo = await bcrypt.hash(contrasenaNueva, env.BCRYPT_COSTO);
   await withTransaction(async (conexion) => {
-    await repositorio.guardarContrasena(actor.idUsuario, hashNuevo, { conexion });
+    await usuariosRepositorio.guardarContrasena(actor.idUsuario, hashNuevo, { conexion });
     await registrarBitacora(conexion, {
       idUsuario: actor.idUsuario,
       accion: 'cambiar_contrasena',
@@ -151,12 +154,12 @@ async function registrarme({ contrasena, confirmacion: _c, aceptaTratamientoDato
  * de un token nuevo (los anteriores quedan inválidos) y se envía el enlace sin esperar al correo.
  */
 async function recuperar({ tipoDocumento, numeroDocumento }) {
-  const usuario = await repositorio.buscarPorDocumento(tipoDocumento, numeroDocumento);
+  const usuario = await usuariosRepositorio.buscarPorDocumento(tipoDocumento, numeroDocumento);
   if (usuario && usuario.estado === 'activo') {
     const token = generarTokenRecuperacion();
     await withTransaction(async (conexion) => {
-      await repositorio.invalidarTokens(usuario.id_usuario, { conexion });
-      await repositorio.crearToken(usuario.id_usuario, hashToken(token), { conexion });
+      await tokens.invalidarTokens(usuario.id_usuario, { conexion });
+      await tokens.crearToken(usuario.id_usuario, hashToken(token), { conexion });
     });
     const enlace = `${env.URL_PUBLICA}/restablecer.html?token=${token}`;
     setImmediate(() =>
@@ -182,11 +185,11 @@ async function recuperar({ tipoDocumento, numeroDocumento }) {
 async function restablecer({ token, contrasenaNueva }, { ip } = {}) {
   const contrasenaHash = await bcrypt.hash(contrasenaNueva, env.BCRYPT_COSTO);
   await withTransaction(async (conexion) => {
-    const vigente = await repositorio.tokenVigente(hashToken(token), { conexion });
+    const vigente = await tokens.tokenVigente(hashToken(token), { conexion });
     if (!vigente) throw errores.conflicto('El enlace no es válido o expiró.', 'ENLACE_INVALIDO');
-    await repositorio.guardarContrasena(vigente.id_usuario, contrasenaHash, { conexion });
-    await repositorio.marcarTokenUsado(vigente.id_token, { conexion });
-    const sesionesRevocadas = await repositorio.revocarSesionesDe(vigente.id_usuario, { conexion });
+    await usuariosRepositorio.guardarContrasena(vigente.id_usuario, contrasenaHash, { conexion });
+    await tokens.marcarTokenUsado(vigente.id_token, { conexion });
+    const sesionesRevocadas = await sesiones.revocarSesionesDe(vigente.id_usuario, { conexion });
     await registrarBitacora(conexion, {
       idUsuario: vigente.id_usuario,
       accion: 'restablecer_contrasena',
@@ -202,7 +205,7 @@ async function restablecer({ token, contrasenaNueva }, { ip } = {}) {
 // ---------------------------------------------------------------- HU-16 · cerrar sesión
 /** RF-ACC-13: el token deja de servir de inmediato. */
 async function cerrarSesion(actor) {
-  await repositorio.revocarSesion(actor.jti);
+  await sesiones.revocarSesion(actor.jti);
 }
 
 module.exports = {

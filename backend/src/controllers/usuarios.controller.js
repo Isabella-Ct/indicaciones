@@ -1,6 +1,6 @@
 // Traduce HTTP ↔ servicio de usuarios (sin SQL ni reglas de negocio).
-const servicio = require('./usuarios.service');
-const { ok, creado } = require('../../utils/respuesta');
+const servicio = require('../services/usuarios.service');
+const { ok, creado } = require('../utils/respuesta');
 
 /** Quién actúa: id, permisos de la sesión (alcance, research R-08) e IP para la bitácora. */
 const actor = (req) => ({ idUsuario: req.usuario.idUsuario, permisos: req.usuario.permisos, ip: req.ip });

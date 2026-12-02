@@ -2,7 +2,7 @@
 // Deja req.usuario = { idUsuario, rol, permisos, jti, debeCambiarContrasena }.
 // Con contraseña temporal pendiente (RF-ACC-04, spec 003 research R-02) solo pasan las rutas montadas
 // con authenticate.permitirCambioPendiente (cambiar contraseña y cerrar sesión); el resto → 403.
-const authService = require('../modules/auth/auth.service');
+const authService = require('../services/auth.service');
 const { errores, AppError } = require('../utils/errores');
 
 function crear({ permitirCambioPendiente }) {
