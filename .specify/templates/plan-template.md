@@ -68,7 +68,7 @@ specs/[###-funcionalidad]/
 
 ```text
 backend/
-├── src/modules/<modulo>/{<modulo>.routes.js, .controller.js, .service.js, .repository.js, .validator.js}
+├── src/{routes,controllers,services,models}/<recurso>.<capa>.js, src/services/reglas/, src/utils/validadores/
 ├── database/{schema.sql, seed.sql, migrations/, CAMBIOS.md}
 ├── docs/postman/casos/NNN-<modulo>.js
 └── tests/{unit, integration}/

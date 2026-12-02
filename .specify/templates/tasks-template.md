@@ -20,7 +20,7 @@ description: "Plantilla de la lista de tareas de una funcionalidad"
 
 ## Convenciones de rutas
 
-- Backend: `backend/src/modules/<modulo>/`, `backend/tests/{unit,integration}/`, `backend/database/`
+- Backend: `backend/src/{routes,controllers,services,models,utils}/`, `backend/tests/{unit,integration}/`, `backend/database/`
 - Frontend (Atomic Design dentro de la estructura de la constitución): `frontend/<pantalla>.html`, `frontend/css/<nivel>.css`, `frontend/js/components/{atomos,moleculas,organismos,plantillas}/`, `frontend/js/views/` (nivel página), `frontend/js/services/`
 
 <!--
@@ -68,10 +68,10 @@ description: "Plantilla de la lista de tareas de una funcionalidad"
 
 ### Implementación de la historia 1
 
-- [ ] T006 [P] [US1] Validador zod en backend/src/modules/<modulo>/<modulo>.validator.js
-- [ ] T007 [US1] Repositorio en backend/src/modules/<modulo>/<modulo>.repository.js
-- [ ] T008 [US1] Servicio con las reglas RN-## en backend/src/modules/<modulo>/<modulo>.service.js
-- [ ] T009 [US1] Controlador y rutas (authorize + validate) en backend/src/modules/<modulo>/
+- [ ] T006 [P] [US1] Validador zod en backend/src/utils/validadores/<modulo>.validador.js
+- [ ] T007 [US1] Model (clase + SQL) en backend/src/models/<entidad>.model.js
+- [ ] T008 [US1] Servicio con las reglas RN-## en backend/src/services/<modulo>.service.js
+- [ ] T009 [US1] Controlador y rutas (authorize + validate) en backend/src/controllers/ y backend/src/routes/
 - [ ] T010 [US1] Página frontend/<pantalla>.html y vista frontend/js/views/<pantalla>.view.js (componentes por nivel atómico)
 
 **Punto de control**: la historia 1 funciona y se prueba sola
@@ -103,7 +103,7 @@ description: "Plantilla de la lista de tareas de una funcionalidad"
 
 ### Dentro de cada historia
 
-- Pruebas primero (y verificar que fallan) → validador y repositorio → servicio → rutas y controlador → interfaz
+- Pruebas primero (y verificar que fallan) → validador y model → servicio → rutas y controlador → interfaz
 
 ### Oportunidades de paralelismo
 
