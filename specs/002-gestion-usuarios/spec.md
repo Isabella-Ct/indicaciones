@@ -12,17 +12,17 @@
 
 **Depende de**: `001-roles-permisos` (roles, permisos, bitácora, login mínimo). **La usan**: `003-gestion-acceso` (contraseña temporal, cambio obligatorio), `005-vehiculos` (propietario), `010-membresias`, `012-reservas`, `014-monitoreo-alertas` (bandeja de notificaciones).
 
-## Aclaraciones
+## Clarifications
 
-### Sesión 2026-11-27
+### Session 2026-11-27
 
 La usuaria indicó resolver cada pregunta según los documentos entregados. Cada respuesta cita su fuente.
 
-- P: ¿Qué mensaje recibe un usuario inactivo que intenta iniciar sesión? → R: Si la contraseña es incorrecta, el mensaje genérico de siempre. Si es correcta y el usuario está inactivo, «Usuario inactivo. Comuníquese con el administrador» (401). Así se cumplen los dos requisitos sin revelar si un documento existe a quien no conoce la contraseña. *Fuente:* criterio 2 de HU-10, RF-ACC-02 y RN-06.
-- P: ¿Cómo se entrega la contraseña temporal del usuario creado? → R: El sistema la genera (12 caracteres con mayúscula, minúscula, dígito y símbolo), la envía al correo del usuario y marca que debe cambiarla en el primer inicio de sesión. Nunca la devuelve en la respuesta de la API. Mientras no exista el SMTP institucional (TBD-09), en desarrollo el correo queda como archivo `.eml` y en pruebas se captura en memoria («entorno de pruebas de correo» del SRS). *Fuente:* RF-USR-05, RNF-SEG-02, TBD-09 y constitución §VII (permite `nodemailer`).
-- P: ¿Cómo se carga la fotografía si el Apéndice B.1 no tiene un endpoint para ella? → R: Como un campo `foto` opcional en `multipart/form-data` en los mismos endpoints de registro y actualización (`POST /usuarios`, `PUT /usuarios/:id`, `PUT /usuarios/me`). Se guarda fuera de la carpeta pública con un nombre aleatorio y se consulta con un endpoint autenticado `[Propuesta]` (`GET /usuarios/:id/foto`). *Fuente:* RF-USR-01, RNF-PRI-03 y prompt §3.7.
-- P: ¿Cómo se avisa al Administrador de los cambios que un usuario hace en sus propios datos? → R: Con una notificación interna por cada Administrador activo (tipo «datos», con el valor anterior y el nuevo de cada campo cambiado) y un correo con el mismo contenido. La bandeja para leerlas es de la spec 014. *Fuente:* RF-USR-16, criterio 2 de HU-11 y modelo 6.1 (*Notificacion*, tipo `datos`).
-- P: ¿Qué recibe el Operador cuando consulta o pide crear un usuario que no es Cliente? → R: 403 «No tiene permiso para esta acción». En el listado, el filtro de rol queda fijo en Cliente aunque la petición pida otro. *Fuente:* RF-USR-04, RF-USR-08, criterio 5 de HU-07 y criterio 4 de HU-08.
+- Q: ¿Qué mensaje recibe un usuario inactivo que intenta iniciar sesión? → A: Si la contraseña es incorrecta, el mensaje genérico de siempre. Si es correcta y el usuario está inactivo, «Usuario inactivo. Comuníquese con el administrador» (401). Así se cumplen los dos requisitos sin revelar si un documento existe a quien no conoce la contraseña. *Fuente:* criterio 2 de HU-10, RF-ACC-02 y RN-06.
+- Q: ¿Cómo se entrega la contraseña temporal del usuario creado? → A: El sistema la genera (12 caracteres con mayúscula, minúscula, dígito y símbolo), la envía al correo del usuario y marca que debe cambiarla en el primer inicio de sesión. Nunca la devuelve en la respuesta de la API. Mientras no exista el SMTP institucional (TBD-09), en desarrollo el correo queda como archivo `.eml` y en pruebas se captura en memoria («entorno de pruebas de correo» del SRS). *Fuente:* RF-USR-05, RNF-SEG-02, TBD-09 y constitución §VII (permite `nodemailer`).
+- Q: ¿Cómo se carga la fotografía si el Apéndice B.1 no tiene un endpoint para ella? → A: Como un campo `foto` opcional en `multipart/form-data` en los mismos endpoints de registro y actualización (`POST /usuarios`, `PUT /usuarios/:id`, `PUT /usuarios/me`). Se guarda fuera de la carpeta pública con un nombre aleatorio y se consulta con un endpoint autenticado `[Propuesta]` (`GET /usuarios/:id/foto`). *Fuente:* RF-USR-01, RNF-PRI-03 y prompt §3.7.
+- Q: ¿Cómo se avisa al Administrador de los cambios que un usuario hace en sus propios datos? → A: Con una notificación interna por cada Administrador activo (tipo «datos», con el valor anterior y el nuevo de cada campo cambiado) y un correo con el mismo contenido. La bandeja para leerlas es de la spec 014. *Fuente:* RF-USR-16, criterio 2 de HU-11 y modelo 6.1 (*Notificacion*, tipo `datos`).
+- Q: ¿Qué recibe el Operador cuando consulta o pide crear un usuario que no es Cliente? → A: 403 «No tiene permiso para esta acción». En el listado, el filtro de rol queda fijo en Cliente aunque la petición pida otro. *Fuente:* RF-USR-04, RF-USR-08, criterio 5 de HU-07 y criterio 4 de HU-08.
 
 ## Escenarios de usuario y pruebas *(obligatorio)*
 
