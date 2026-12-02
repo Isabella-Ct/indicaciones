@@ -2,7 +2,7 @@
 // bloqueo de las restricciones del día y tipo, y bitácora. `evaluar` lo usa la entrada (spec 007).
 const { withTransaction } = require('../config/database');
 const repositorio = require('../models/restriccion-placa.model');
-const festivos = require('../modules/festivos/festivos.service');
+const festivos = require('./festivos.service');
 const reloj = require('../utils/reloj');
 const { errores } = require('../utils/errores');
 const { registrarBitacora } = require('../models/bitacora.model');

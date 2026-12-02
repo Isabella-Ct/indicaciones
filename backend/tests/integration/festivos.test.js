@@ -5,7 +5,7 @@
 // - festivos manuales: año 2098.
 const { pool } = require('../../src/config/database');
 const env = require('../../src/config/env');
-const festivos = require('../../src/modules/festivos/festivos.service');
+const festivos = require('../../src/services/festivos.service');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { placaAleatoria } = require('../setup/infraestructura');
 const { crearSede, fijarReloj } = require('../setup/sede');

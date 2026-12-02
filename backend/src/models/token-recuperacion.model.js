@@ -16,7 +16,7 @@ class TokenRecuperacion {
   }
 
   toJSON() {
-    const { tokenHash, ...publico } = this;
+    const { tokenHash: _tokenHash, ...publico } = this;
     return publico;
   }
 }

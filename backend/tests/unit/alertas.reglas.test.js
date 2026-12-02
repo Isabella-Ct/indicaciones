@@ -1,6 +1,6 @@
 // Pruebas unitarias de las reglas de alertas y notificaciones (spec 014: RF-MON-04, RF-MON-05, RF-MON-07).
-const { enlaceDe, ocupacionAlta, permanenciaLarga } = require('../../src/modules/alertas/alertas.reglas');
-const { llevaCorreo, quedanIntentos, MAX_INTENTOS } = require('../../src/modules/notificaciones/notificaciones.reglas');
+const { enlaceDe, ocupacionAlta, permanenciaLarga } = require('../../src/services/reglas/alertas.reglas');
+const { llevaCorreo, quedanIntentos, MAX_INTENTOS } = require('../../src/services/reglas/notificaciones.reglas');
 
 test('HU-60 E3: el enlace lleva al registro relacionado', () => {
   expect(enlaceDe('incidencia:7')).toBe('/incidencia.html?id=7');

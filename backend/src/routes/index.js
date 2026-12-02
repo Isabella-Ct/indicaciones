@@ -42,16 +42,16 @@ function rutasProtegidas() {
     // spec 012-reservas
     { ruta: '/reservas', router: require('./reservas.routes') },
     // spec 013-incidencias
-    { ruta: '/incidencias', router: require('../modules/incidencias/incidencias.routes') },
+    { ruta: '/incidencias', router: require('./incidencias.routes') },
     // spec 014-monitoreo-alertas (POST /lecturas-placa usa la clave de integración: ver arriba)
-    { ruta: '/lecturas-placa', router: require('../modules/lecturas/lecturas.routes').lecturasRouter },
-    { ruta: '/alertas', router: require('../modules/alertas/alertas.routes') },
-    { ruta: '/notificaciones', router: require('../modules/notificaciones/notificaciones.routes') },
+    { ruta: '/lecturas-placa', router: require('./lecturas.routes').lecturasRouter },
+    { ruta: '/alertas', router: require('./alertas.routes') },
+    { ruta: '/notificaciones', router: require('./notificaciones.routes') },
     // spec 015-reportes-indicadores
-    { ruta: '/reportes', router: require('../modules/reportes/reportes.routes').reportesRouter },
-    { ruta: '/indicadores', router: require('../modules/reportes/reportes.routes').indicadoresRouter },
+    { ruta: '/reportes', router: require('./reportes.routes').reportesRouter },
+    { ruta: '/indicadores', router: require('./reportes.routes').indicadoresRouter },
     // spec 016-festivos-pico-placa (API externa Nager.Date)
-    { ruta: '/festivos', router: require('../modules/festivos/festivos.routes') },
+    { ruta: '/festivos', router: require('./festivos.routes') },
   ];
 }
 
@@ -62,7 +62,7 @@ api.use('/auth', authRoutes);
 api.use('/disponibilidad', require('./disponibilidad.routes'));
 api.use('/tarifas', require('./tarifas.routes').tarifasPublicasRouter);
 // Servicio de reconocimiento de placas: clave de integración, no sesión (spec 014, RF-MON-01).
-api.use('/lecturas-placa', require('../modules/lecturas/lecturas.routes').lecturasIntegracionRouter);
+api.use('/lecturas-placa', require('./lecturas.routes').lecturasIntegracionRouter);
 // Protegidas
 for (const { ruta, router } of rutasProtegidas()) api.use(ruta, authenticate, router);
 

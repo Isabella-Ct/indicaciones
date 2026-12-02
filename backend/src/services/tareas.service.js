@@ -5,9 +5,9 @@
 // - spec 016 (research R-06): sincronización de festivos con Nager.Date. Si la API externa falla, se reintenta al día siguiente.
 const membresias = require('./membresias.service');
 const reservas = require('./reservas.service');
-const alertas = require('../modules/alertas/alertas.service');
-const notificaciones = require('../modules/notificaciones/notificaciones.service');
-const festivos = require('../modules/festivos/festivos.service');
+const alertas = require('./alertas.service');
+const notificaciones = require('./notificaciones.service');
+const festivos = require('./festivos.service');
 
 const BOGOTA_UTC = -5; // Colombia no tiene horario de verano.
 

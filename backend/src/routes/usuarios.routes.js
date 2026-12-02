@@ -38,8 +38,8 @@ router.get(
 router.get(
   '/me/notificaciones',
   authorize('notificaciones.ver'),
-  validate({ query: require('../modules/notificaciones/notificaciones.validator').listar }),
-  require('../modules/notificaciones/notificaciones.controller').mias
+  validate({ query: require('../utils/validadores/notificaciones.validador').listar }),
+  require('../controllers/notificaciones.controller').mias
 );
 
 // PUT /api/v1/usuarios/me — HU-11 · RF-USR-15, RF-USR-16, RF-USR-17

@@ -2,7 +2,7 @@
 // simular un correo caído se cambia el transporte por uno que falla.
 const { pool } = require('../../src/config/database');
 const membresias = require('../../src/services/membresias.service');
-const notificaciones = require('../../src/modules/notificaciones/notificaciones.service');
+const notificaciones = require('../../src/services/notificaciones.service');
 const { withTransaction } = require('../../src/config/database');
 const { bandejaMemoria, vaciarBandeja, usarTransporte } = require('../../src/services/correo.service');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
