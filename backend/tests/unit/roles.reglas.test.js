@@ -3,7 +3,7 @@ const {
   esRenombre,
   faltanProtegidos,
   agruparPorModulo,
-} = require('../../src/modules/roles/roles.reglas');
+} = require('../../src/services/reglas/roles.reglas');
 const { PERMISOS_PROTEGIDOS_ADMIN } = require('../../src/utils/constantes');
 
 describe('Reglas puras de roles (spec 001)', () => {

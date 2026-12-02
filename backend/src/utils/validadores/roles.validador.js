@@ -1,7 +1,7 @@
 // Esquemas de entrada de roles (data-model.md: Rol.nombre, Rol.descripcion, Rol.estado;
 // contracts/openapi.yaml › RolEntrada). Errores → 422 con detalle por campo.
 const { z } = require('zod');
-const { camposPaginacion } = require('../../utils/paginacion');
+const { camposPaginacion } = require('../paginacion');
 
 const MENSAJE_SIN_PERMISOS = 'El rol debe tener al menos un permiso.';
 const estado = z.enum(['activo', 'inactivo'], {

@@ -1,6 +1,6 @@
 // Traduce HTTP ↔ servicio de roles (sin SQL ni reglas de negocio).
-const servicio = require('./roles.service');
-const { ok, creado } = require('../../utils/respuesta');
+const servicio = require('../services/roles.service');
+const { ok, creado } = require('../utils/respuesta');
 
 const actor = (req) => ({ idUsuario: req.usuario.idUsuario, ip: req.ip });
 

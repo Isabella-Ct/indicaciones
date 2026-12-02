@@ -1,12 +1,13 @@
 // Reglas de negocio de roles y permisos (spec 001): RN-01, RN-03, RN-04, RF-ROL-03/05/10/11/13.
 // No conoce req/res. Las escrituras van en transacción con la bitácora (RNF-SEG-07, research R-10).
-const { withTransaction } = require('../../config/database');
-const repositorio = require('./roles.repository');
-const { esRenombre, faltanProtegidos, agruparPorModulo } = require('./roles.reglas');
-const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../models/bitacora.model');
-const { aLimites, meta } = require('../../utils/paginacion');
-const { ROL_ADMINISTRADOR } = require('../../utils/constantes');
+const { withTransaction } = require('../config/database');
+const repositorio = require('../models/rol.model');
+const permisos = require('../models/permiso.model');
+const { esRenombre, faltanProtegidos, agruparPorModulo } = require('./reglas/roles.reglas');
+const { errores } = require('../utils/errores');
+const { registrarBitacora } = require('../models/bitacora.model');
+const { aLimites, meta } = require('../utils/paginacion');
+const { ROL_ADMINISTRADOR } = require('../utils/constantes');
 
 const ROL_NO_ENCONTRADO = () => errores.noEncontrado('Rol no encontrado.', 'ROL_NO_ENCONTRADO');
 const ROL_BASE_INMUTABLE = () =>
@@ -25,7 +26,7 @@ function traducirDuplicado(error) {
 
 /** Valida que todos los ids existan en el catálogo; devuelve los permisos encontrados. */
 async function permisosValidos(ids, conexion) {
-  const encontrados = await repositorio.buscarPermisos(ids, { conexion });
+  const encontrados = await permisos.buscarPermisos(ids, { conexion });
   if (encontrados.length !== ids.length) {
     const existentes = new Set(encontrados.map((p) => p.idPermiso));
     const faltantes = ids.filter((id) => !existentes.has(id));
@@ -157,7 +158,7 @@ async function cambiarEstado(id, estado, actor) {
 
 /** HU-06 · RF-ROL-15. */
 async function catalogo() {
-  return agruparPorModulo(await repositorio.catalogo());
+  return agruparPorModulo(await permisos.catalogo());
 }
 
 module.exports = { listar, obtener, crear, actualizar, cambiarEstado, catalogo, asegurarNoBase };

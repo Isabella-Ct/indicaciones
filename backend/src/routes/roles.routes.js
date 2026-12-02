@@ -1,10 +1,10 @@
 // /api/v1/roles y /api/v1/permisos — SRS Apéndice B.1 §4.1 (spec 001-roles-permisos).
 // authenticate se aplica al montar el router (app.js); aquí cada ruta declara su permiso.
 const { Router } = require('express');
-const controller = require('./roles.controller');
-const esquemas = require('./roles.validator');
-const { authorize } = require('../../middleware/authorize');
-const { validate } = require('../../middleware/validate');
+const controller = require('../controllers/roles.controller');
+const esquemas = require('../utils/validadores/roles.validador');
+const { authorize } = require('../middleware/authorize');
+const { validate } = require('../middleware/validate');
 
 const rolesRouter = Router();
 

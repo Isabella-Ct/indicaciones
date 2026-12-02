@@ -1,15 +1,37 @@
+
 // Único lugar con SQL de roles y permisos. Acepta una conexión opcional para participar en la
 // transacción del servicio. Mapea snake_case (BD) ↔ camelCase (API). Sin SELECT *.
-const { pool } = require('../../config/database');
-const { escapeLike } = require('../../utils/sql');
-const { aIsoBogota } = require('../../utils/fechas');
+const { pool } = require('../config/database');
+const { Permiso } = require('./permiso.model');
+const { escapeLike } = require('../utils/sql');
+const { aIsoBogota } = require('../utils/fechas');
+
+/** Entidad Rol: campos en camelCase (API) ↔ columnas snake_case (BD). */
+class Rol {
+  constructor({ idRol, nombre, descripcion, esBase, estado, usuariosAsignados, usuariosActivos, createdAt, updatedAt }) {
+    Object.assign(this, { idRol, nombre, descripcion, esBase, estado, usuariosAsignados, usuariosActivos, createdAt, updatedAt });
+  }
+
+  static fromRow(fila) {
+    return aRol(fila);
+  }
+
+  /** Columnas simples de la entidad (los campos derivados, como conteos o textos compuestos, no se incluyen). */
+  toRow() {
+    return { id_rol: this.idRol, nombre: this.nombre, descripcion: this.descripcion, es_base: this.esBase, estado: this.estado };
+  }
+
+  toJSON() {
+    return { ...this };
+  }
+}
 
 const COLUMNAS_ROL = `r.id_rol, r.nombre, r.descripcion, r.es_base, r.estado, r.created_at, r.updated_at,
   COUNT(u.id_usuario) AS usuarios_asignados,
   COALESCE(SUM(u.estado = 'activo'), 0) AS usuarios_activos`;
 
 function aRol(fila) {
-  return {
+  return new Rol({
     idRol: fila.id_rol,
     nombre: fila.nombre,
     descripcion: fila.descripcion,
@@ -19,16 +41,8 @@ function aRol(fila) {
     usuariosActivos: Number(fila.usuarios_activos ?? 0),
     createdAt: aIsoBogota(fila.created_at),
     updatedAt: aIsoBogota(fila.updated_at),
-  };
+  });
 }
-
-const aPermiso = (f) => ({
-  idPermiso: f.id_permiso,
-  modulo: f.modulo,
-  accion: f.accion,
-  codigo: f.codigo,
-  descripcion: f.descripcion,
-});
 
 function filtros({ q, estado }) {
   const condiciones = [];
@@ -84,7 +98,7 @@ async function permisosDeRol(id, { conexion = pool } = {}) {
       ORDER BY p.id_permiso`,
     [id]
   );
-  return filas.map(aPermiso);
+  return filas.map(Permiso.fromRow);
 }
 
 /** FR-019: solo datos mínimos de los usuarios del rol. */
@@ -97,19 +111,6 @@ async function usuariosDeRol(id) {
     [id]
   );
   return filas.map((f) => ({ idUsuario: f.id_usuario, nombreCompleto: f.nombre_completo, estado: f.estado }));
-}
-
-/** Permisos del catálogo cuyos ids existen (para validar la entrada). */
-async function buscarPermisos(ids, { conexion = pool } = {}) {
-  if (ids.length === 0) return [];
-  const [filas] = await conexion.query(
-    `SELECT id_permiso, modulo, accion, codigo, descripcion
-       FROM permiso
-      WHERE id_permiso IN (?)
-      ORDER BY id_permiso`,
-    [ids]
-  );
-  return filas.map(aPermiso);
 }
 
 async function insertar({ nombre, descripcion }, { conexion }) {
@@ -140,23 +141,4 @@ async function cambiarEstado(id, estado, { conexion }) {
   await conexion.query('UPDATE rol SET estado = ? WHERE id_rol = ?', [estado, id]);
 }
 
-/** RF-ROL-15: catálogo completo en el orden de la semilla. */
-async function catalogo() {
-  const [filas] = await pool.query(
-    'SELECT id_permiso, modulo, accion, codigo, descripcion FROM permiso ORDER BY id_permiso'
-  );
-  return filas.map(aPermiso);
-}
-
-module.exports = {
-  listar,
-  obtenerPorId,
-  permisosDeRol,
-  usuariosDeRol,
-  buscarPermisos,
-  insertar,
-  actualizar,
-  reemplazarPermisos,
-  cambiarEstado,
-  catalogo,
-};
+module.exports = { Rol, listar, obtenerPorId, permisosDeRol, usuariosDeRol, insertar, actualizar, reemplazarPermisos, cambiarEstado };

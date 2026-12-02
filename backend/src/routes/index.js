@@ -10,7 +10,7 @@ const authRoutes = require('../modules/auth/auth.routes');
  * Se cargan de forma diferida para que cada spec agregue la suya aquí.
  */
 function rutasProtegidas() {
-  const { rolesRouter, permisosRouter } = require('../modules/roles/roles.routes');
+  const { rolesRouter, permisosRouter } = require('./roles.routes');
   return [
     // spec 001-roles-permisos
     { ruta: '/roles', router: rolesRouter },
