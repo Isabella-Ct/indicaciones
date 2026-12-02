@@ -263,11 +263,11 @@ Pantallas de la 008: `tarifas.html` (Configuración › Tarifas; solo lectura pa
 
 Pantallas de la 009: cobro en `movimientos.html` (liquidación con su detalle, método de pago, cambio en vivo y tercero), `facturas.html` (filtros y total filtrado), `factura.html` (comprobante de 80 mm, PDF, envío por correo, tercero y anulación), `caja.html` (cuadre del turno y cierres) y `mis-facturas.html` (Cliente). La facturación electrónica DIAN no se integra (TBD-02): las facturas quedan «pendientes de envío electrónico».
 
-Pantallas de la 010: `planes.html` (Configuración › Planes de membresía), `membresias.html` (listado, nueva suscripción con pago, renovar y cancelar) y `mi-membresia.html` (Cliente: vigencia con días restantes, aviso de renovación a 5 días o menos, historial de pagos, planes disponibles y suscripción de sus vehículos con tarjeta, transferencia o QR). El servidor marca las membresías vencidas al iniciar y cada día a las 00:05 de Bogotá (`src/tareas/programador.js`). La semilla trae 5 planes y ninguna membresía.
+Pantallas de la 010: `planes.html` (Configuración › Planes de membresía), `membresias.html` (listado, nueva suscripción con pago, renovar y cancelar) y `mi-membresia.html` (Cliente: vigencia con días restantes, aviso de renovación a 5 días o menos, historial de pagos, planes disponibles y suscripción de sus vehículos con tarjeta, transferencia o QR). El servidor marca las membresías vencidas al iniciar y cada día a las 00:05 de Bogotá (`src/config/tareas.js` y `src/services/tareas.service.js`). La semilla trae 5 planes y ninguna membresía.
 
 Pantallas de la 011: `descuentos.html` (Configuración › Descuentos: listado, nuevo, editar y activar/inactivar con confirmación) y la fila «Descuento» en el cobro de `movimientos.html` y en el comprobante de `factura.html`. La liquidación (`GET /movimientos/:id/liquidacion` y la salida) aplica, como máximo, el descuento activo y vigente a la hora de salida que más descuenta y devuelve `descuento`; con membresía o sin valor bruto no se aplica ninguno. La semilla trae 3 descuentos, ninguno vigente en noviembre de 2026.
 
-Pantallas de la 012: `mis-reservas.html` (Cliente: reservar con fecha, hora y celda libre o automática; cancelar) y `reservas.html` (personal: las del día por hora, con estado y búsqueda). La entrada de un vehículo dentro de su franja (inicio + 30 min) usa la celda reservada y cumple la reserva (`reserva` en la respuesta de `POST /movimientos`). El servidor corre cada minuto el control de reservas (`src/tareas/programador.js`): marca la celda como reservada desde la hora de inicio (o reasigna otra si está ocupada) y vence las no usadas, liberando la celda y avisando al cliente por correo.
+Pantallas de la 012: `mis-reservas.html` (Cliente: reservar con fecha, hora y celda libre o automática; cancelar) y `reservas.html` (personal: las del día por hora, con estado y búsqueda). La entrada de un vehículo dentro de su franja (inicio + 30 min) usa la celda reservada y cumple la reserva (`reserva` en la respuesta de `POST /movimientos`). El servidor corre cada minuto el control de reservas (`src/config/tareas.js` y `src/services/tareas.service.js`): marca la celda como reservada desde la hora de inicio (o reasigna otra si está ocupada) y vence las no usadas, liberando la celda y avisando al cliente por correo.
 
 Pantallas de la 013: `incidencias.html` (listado con búsqueda por código o placa y filtros; «Nueva incidencia» con placa registrada u ocasional, fecha no futura, descripción y evidencia) e `incidencia.html` (detalle con la evidencia privada, historial de seguimiento, nota y cierre con solución). Cada incidencia genera una alerta de tipo «incidencia» para el Administrador (la bandeja es de la spec 014); una cerrada ya no admite cambios. La evidencia se guarda en `backend/uploads/incidencias/` (fuera de git).
 
@@ -298,8 +298,12 @@ npm run test:api
 specs/NNN-modulo/            # spec.md, plan.md, research.md, data-model.md, contracts/, quickstart.md, tasks.md
 docs/                        # SRS, historias de usuario, diseño PARKO, prompts
 backend/
-  src/{app.js, server.js, config/, middlewares/, utils/}
-  src/modules/<modulo>/      # .routes · .controller · .service · .repository · .validator
+  src/index.js               # punto de entrada (servidor, tareas programadas, apagado ordenado)
+  src/config/                # app.js, database.js, env.js, tareas.js
+  src/routes/ · controllers/ # <recurso>.routes.js (+ index.js en /api/v1) · <recurso>.controller.js
+  src/services/              # <recurso>.service.js · reglas/<modulo>.reglas.js (funciones puras)
+  src/models/                # <entidad>.model.js: clase de la entidad + SQL (único lugar con SQL)
+  src/middleware/ · utils/   # auth, authorize, validate, upload… · validadores/ (zod), errores, respuesta, pdf, csv
   database/                  # schema.sql, seed.sql, CAMBIOS.md, reset.js
   docs/postman/              # colección y entorno de Newman (generada desde casos/*.js)
   tests/{unit, integration, setup}
@@ -312,7 +316,7 @@ frontend/
   assets/                    # íconos (sprite SVG) y favicon
 ```
 
-Capas del backend: `routes → controller → service → repository`. El SQL vive solo en los repositorios y las reglas de negocio en los servicios.
+Capas del backend: `routes → controllers → services → models`. El SQL vive solo en los models y las reglas de negocio en los services; el controller nunca importa models (candado en `backend/eslint.config.js`, constitución v1.1.0).
 
 ## Flujo de trabajo (spec-kit + Gitflow)
 

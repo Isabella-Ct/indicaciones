@@ -12,18 +12,18 @@
 
 ## Fase 2: Fundacional
 
-- [X] T002 [P] `backend/src/modules/descuentos/descuentos.reglas.js` (`corresponde`, `valorDe`, `elegir`, `situacion`) + `backend/tests/unit/descuentos.reglas.test.js`
-- [X] T003 [P] `aplicarDescuento` en `backend/src/modules/liquidaciones/liquidaciones.reglas.js` + casos en `backend/tests/unit/liquidaciones.reglas.test.js`
+- [X] T002 [P] `backend/src/services/reglas/descuentos.reglas.js` (`corresponde`, `valorDe`, `elegir`, `situacion`) + `backend/tests/unit/descuentos.reglas.test.js`
+- [X] T003 [P] `aplicarDescuento` en `backend/src/services/reglas/liquidaciones.reglas.js` + casos en `backend/tests/unit/liquidaciones.reglas.test.js`
 
 ## Fase 3: US1 — Configurar (P1) — HU-49
 
 - [X] T004 [US1] `backend/tests/integration/descuentos.test.js` bloque HU-49 E1–E4
-- [X] T005 [US1] `backend/src/modules/descuentos/` validator (data-model.md Descuento.nombre, Descuento.tipo, Descuento.valor, Descuento.aplica_tipo_cliente, Descuento.aplica_tipo_vehiculo, Descuento.minutos_minimos, Descuento.vigente_desde, Descuento.vigente_hasta, Descuento.estado), repository, service, controller y rutas (GET, POST, PUT); registro en `rutasProtegidas()`
+- [X] T005 [US1] `backend/src/{routes,controllers,services,models}/ (descuentos)` validator (data-model.md Descuento.nombre, Descuento.tipo, Descuento.valor, Descuento.aplica_tipo_cliente, Descuento.aplica_tipo_vehiculo, Descuento.minutos_minimos, Descuento.vigente_desde, Descuento.vigente_hasta, Descuento.estado), repository, service, controller y rutas (GET, POST, PUT); registro en `rutasProtegidas()`
 
 ## Fase 4: US2 — Aplicar en la liquidación (P1) — HU-50
 
 - [X] T006 [US2] Bloque HU-50 E1–E4 en `descuentos.test.js` (incluye la factura y el PDF)
-- [X] T007 [US2] `descuentosRepositorio.candidatos` y `liquidaciones.service.calcularPara` con el descuento (R-02; data-model.md Liquidacion.id_descuento, Liquidacion.valor_descuento); `liquidaciones.repository.insertar` guarda `id_descuento`; la guardada se muestra con su descuento; `factura.pdf.js` con el nombre
+- [X] T007 [US2] `descuentosRepositorio.candidatos` y `liquidaciones.service.calcularPara` con el descuento (R-02; data-model.md Liquidacion.id_descuento, Liquidacion.valor_descuento); `liquidacion.model.insertar` guarda `id_descuento`; la guardada se muestra con su descuento; `factura.pdf.js` con el nombre
 
 ## Fase 5: US3 — Activar o inactivar (P2) — HU-51
 

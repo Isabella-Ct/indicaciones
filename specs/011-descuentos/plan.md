@@ -52,9 +52,9 @@ En el frontend: Configuración › Descuentos y la fila del descuento en el cobr
 ```text
 backend/
 ├── database/{generar-seed.js, seed.sql}             # 3 descuentos
-├── src/modules/
-│   ├── descuentos/    descuentos.{routes,controller,service,repository,validator,reglas}.js
-│   ├── liquidaciones/ liquidaciones.{reglas,service,repository}.js   # aplicarDescuento, id_descuento
+├── src/{routes,controllers,services,models,utils}/   # capas (constitución v1.1.0)
+│   ├── routes/descuentos.routes.js · controllers/descuentos.controller.js · services/descuentos.service.js · models/descuento.model.js · utils/validadores/descuentos.validador.js · services/reglas/descuentos.reglas.js
+│   ├── services/reglas/liquidaciones.reglas.js · services/liquidaciones.service.js · models/liquidacion.model.js   # aplicarDescuento, id_descuento
 │   └── facturas/      factura.pdf.js                                 # línea del descuento
 ├── docs/postman/casos/011-descuentos.js
 └── tests/{unit/descuentos.reglas.test.js, unit/liquidaciones.reglas.test.js, integration/descuentos.test.js}

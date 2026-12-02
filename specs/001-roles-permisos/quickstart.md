@@ -15,7 +15,7 @@ cp .env.example .env            # completar DB_PASSWORD y JWT_SECRET (≥ 32 car
 cp .env.example .env.test       # mismo contenido con DB_NAME=parqueaderodb_test y NODE_ENV=test
 npm install
 npm run db:reset                # recrea parqueaderodb con schema.sql + seed.sql
-npm run dev                     # node --watch src/server.js → http://localhost:3000
+npm run dev                     # node --watch backend/src/index.js → http://localhost:3000
 ```
 
 Comprobación: `curl http://localhost:3000/api/v1/health` responde `{"ok":true,"data":{"estado":"ok","baseDatos":"ok",…}}`.

@@ -13,17 +13,17 @@
 
 ## Fase 2: Fundacional
 
-- [X] T003 [P] `backend/src/modules/movimientos/movimientos.reglas.js` (`minutosEstadia`, `masDe24h`, `puedeAnularOperador(entrada, ahora)`, `mensajePicoPlaca(placa, restriccion)`, `enmascararCorreo`) + `backend/tests/unit/movimientos.reglas.test.js`
+- [X] T003 [P] `backend/src/services/reglas/movimientos.reglas.js` (`minutosEstadia`, `masDe24h`, `puedeAnularOperador(entrada, ahora)`, `mensajePicoPlaca(placa, restriccion)`, `enmascararCorreo`) + `backend/tests/unit/movimientos.reglas.test.js`
 
 ## Fase 3: US1 — Registrar la entrada (P1) — HU-31
 
 - [X] T004 [US1] `backend/tests/integration/movimientos.test.js` bloque HU-31 E1–E6 (reloj fijado; parqueadero propio de la prueba)
-- [X] T005 [US1] `backend/src/modules/movimientos/` validator (data-model.md Movimiento.id_puerta_entrada, Movimiento.id_celda; placa y tipo como en la spec 005), repository (insertar movimiento y ticket, abierto por vehículo, obtener con joins, insertar intento rechazado), service `registrarEntrada` (R-03, R-04), controller y `POST /movimientos`; `obtenerPorPlaca` en `vehiculos.repository`; registro en `rutasProtegidas()`
+- [X] T005 [US1] `backend/src/{routes,controllers,services,models}/ (movimientos)` validator (data-model.md Movimiento.id_puerta_entrada, Movimiento.id_celda; placa y tipo como en la spec 005), repository (insertar movimiento y ticket, abierto por vehículo, obtener con joins, insertar intento rechazado), service `registrarEntrada` (R-03, R-04), controller y `POST /movimientos`; `obtenerPorPlaca` en `vehiculo.model`; registro en `rutasProtegidas()`
 
 ## Fase 4: US2 — Ticket (P1) — HU-32
 
 - [X] T006 [US2] `backend/tests/integration/tickets.test.js` HU-32 E1–E3 (correo con el transporte en memoria)
-- [X] T007 [US2] `backend/src/modules/tickets/` (R-05): `GET /tickets/:codigo` y `POST /tickets/:codigo/envio`
+- [X] T007 [US2] `backend/src/{routes,controllers,services,models}/ (tickets)` (R-05): `GET /tickets/:codigo` y `POST /tickets/:codigo/envio`
 
 ## Fase 5: US3 — Registrar la salida (P1) — HU-33
 

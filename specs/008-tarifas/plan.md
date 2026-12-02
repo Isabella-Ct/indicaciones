@@ -54,8 +54,8 @@ En el frontend: Configuración › Tarifas y la sección «Tarifas» de la pági
 ```text
 backend/
 ├── database/{generar-seed.js, seed.sql}             # 5 tarifas
-├── src/app.js                                       # GET /tarifas?vigentes=true público
-├── src/modules/tarifas/ tarifas.{routes,controller,service,repository,validator,reglas}.js
+├── backend/src/config/app.js                                       # GET /tarifas?vigentes=true público
+├── backend/src/{routes,controllers,services,models}/ (tarifas) tarifas.{routes,controller,service,model,validador,reglas}.js
 ├── docs/postman/casos/008-tarifas.js
 └── tests/{unit/tarifas.reglas.test.js, integration/tarifas.test.js}
 
@@ -97,7 +97,7 @@ herramientas/paginas-008.js
 
 | RNF | Cómo | Dónde |
 |---|---|---|
-| RNF-SEG-03 | router público solo para `vigentes=true` | `app.js`, `tarifas.routes.js` |
+| RNF-SEG-03 | router público solo para `vigentes=true` | `config/app.js`, `tarifas.routes.js` |
 | RNF-SEG-04 | `authorize('tarifas.*')` | rutas |
 | RNF-SEG-07 | bitácora de crear, cerrar, editar y cambiar estado | service |
 | RNF-REN-02 | consultas por `idx_tarifa_vigencia` | repository |

@@ -23,7 +23,7 @@ Diferencias de forma de los datos (v1 → v2): `id` → `idRol`; `nombre` igual;
 
 ## 2. Servido por Express
 
-- `app.js` monta `/api/v1/*` **antes** que `express.static(frontend/)`. Un 404 bajo `/api` responde JSON `{ok:false,error:{code:'RUTA_NO_ENCONTRADA'}}`; fuera de `/api` responde con `frontend/404.html`.
+- `config/app.js` monta `/api/v1/*` **antes** que `express.static(frontend/)`. Un 404 bajo `/api` responde JSON `{ok:false,error:{code:'RUTA_NO_ENCONTRADA'}}`; fuera de `/api` responde con `frontend/404.html`.
 - El frontend y la API comparten origen, así que CORS solo se habilita si `CORS_ORIGIN` está definido (por ejemplo, en desarrollo con Live Server).
 
 ## 3. Capa de servicios

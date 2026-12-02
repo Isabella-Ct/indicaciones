@@ -27,7 +27,7 @@ description: "Lista de tareas de 001-roles-permisos (incluye Preparación y Fund
 - [X] T001 Crear el tag `v0.9.0-legado` sobre el commit `ba86248` (último estado v1 en `main`) y subirlo a `origin`
 - [X] T002 Retirar los módulos v1 de `backend/src/modules/` (todos), `backend/src/jobs/`, `backend/src/realtime/` y las pruebas v1 de `backend/tests/*.test.js`; conservar y adaptar después `backend/src/utils/{fechas,placas,pdf,csv,dinero,sql}.js`
 - [X] T003 Retirar el frontend v1 (`frontend/app/`, `frontend/js/pages/`, `frontend/js/services/`, `frontend/js/utils/`, `frontend/styles/`) dejando una copia de referencia de los CSS de PARKO para T018; mover la colección `postman/` de la raíz a `backend/docs/postman/` (se reescribe en T020)
-- [X] T004 Actualizar `backend/package.json`: `engines.node` `20.x`; scripts `dev` (`node --watch src/server.js`), `start`, `test`, `test:cobertura`, `test:api` (newman), `lint`, `format`, `db:reset`, `db:seed:generar`; quitar `cookie-parser` y `nodemon`; configurar Jest (`globalSetup`, `globalTeardown`, `testMatch` de `tests/unit` y `tests/integration`, cobertura de `src/modules/**/*.service.js` ≥ 80 %)
+- [X] T004 Actualizar `backend/package.json`: `engines.node` `20.x`; scripts `dev` (`node --watch backend/src/index.js`), `start`, `test`, `test:cobertura`, `test:api` (newman), `lint`, `format`, `db:reset`, `db:seed:generar`; quitar `cookie-parser` y `nodemon`; configurar Jest (`globalSetup`, `globalTeardown`, `testMatch` de `tests/unit` y `tests/integration`, cobertura de `src/services/**/*.service.js` ≥ 80 %)
 - [X] T005 [P] Crear `backend/.nvmrc` (`20`) y reescribir `backend/.env.example` con `PORT, NODE_ENV, TZ, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, JWT_SECRET, JWT_EXPIRES_IN, BCRYPT_COSTO, CORS_ORIGIN, TRUST_PROXY, LOGIN_LIMITE_IP`, cada una documentada
 - [X] T006 [P] Ajustar `backend/eslint.config.js` y `.prettierrc` a la nueva estructura (`backend/src`, `backend/tests`, `frontend/js`) y prohibir `innerHTML`/`outerHTML`/`insertAdjacentHTML` en `frontend/js` (`no-restricted-properties`)
 
@@ -48,18 +48,18 @@ description: "Lista de tareas de 001-roles-permisos (incluye Preparación y Fund
 
 ### Núcleo del backend
 
-- [X] T011 [P] `backend/src/config/env.js`: validar con zod todas las variables de T005 (falla al arrancar si falta alguna, y exige `JWT_SECRET` ≥ 32 en producción); `backend/src/config/db.js`: pool `mysql2/promise` con `timezone:'-05:00'`, `SET time_zone` al conectar y `withTransaction(fn)`
+- [X] T011 [P] `backend/src/config/env.js`: validar con zod todas las variables de T005 (falla al arrancar si falta alguna, y exige `JWT_SECRET` ≥ 32 en producción); `backend/src/config/database.js`: pool `mysql2/promise` con `timezone:'-05:00'`, `SET time_zone` al conectar y `withTransaction(fn)`
 - [X] T012 [P] `backend/src/utils/errores.js` (AppError con `status/code/message/details`, fábricas `validacion`, `solicitudInvalida`, `noAutenticado`, `sinPermiso`, `noEncontrado`, `conflicto`) y `backend/src/utils/respuesta.js` (`ok`, `creado`, `sinContenido` con el sobre `{ok,data,meta}`)
 - [X] T013 [P] `backend/src/utils/paginacion.js` (zod `page`/`limit`/`q`, de 1 a 100, valor por defecto 10 → `{limit, offset, meta(total)}`) y `backend/src/utils/sql.js` (`escapeLike`, `aCamel`)
-- [X] T014 [P] `backend/src/utils/bitacora.js` (escribe `data-model.md` Bitacora.accion/entidad/id_registro; `registrarBitacora(conexion, {idUsuario, accion, entidad, idRegistro, anterior, nuevo, ip})`, sin guardar nunca `contrasena_hash`) y `backend/src/utils/consecutivos.js` (`siguienteConsecutivo(conexion, clave)` con `FOR UPDATE`)
-- [X] T015 Middlewares en `backend/src/middlewares/`:
+- [X] T014 [P] `backend/src/models/bitacora.model.js` (escribe `data-model.md` Bitacora.accion/entidad/id_registro; `registrarBitacora(conexion, {idUsuario, accion, entidad, idRegistro, anterior, nuevo, ip})`, sin guardar nunca `contrasena_hash`) y `backend/src/models/consecutivo.model.js` (`siguienteConsecutivo(conexion, clave)` con `FOR UPDATE`)
+- [X] T015 Middlewares en `backend/src/middleware/`:
   - `validate.js`: zod → `req.validado`, 422 con `details[{campo,mensaje}]`;
   - `authenticate.js`: Bearer → verificar firma, sesión por `jti` no revocada ni vencida y usuario `activo` → `req.usuario = {idUsuario, rol, permisos}`; 401 `NO_AUTENTICADO`;
   - `authorize.js`: `authorize(codigo)` → 403 `SIN_PERMISO`;
   - `rate-limit.js`: login por IP → 429 `DEMASIADAS_PETICIONES`;
   - `error-handler.js`: `AppError`; JSON inválido 400; `ER_DUP_ENTRY` 409; 500 sin stack fuera de desarrollo; 404 JSON bajo `/api` y `frontend/404.html` fuera de `/api`.
-- [X] T016 `backend/src/app.js` (helmet, cors solo si existe `CORS_ORIGIN`, `express.json({limit:'100kb'})`, router `/api/v1`, estáticos de `frontend/`, 404, errorHandler) y `backend/src/server.js` (listen y cierre ordenado del pool con SIGINT/SIGTERM)
-- [X] T017 Módulo `backend/src/modules/salud/` (`GET /api/v1/health` con ping a la BD → 200 o 503 `BD_NO_DISPONIBLE`) y módulo `backend/src/modules/auth/` con las capas routes/controller/service/repository/validator: `POST /api/v1/auth/login` según [contracts/openapi.yaml](contracts/openapi.yaml) (`LoginEntrada` → `Sesion`; mensaje genérico 401 `CREDENCIALES_INVALIDAS` para credencial errada **o** usuario inactivo; permisos del rol leídos al iniciar sesión; inserta en `data-model.md` Sesion.jti; rate limit)
+- [X] T016 `backend/src/config/app.js` (helmet, cors solo si existe `CORS_ORIGIN`, `express.json({limit:'100kb'})`, router `/api/v1`, estáticos de `frontend/`, 404, errorHandler) y `backend/src/index.js` (listen y cierre ordenado del pool con SIGINT/SIGTERM)
+- [X] T017 Módulo `backend/src/{routes,controllers,services,models}/ (salud)` (`GET /api/v1/health` con ping a la BD → 200 o 503 `BD_NO_DISPONIBLE`) y módulo `backend/src/{routes,controllers,services,models}/ (auth)` con las capas routes/controller/service/model/validador: `POST /api/v1/auth/login` según [contracts/openapi.yaml](contracts/openapi.yaml) (`LoginEntrada` → `Sesion`; mensaje genérico 401 `CREDENCIALES_INVALIDAS` para credencial errada **o** usuario inactivo; permisos del rol leídos al iniciar sesión; inserta en `data-model.md` Sesion.jti; rate limit)
 
 ### Frontend: armazón
 
@@ -92,11 +92,11 @@ description: "Lista de tareas de 001-roles-permisos (incluye Preparación y Fund
 
 ### Implementación de la historia 1
 
-- [X] T028 [P] [US1] `backend/src/modules/roles/roles.reglas.js`: funciones puras de T026 y `agruparPorModulo(permisos)`
-- [X] T029 [P] [US1] `backend/src/modules/roles/roles.validator.js`: esquemas zod `params.id`, `query` del listado (paginación + `estado`), `RolEntrada` (`data-model.md` Rol.nombre 3–40 con recorte, Rol.descripcion ≤150 o null, `permisos` ≥1 enteros únicos) y `estado` (`data-model.md` Rol.estado)
-- [X] T030 [US1] `backend/src/modules/roles/roles.repository.js`: `listar({q, estado, limit, offset})` con `COUNT` de usuarios asignados y activos en una consulta + `contar`, `obtenerPorId(conexion, id, {bloquear})`, `permisosDeRol`, `usuariosDeRol` (solo `id_usuario, nombre_completo, estado`), `insertar`, `actualizar`, `reemplazarPermisos`, `cambiarEstado`, `contarUsuariosActivos`, `existenPermisos(ids)`, `catalogo()`; snake → camel; sin `SELECT *`
-- [X] T031 [US1] `backend/src/modules/roles/roles.service.js`: `listar` y la regla de rol base (`asegurarNoBase` → 409 `ROL_BASE_INMUTABLE`) que usan T042 y T047
-- [X] T032 [US1] `backend/src/modules/roles/roles.controller.js` + `roles.routes.js` (`GET /roles` con `authenticate` + `authorize('roles.ver')` + `validate`), montados en `backend/src/app.js`
+- [X] T028 [P] [US1] `backend/src/services/reglas/roles.reglas.js`: funciones puras de T026 y `agruparPorModulo(permisos)`
+- [X] T029 [P] [US1] `backend/src/utils/validadores/roles.validador.js`: esquemas zod `params.id`, `query` del listado (paginación + `estado`), `RolEntrada` (`data-model.md` Rol.nombre 3–40 con recorte, Rol.descripcion ≤150 o null, `permisos` ≥1 enteros únicos) y `estado` (`data-model.md` Rol.estado)
+- [X] T030 [US1] `backend/src/models/rol.model.js, backend/src/models/permiso.model.js`: `listar({q, estado, limit, offset})` con `COUNT` de usuarios asignados y activos en una consulta + `contar`, `obtenerPorId(conexion, id, {bloquear})`, `permisosDeRol`, `usuariosDeRol` (solo `id_usuario, nombre_completo, estado`), `insertar`, `actualizar`, `reemplazarPermisos`, `cambiarEstado`, `contarUsuariosActivos`, `existenPermisos(ids)`, `catalogo()`; snake → camel; sin `SELECT *`
+- [X] T031 [US1] `backend/src/services/roles.service.js`: `listar` y la regla de rol base (`asegurarNoBase` → 409 `ROL_BASE_INMUTABLE`) que usan T042 y T047
+- [X] T032 [US1] `backend/src/controllers/roles.controller.js` + `roles.routes.js` (`GET /roles` con `authenticate` + `authorize('roles.ver')` + `validate`), montados en `backend/src/config/app.js`
 
 **Punto de control**: HU-01 en verde. Es el MVP mínimo del control de acceso.
 
@@ -114,8 +114,8 @@ description: "Lista de tareas de 001-roles-permisos (incluye Preparación y Fund
 
 ### Implementación de la historia 2
 
-- [X] T034 [US2] `rolesService.crear(datos, actor)` en `backend/src/modules/roles/roles.service.js`: `withTransaction`; valida que los permisos existan (si no → 422 con campo `permisos`); inserta rol + `rol_permiso` (sin duplicados); `registrarBitacora(accion:'crear', entidad:'rol')`; traduce `ER_DUP_ENTRY` en `uq_rol_nombre` a 409 `ROL_DUPLICADO`; devuelve el `RolDetalle`
-- [X] T035 [US2] Ruta `POST /roles` (`authorize('roles.crear')`) y controlador `crear` → 201 en `backend/src/modules/roles/roles.{routes,controller}.js`
+- [X] T034 [US2] `rolesService.crear(datos, actor)` en `backend/src/services/roles.service.js`: `withTransaction`; valida que los permisos existan (si no → 422 con campo `permisos`); inserta rol + `rol_permiso` (sin duplicados); `registrarBitacora(accion:'crear', entidad:'rol')`; traduce `ER_DUP_ENTRY` en `uq_rol_nombre` a 409 `ROL_DUPLICADO`; devuelve el `RolDetalle`
+- [X] T035 [US2] Ruta `POST /roles` (`authorize('roles.crear')`) y controlador `crear` → 201 en `backend/src/routes/roles.routes.js, backend/src/controllers/roles.controller.js`
 
 **Punto de control**: HU-01 y HU-02 en verde.
 
@@ -133,8 +133,8 @@ description: "Lista de tareas de 001-roles-permisos (incluye Preparación y Fund
 
 ### Implementación de la historia 3
 
-- [X] T037 [US3] `rolesService.obtener(id)` (404 `ROL_NO_ENCONTRADO`; agrupa con `agruparPorModulo`) y filtros `q`/`estado` en `rolesService.listar` en `backend/src/modules/roles/roles.service.js`
-- [X] T038 [US3] Ruta `GET /roles/:id` (`authorize('roles.ver')`) y controlador `obtener` en `backend/src/modules/roles/roles.{routes,controller}.js`
+- [X] T037 [US3] `rolesService.obtener(id)` (404 `ROL_NO_ENCONTRADO`; agrupa con `agruparPorModulo`) y filtros `q`/`estado` en `rolesService.listar` en `backend/src/services/roles.service.js`
+- [X] T038 [US3] Ruta `GET /roles/:id` (`authorize('roles.ver')`) y controlador `obtener` en `backend/src/routes/roles.routes.js, backend/src/controllers/roles.controller.js`
 
 **Punto de control**: HU-01 a HU-03 en verde.
 
@@ -152,8 +152,8 @@ description: "Lista de tareas de 001-roles-permisos (incluye Preparación y Fund
 
 ### Implementación de la historia 4
 
-- [X] T040 [US4] `rolesService.actualizar(id, datos, actor)` en `backend/src/modules/roles/roles.service.js`: `withTransaction` + `obtenerPorId(..., {bloquear:true})`; 404; si `es_base` y `esRenombre` → 409; si es el rol Administrador y `faltanProtegidos` → 409; valida que los permisos existan; `actualizar` + `reemplazarPermisos`; `registrarBitacora(accion:'editar')` con la diferencia; `ER_DUP_ENTRY` → 409
-- [X] T041 [US4] Ruta `PUT /roles/:id` (`authorize('roles.editar')`) y controlador `actualizar` en `backend/src/modules/roles/roles.{routes,controller}.js`
+- [X] T040 [US4] `rolesService.actualizar(id, datos, actor)` en `backend/src/services/roles.service.js`: `withTransaction` + `obtenerPorId(..., {bloquear:true})`; 404; si `es_base` y `esRenombre` → 409; si es el rol Administrador y `faltanProtegidos` → 409; valida que los permisos existan; `actualizar` + `reemplazarPermisos`; `registrarBitacora(accion:'editar')` con la diferencia; `ER_DUP_ENTRY` → 409
+- [X] T041 [US4] Ruta `PUT /roles/:id` (`authorize('roles.editar')`) y controlador `actualizar` en `backend/src/routes/roles.routes.js, backend/src/controllers/roles.controller.js`
 
 **Punto de control**: HU-01 a HU-04 en verde.
 
@@ -171,8 +171,8 @@ description: "Lista de tareas de 001-roles-permisos (incluye Preparación y Fund
 
 ### Implementación de la historia 5
 
-- [X] T043 [US5] `rolesService.cambiarEstado(id, estado, actor)` en `backend/src/modules/roles/roles.service.js`: `withTransaction` + bloqueo del rol; 404; sin cambios → devuelve el actual; si `inactivo`: rol base → 409 y `contarUsuariosActivos > 0` → 409 con N; `cambiarEstado` + `registrarBitacora`
-- [X] T044 [US5] Ruta `PATCH /roles/:id/estado` (`authorize('roles.cambiar_estado')`) y controlador `cambiarEstado` en `backend/src/modules/roles/roles.{routes,controller}.js`
+- [X] T043 [US5] `rolesService.cambiarEstado(id, estado, actor)` en `backend/src/services/roles.service.js`: `withTransaction` + bloqueo del rol; 404; sin cambios → devuelve el actual; si `inactivo`: rol base → 409 y `contarUsuariosActivos > 0` → 409 con N; `cambiarEstado` + `registrarBitacora`
+- [X] T044 [US5] Ruta `PATCH /roles/:id/estado` (`authorize('roles.cambiar_estado')`) y controlador `cambiarEstado` en `backend/src/routes/roles.routes.js, backend/src/controllers/roles.controller.js`
 
 **Punto de control**: HU-01 a HU-05 en verde.
 
@@ -190,7 +190,7 @@ description: "Lista de tareas de 001-roles-permisos (incluye Preparación y Fund
 
 ### Implementación de la historia 6
 
-- [X] T046 [US6] `rolesService.catalogo()` + ruta `GET /permisos` (`authorize('roles.ver')`) montada en `/api/v1` desde `backend/src/modules/roles/roles.routes.js` (exporta `rolesRouter` y `permisosRouter`)
+- [X] T046 [US6] `rolesService.catalogo()` + ruta `GET /permisos` (`authorize('roles.ver')`) montada en `/api/v1` desde `backend/src/routes/roles.routes.js` (exporta `rolesRouter` y `permisosRouter`)
 
 **Punto de control**: las 6 historias en verde en la API.
 
@@ -246,8 +246,8 @@ description: "Lista de tareas de 001-roles-permisos (incluye Preparación y Fund
 ## Ejemplo de paralelismo: historia 1
 
 ```text
-T026 roles.reglas.test.js   ∥   T028 roles.reglas.js   ∥   T029 roles.validator.js
-→ T030 roles.repository.js → T031 roles.service.js → T032 controller + routes → T027 HU-01 en verde
+T026 roles.reglas.test.js   ∥   T028 roles.reglas.js   ∥   T029 roles.validador.js
+→ T030 rol.model.js, permiso.model.js → T031 roles.service.js → T032 controller + routes → T027 HU-01 en verde
 ```
 
 ## Estrategia de implementación

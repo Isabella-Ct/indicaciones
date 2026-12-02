@@ -57,8 +57,8 @@ backend/
 │   ├── migrations/001_historial_propietario.sql
 │   ├── {generar-seed.js, seed.sql}                  # 6 vehículos y sus periodos
 │   └── CAMBIOS.md
-├── src/modules/vehiculos/ vehiculos.{routes,controller,service,repository,validator,reglas}.js
-├── src/modules/usuarios/usuarios.routes.js           # + GET /me/vehiculos
+├── backend/src/{routes,controllers,services,models}/ (vehiculos) vehiculos.{routes,controller,service,model,validador,reglas}.js
+├── backend/src/routes/usuarios.routes.js           # + GET /me/vehiculos
 ├── src/utils/fechas.js                               # + anioActualBogota
 ├── docs/postman/casos/005-vehiculos.js
 └── tests/{unit/vehiculos.reglas.test.js, integration/vehiculos.test.js}
@@ -104,8 +104,8 @@ herramientas/paginas-005.js
 |---|---|---|
 | RNF-SEG-04 | `authorize('vehiculos.*')` + regla de reasignación con `vehiculos.editar` | rutas, `vehiculos.service` |
 | RNF-SEG-07 | bitácora de crear, editar y propietario en la misma transacción | `vehiculos.service` |
-| RNF-PRI-02 | `/usuarios/me/vehiculos` filtra por la sesión | `vehiculos.repository` |
-| RNF-REN-02 | consultas con índices | `vehiculos.repository` |
+| RNF-PRI-02 | `/usuarios/me/vehiculos` filtra por la sesión | `vehiculo.model` |
+| RNF-REN-02 | consultas con índices | `vehiculo.model` |
 | RNF-USA-01/04 | errores junto al campo; mosaicos con radios; tabla con scroll en móvil | páginas 005 |
 | RNF-CAL-03 | Postman 005 | `casos/005-vehiculos.js` |
 

@@ -14,7 +14,7 @@ Precedencia: rúbrica → constitución → SRS v2.0 → HU → spec → `CLAUDE
 
 ## R-02 · Cliente HTTP (constitución §VII)
 
-- **Decisión**: `src/integrations/nager.js` con el `fetch` global de Node 20 y `AbortController` (`NAGER_TIEMPO_ESPERA_MS`, 5000). Errores tipificados (`AppError`):
+- **Decisión**: `backend/src/services/festivos-externos.service.js` con el `fetch` global de Node 20 y `AbortController` (`NAGER_TIEMPO_ESPERA_MS`, 5000). Errores tipificados (`AppError`):
   - tiempo agotado → 504 `FESTIVOS_TIEMPO_AGOTADO`;
   - sin red o HTTP 5xx → 503 `FESTIVOS_NO_DISPONIBLE`;
   - HTTP 4xx, no es JSON o no es un arreglo con fechas válidas → 502 `FESTIVOS_RESPUESTA_INVALIDA`.
