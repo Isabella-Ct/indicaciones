@@ -1,6 +1,6 @@
 // Pruebas de integración de las alertas para el Administrador (spec 014: HU-60). El reloj queda fijo; cada prueba usa
 // una sede propia para que la ocupación no dependa de otras suites.
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const alertas = require('../../src/modules/alertas/alertas.service');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { placaAleatoria, crearVehiculo, abrirMovimiento } = require('../setup/infraestructura');

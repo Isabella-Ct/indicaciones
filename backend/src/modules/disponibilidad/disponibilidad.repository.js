@@ -1,5 +1,5 @@
 // SQL de la disponibilidad pública (spec 004 research R-09): una sola consulta agrupada, sin datos personales.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 
 /** Parqueaderos activos con disponibles y total (sin inhabilitadas) por tipo. */
 async function porParqueadero({ idParqueadero } = {}) {

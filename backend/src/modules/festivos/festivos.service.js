@@ -2,12 +2,12 @@
 // festivo de una fecha para el pico y placa (HU-68) y administración (HU-69). La API se consulta fuera de la
 // transacción; con una respuesta válida, los cambios se guardan en una sola (research R-04). Los fallos de la API no
 // cambian nada y quedan en la bitácora.
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./festivos.repository');
-const nager = require('../../integrations/nager');
+const nager = require('../../services/festivos-externos.service');
 const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
+const { registrarBitacora } = require('../../models/bitacora.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { enBogota, nombreDia } = require('../../utils/fechas');
 const { nacionales, accionAlSincronizar } = require('./festivos.reglas');

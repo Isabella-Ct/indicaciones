@@ -1,6 +1,6 @@
 // Único lugar con SQL de incidencias y su seguimiento (spec 013), y de la alerta «incidencia» para el
 // Administrador (RF-INC-04; la bandeja es de la spec 014). Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 
 const COLUMNAS = `i.id_incidencia, i.codigo, i.tipo, i.estado, i.fecha_hora_evento, i.descripcion, i.evidencia_url, i.solucion,

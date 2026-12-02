@@ -1,7 +1,7 @@
 // Esquemas de entrada de acceso (contracts/openapi.yaml de las specs 001 y 003). Reglas de la contraseña
 // nueva: 8–64 caracteres, al menos una letra y un número, y confirmación igual (spec 003 research R-03).
 const { z } = require('zod');
-const { TIPOS_DOCUMENTO } = require('../../config/constantes');
+const { TIPOS_DOCUMENTO } = require('../../utils/constantes');
 const { campos } = require('../usuarios/usuarios.validator');
 const { normalizarDocumento } = require('../usuarios/usuarios.reglas');
 

@@ -1,10 +1,10 @@
 // Reglas de celdas (spec 004): RF-CLD-09..21, RN-09, RN-10, RNF-SAF-01. Además ofrece a la spec 007 las
 // operaciones de dominio ocupar, liberar y sugerir, que corren dentro de la transacción del movimiento.
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./celdas.repository');
 const { codigosDelRango, transicionManual } = require('./celdas.reglas');
 const { errores, AppError } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
+const { registrarBitacora } = require('../../models/bitacora.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 
 const NO_ENCONTRADA = () => errores.noEncontrado('Celda no encontrada.', 'CELDA_NO_ENCONTRADA');

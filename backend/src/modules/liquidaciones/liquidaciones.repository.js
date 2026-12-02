@@ -1,6 +1,6 @@
 // Único lugar con SQL de liquidaciones (spec 009). Lee el movimiento con su vehículo, la liquidación guardada,
 // la membresía que cubre la estadía y escribe la alerta «sin tarifa» (spec 014). Acepta una conexión opcional.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 
 const numero = (v) => (v === null || v === undefined ? null : Number(v));
 

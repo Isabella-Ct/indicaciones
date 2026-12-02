@@ -3,7 +3,7 @@
 const repositorio = require('./tickets.repository');
 const movimientos = require('../movimientos/movimientos.repository');
 const { publico } = require('../movimientos/movimientos.service');
-const { enviarCorreo } = require('../../integrations/correo');
+const { enviarCorreo } = require('../../services/correo.service');
 const { errores } = require('../../utils/errores');
 const { formatearFechaHora } = require('../../utils/fechas');
 const { enmascararCorreo } = require('../movimientos/movimientos.reglas');

@@ -1,6 +1,6 @@
 // Pagos y facturas (spec 009): RF-FAC-05..16, RN-22. El pago y su factura numerada nacen en la misma
 // transacción (research R-04); el comprobante se emite con POST /facturas (tercero y PDF por correo, R-05).
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./facturas.repository');
 const liquidacionesRepositorio = require('../liquidaciones/liquidaciones.repository');
 const liquidaciones = require('../liquidaciones/liquidaciones.service');
@@ -8,8 +8,8 @@ const { generarPdf } = require('./factura.pdf');
 const notificaciones = require('../notificaciones/notificaciones.service');
 const reloj = require('../../utils/reloj');
 const { AppError, errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
-const { siguienteConsecutivo } = require('../../utils/consecutivos');
+const { registrarBitacora } = require('../../models/bitacora.model');
+const { siguienteConsecutivo } = require('../../models/consecutivo.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { sumarDias } = require('../../utils/fechas');
 const { pesos } = require('../liquidaciones/liquidaciones.reglas');

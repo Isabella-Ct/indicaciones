@@ -1,6 +1,6 @@
 // Pruebas de integración de pico y placa (spec 006: HU-29, HU-30). La semilla trae lunes a viernes para
 // carros y motos; aquí cada prueba usa el sábado o el domingo con su propia vigencia futura (research R-08).
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const restricciones = require('../../src/modules/restricciones/restricciones.service');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 

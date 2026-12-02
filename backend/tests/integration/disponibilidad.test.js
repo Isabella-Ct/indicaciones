@@ -1,5 +1,5 @@
 // Pruebas de la disponibilidad pública (spec 004: HU-24).
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe } = require('../setup/helpers');
 const { crearParqueadero, crearCeldas, crearVehiculo, ocuparPorSql } = require('../setup/infraestructura');
 

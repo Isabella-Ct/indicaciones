@@ -1,5 +1,5 @@
 // Único lugar con SQL de descuentos (spec 011). Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 
 const COLUMNAS = `d.id_descuento, d.nombre, d.tipo, d.valor, d.aplica_tipo_cliente, d.aplica_tipo_vehiculo, d.minutos_minimos,

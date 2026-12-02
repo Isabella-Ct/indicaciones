@@ -1,0 +1,69 @@
+// Agrupa todas las rutas bajo /api/v1 (se monta desde config/app.js).
+const express = require('express');
+const { authenticate } = require('../middleware/auth');
+const saludRoutes = require('./salud.routes');
+const authRoutes = require('../modules/auth/auth.routes');
+
+/**
+ * Rutas protegidas: cada módulo exporta { ruta, router }. Todas pasan por authenticate
+ * (RNF-SEG-03) y cada endpoint declara su permiso con authorize (RNF-SEG-04).
+ * Se cargan de forma diferida para que cada spec agregue la suya aquí.
+ */
+function rutasProtegidas() {
+  const { rolesRouter, permisosRouter } = require('../modules/roles/roles.routes');
+  return [
+    // spec 001-roles-permisos
+    { ruta: '/roles', router: rolesRouter },
+    { ruta: '/permisos', router: permisosRouter },
+    // spec 002-gestion-usuarios
+    { ruta: '/usuarios', router: require('../modules/usuarios/usuarios.routes') },
+    // spec 004-parqueaderos-celdas
+    { ruta: '/parqueaderos', router: require('../modules/parqueaderos/parqueaderos.routes').parqueaderosRouter },
+    { ruta: '/puertas', router: require('../modules/parqueaderos/parqueaderos.routes').puertasRouter },
+    { ruta: '/celdas', router: require('../modules/celdas/celdas.routes') },
+    // spec 005-vehiculos
+    { ruta: '/vehiculos', router: require('../modules/vehiculos/vehiculos.routes') },
+    // spec 006-pico-y-placa
+    { ruta: '/restricciones-placa', router: require('../modules/restricciones/restricciones.routes') },
+    // spec 007-control-ingreso-salida
+    { ruta: '/movimientos', router: require('../modules/movimientos/movimientos.routes') },
+    { ruta: '/tickets', router: require('../modules/tickets/tickets.routes') },
+    // spec 008-tarifas (GET ?vigentes=true es público: ver arriba)
+    { ruta: '/tarifas', router: require('../modules/tarifas/tarifas.routes').tarifasRouter },
+    // spec 009-facturacion-pagos
+    { ruta: '/pagos', router: require('../modules/facturas/facturas.routes').pagosRouter },
+    { ruta: '/facturas', router: require('../modules/facturas/facturas.routes').facturasRouter },
+    { ruta: '/caja', router: require('../modules/caja/caja.routes') },
+    // spec 010-membresias
+    { ruta: '/planes-membresia', router: require('../modules/planes/planes.routes') },
+    { ruta: '/membresias', router: require('../modules/membresias/membresias.routes') },
+    // spec 011-descuentos
+    { ruta: '/descuentos', router: require('../modules/descuentos/descuentos.routes') },
+    // spec 012-reservas
+    { ruta: '/reservas', router: require('../modules/reservas/reservas.routes') },
+    // spec 013-incidencias
+    { ruta: '/incidencias', router: require('../modules/incidencias/incidencias.routes') },
+    // spec 014-monitoreo-alertas (POST /lecturas-placa usa la clave de integración: ver arriba)
+    { ruta: '/lecturas-placa', router: require('../modules/lecturas/lecturas.routes').lecturasRouter },
+    { ruta: '/alertas', router: require('../modules/alertas/alertas.routes') },
+    { ruta: '/notificaciones', router: require('../modules/notificaciones/notificaciones.routes') },
+    // spec 015-reportes-indicadores
+    { ruta: '/reportes', router: require('../modules/reportes/reportes.routes').reportesRouter },
+    { ruta: '/indicadores', router: require('../modules/reportes/reportes.routes').indicadoresRouter },
+    // spec 016-festivos-pico-placa (API externa Nager.Date)
+    { ruta: '/festivos', router: require('../modules/festivos/festivos.routes') },
+  ];
+}
+
+const api = express.Router();
+// Públicas (RNF-SEG-03)
+api.use('/health', saludRoutes);
+api.use('/auth', authRoutes);
+api.use('/disponibilidad', require('../modules/disponibilidad/disponibilidad.routes'));
+api.use('/tarifas', require('../modules/tarifas/tarifas.routes').tarifasPublicasRouter);
+// Servicio de reconocimiento de placas: clave de integración, no sesión (spec 014, RF-MON-01).
+api.use('/lecturas-placa', require('../modules/lecturas/lecturas.routes').lecturasIntegracionRouter);
+// Protegidas
+for (const { ruta, router } of rutasProtegidas()) api.use(ruta, authenticate, router);
+
+module.exports = api;

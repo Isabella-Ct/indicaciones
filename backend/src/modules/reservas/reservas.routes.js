@@ -4,8 +4,8 @@
 const { Router } = require('express');
 const controller = require('./reservas.controller');
 const esquemas = require('./reservas.validator');
-const { authorize } = require('../../middlewares/authorize');
-const { validate } = require('../../middlewares/validate');
+const { authorize } = require('../../middleware/authorize');
+const { validate } = require('../../middleware/validate');
 
 const router = Router();
 

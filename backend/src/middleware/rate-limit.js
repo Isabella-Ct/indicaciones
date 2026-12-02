@@ -2,7 +2,7 @@
 // por documento de RN-07, que completa la spec 003). Justificado en plan.md › Complexity Tracking.
 const rateLimit = require('express-rate-limit');
 const env = require('../config/env');
-const { LOGIN_VENTANA_MS } = require('../config/constantes');
+const { LOGIN_VENTANA_MS } = require('../utils/constantes');
 const { cuerpoError } = require('../utils/respuesta');
 
 const limiteLogin = rateLimit({

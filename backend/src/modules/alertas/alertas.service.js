@@ -1,7 +1,7 @@
 // Alertas para el Administrador (spec 014): RF-MON-04, RF-MON-05. `crear` la usan los generadores (rechazo por pico
 // y placa, ocupación alta, permanencia larga y lectura dudosa) sin duplicar (research R-04); las de «sin tarifa»
 // (spec 009) e «incidencia» (spec 013) ya se escriben en la misma tabla.
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./alertas.repository');
 const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');

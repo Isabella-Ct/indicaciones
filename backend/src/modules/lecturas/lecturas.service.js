@@ -1,14 +1,14 @@
 // Lecturas de placa del servicio de reconocimiento (spec 014): RF-MON-01..03, RN-29. Una lectura con confianza menor
 // al umbral es dudosa (alerta «lectura_dudosa») y, para usarla en un movimiento, el operador debe corregir la placa o
 // confirmarla; la que se usa queda confirmada con su movimiento en la misma transacción (research R-03).
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const env = require('../../config/env');
 const repositorio = require('./lecturas.repository');
 const parqueaderos = require('../parqueaderos/parqueaderos.repository');
 const alertas = require('../alertas/alertas.service');
 const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
+const { registrarBitacora } = require('../../models/bitacora.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { aIsoBogota } = require('../../utils/fechas');
 

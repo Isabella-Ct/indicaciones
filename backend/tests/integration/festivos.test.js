@@ -3,7 +3,7 @@
 // - sincronización: año 2099 (la semilla solo trae 2026 y 2027);
 // - pico y placa: lunes festivo 11/01/2027 (Reyes Magos) frente al lunes hábil 18/01/2027 (carros 6 y 9, 05:00–20:00);
 // - festivos manuales: año 2098.
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const env = require('../../src/config/env');
 const festivos = require('../../src/modules/festivos/festivos.service');
 const { app, request, tokenDe, auth } = require('../setup/helpers');

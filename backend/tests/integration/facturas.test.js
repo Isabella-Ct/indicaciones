@@ -2,7 +2,7 @@
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { crearSede, fijarReloj } = require('../setup/sede');
 const { estadia } = require('../setup/cobro');
-const { bandejaMemoria, vaciarBandeja } = require('../../src/integrations/correo');
+const { bandejaMemoria, vaciarBandeja } = require('../../src/services/correo.service');
 
 let admin;
 let operador;

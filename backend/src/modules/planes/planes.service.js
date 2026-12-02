@@ -1,9 +1,9 @@
 // Planes de membresía (spec 010): RF-MEM-01, RF-MEM-02. Un plan inactivo conserva sus membresías vigentes,
 // pero no admite suscripciones ni renovaciones nuevas (lo revisa membresias.service).
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./planes.repository');
 const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
+const { registrarBitacora } = require('../../models/bitacora.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 
 const NO_ENCONTRADO = () => errores.noEncontrado('Plan no encontrado.', 'PLAN_NO_ENCONTRADO');

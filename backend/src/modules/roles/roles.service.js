@@ -1,12 +1,12 @@
 // Reglas de negocio de roles y permisos (spec 001): RN-01, RN-03, RN-04, RF-ROL-03/05/10/11/13.
 // No conoce req/res. Las escrituras van en transacción con la bitácora (RNF-SEG-07, research R-10).
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./roles.repository');
 const { esRenombre, faltanProtegidos, agruparPorModulo } = require('./roles.reglas');
 const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
+const { registrarBitacora } = require('../../models/bitacora.model');
 const { aLimites, meta } = require('../../utils/paginacion');
-const { ROL_ADMINISTRADOR } = require('../../config/constantes');
+const { ROL_ADMINISTRADOR } = require('../../utils/constantes');
 
 const ROL_NO_ENCONTRADO = () => errores.noEncontrado('Rol no encontrado.', 'ROL_NO_ENCONTRADO');
 const ROL_BASE_INMUTABLE = () =>

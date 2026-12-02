@@ -1,8 +1,8 @@
 // Reglas de parqueaderos y puertas (spec 004): RF-CLD-01..08, RN-10. Escrituras en transacción con bitácora.
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./parqueaderos.repository');
 const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
+const { registrarBitacora } = require('../../models/bitacora.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 
 const NO_ENCONTRADO = () => errores.noEncontrado('Parqueadero no encontrado.', 'PARQUEADERO_NO_ENCONTRADO');

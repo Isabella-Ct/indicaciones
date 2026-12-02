@@ -1,6 +1,6 @@
 // Único lugar con SQL de reservas (spec 012). Franja = [inicio, inicio + minutos_espera] (research R-01); dos
 // franjas se cruzan si se tocan. Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 
 const FIN = 'DATE_ADD(r.fecha_hora_inicio, INTERVAL r.minutos_espera MINUTE)';

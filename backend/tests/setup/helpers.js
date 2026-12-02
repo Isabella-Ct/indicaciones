@@ -1,6 +1,6 @@
 // Utilidades de prueba: app de Express y tokens por rol (usuarios de seed.sql).
 const request = require('supertest');
-const { crearApp } = require('../../src/app');
+const { crearApp } = require('../../src/config/app');
 
 const app = crearApp();
 

@@ -5,9 +5,9 @@
 const { Router } = require('express');
 const controller = require('./lecturas.controller');
 const esquemas = require('./lecturas.validator');
-const { authorize } = require('../../middlewares/authorize');
-const { validate } = require('../../middlewares/validate');
-const { autenticarIntegracion } = require('../../middlewares/integracion');
+const { authorize } = require('../../middleware/authorize');
+const { validate } = require('../../middleware/validate');
+const { autenticarIntegracion } = require('../../middleware/apiKey');
 
 const lecturasIntegracionRouter = Router();
 

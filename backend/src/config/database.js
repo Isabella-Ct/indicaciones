@@ -1,7 +1,7 @@
 // Pool de conexiones MySQL (mysql2/promise). Todas las consultas son parametrizadas (RNF-SEG-06).
 const mysql = require('mysql2/promise');
 const env = require('./env');
-const { ZONA_HORARIA_MYSQL } = require('./constantes');
+const { ZONA_HORARIA_MYSQL } = require('../utils/constantes');
 
 const pool = mysql.createPool({
   host: env.DB_HOST,
@@ -23,7 +23,7 @@ pool.on('connection', (conexion) => {
 
 /**
  * Ejecuta `fn(conexion)` dentro de una transacción: commit si termina bien, rollback si lanza.
- * Los repositorios reciben esta conexión para participar en la misma transacción
+ * Los models reciben esta conexión para participar en la misma transacción
  * (bitácora y consecutivos incluidos, research R-10).
  * @template T
  * @param {(conexion: import('mysql2/promise').PoolConnection) => Promise<T>} fn
@@ -44,9 +44,4 @@ async function withTransaction(fn) {
   }
 }
 
-/** Comprueba que la base de datos responda (GET /health). */
-async function ping() {
-  await pool.query('SELECT 1');
-}
-
-module.exports = { pool, withTransaction, ping };
+module.exports = { pool, withTransaction };

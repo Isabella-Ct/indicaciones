@@ -1,5 +1,5 @@
 // Único lugar con SQL de los planes de membresía (spec 010). Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 
 const COLUMNAS = `p.id_plan, p.nombre, p.tipo_vehiculo, p.valor_mensual, p.dias_vigencia, p.beneficios, p.estado,

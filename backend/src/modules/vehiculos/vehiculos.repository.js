@@ -1,6 +1,6 @@
 // Único lugar con SQL de vehículos y de su historial de propietarios. Acepta una conexión opcional
 // para la transacción. «dentro» = movimiento abierto (research R-07).
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 const { aIsoBogota } = require('../../utils/fechas');
 const { normalizarPlaca } = require('./vehiculos.reglas');

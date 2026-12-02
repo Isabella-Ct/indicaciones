@@ -5,8 +5,8 @@
 const { Router } = require('express');
 const controller = require('./tarifas.controller');
 const esquemas = require('./tarifas.validator');
-const { authorize } = require('../../middlewares/authorize');
-const { validate } = require('../../middlewares/validate');
+const { authorize } = require('../../middleware/authorize');
+const { validate } = require('../../middleware/validate');
 
 const tarifasPublicasRouter = Router();
 

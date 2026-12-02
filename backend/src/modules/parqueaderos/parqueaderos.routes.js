@@ -2,8 +2,8 @@
 const { Router } = require('express');
 const controller = require('./parqueaderos.controller');
 const esquemas = require('./parqueaderos.validator');
-const { authorize } = require('../../middlewares/authorize');
-const { validate } = require('../../middlewares/validate');
+const { authorize } = require('../../middleware/authorize');
+const { validate } = require('../../middleware/validate');
 
 const parqueaderosRouter = Router();
 

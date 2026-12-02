@@ -1,6 +1,6 @@
 // Único lugar con SQL de caja (spec 009, research R-09). El turno abierto de un operador son sus pagos sin
 // cierre (`pago.id_cierre` NULL). Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { aIsoBogota } = require('../../utils/fechas');
 
 const numero = (v) => (v === null || v === undefined ? null : Number(v));

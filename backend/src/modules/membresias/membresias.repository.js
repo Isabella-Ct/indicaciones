@@ -1,6 +1,6 @@
 // Único lugar con SQL de membresías (spec 010). Las fechas DATE salen como 'AAAA-MM-DD' (DATE_FORMAT) para no
 // depender de la zona horaria del driver. Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 const { aIsoBogota } = require('../../utils/fechas');
 

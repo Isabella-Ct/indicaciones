@@ -1,6 +1,6 @@
 // Único lugar con SQL de facturas y pagos (spec 009). Acepta una conexión opcional para la transacción.
 // El correo del cliente solo se lee para enviar el comprobante; nunca sale en la API (RNF-PRI-02).
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 const { aIsoBogota } = require('../../utils/fechas');
 

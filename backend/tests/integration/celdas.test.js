@@ -1,5 +1,5 @@
 // Pruebas de integración de celdas (spec 004: HU-20, HU-21, HU-22, HU-23).
-const { pool, withTransaction } = require('../../src/config/db');
+const { pool, withTransaction } = require('../../src/config/database');
 const celdasService = require('../../src/modules/celdas/celdas.service');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { crearParqueadero, crearCeldas, crearVehiculo, ocuparPorSql } = require('../setup/infraestructura');

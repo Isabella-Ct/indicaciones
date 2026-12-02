@@ -1,5 +1,5 @@
 // Pruebas de integración de la spec 001-roles-permisos, una por escenario de aceptación (HU-xx Ey).
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 
 let admin;

@@ -8,16 +8,6 @@ const { cuerpoError } = require('../utils/respuesta');
 const CARPETA_FRONTEND = path.join(__dirname, '..', '..', '..', 'frontend');
 const esApi = (req) => req.originalUrl.startsWith('/api/');
 
-// 404: JSON para la API, página del frontend para el resto.
-function noEncontrado(req, res) {
-  if (esApi(req)) {
-    return res
-      .status(404)
-      .json(cuerpoError('RUTA_NO_ENCONTRADA', 'La ruta solicitada no existe.'));
-  }
-  return res.status(404).sendFile(path.join(CARPETA_FRONTEND, '404.html'));
-}
-
 function errorHandler(err, req, res, _next) {
   if (err instanceof AppError) {
     return res.status(err.status).json(cuerpoError(err.code, err.message, err.details));
@@ -48,4 +38,4 @@ function errorHandler(err, req, res, _next) {
     .json(cuerpoError('ERROR_INTERNO', 'Ocurrió un error inesperado. Intente de nuevo.', detalles));
 }
 
-module.exports = { noEncontrado, errorHandler };
+module.exports = { errorHandler };

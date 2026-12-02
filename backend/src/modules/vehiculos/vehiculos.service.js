@@ -1,9 +1,9 @@
 // Reglas de vehículos (spec 005): RF-VEH-01..12, RN-02, RN-11, RN-12. Escrituras en transacción con
 // bloqueo del vehículo, historial de propietarios y bitácora.
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./vehiculos.repository');
 const { AppError, errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
+const { registrarBitacora } = require('../../models/bitacora.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 
 const NO_ENCONTRADO = () => errores.noEncontrado('Registre primero el vehículo.', 'VEHICULO_NO_ENCONTRADO');

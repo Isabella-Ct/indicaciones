@@ -3,8 +3,8 @@
 const { Router } = require('express');
 const controller = require('./reportes.controller');
 const esquemas = require('./reportes.validator');
-const { authorize } = require('../../middlewares/authorize');
-const { validate } = require('../../middlewares/validate');
+const { authorize } = require('../../middleware/authorize');
+const { validate } = require('../../middleware/validate');
 
 /** RF-REP-05: exportar a archivo exige `reportes.exportar` (después de validar el formato). */
 const exigeExportar = (req, res, next) => {

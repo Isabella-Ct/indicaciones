@@ -1,5 +1,5 @@
 // Único lugar con SQL de festivos (spec 016). Las fechas DATE salen como 'AAAA-MM-DD'. Acepta una conexión opcional.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 
 const COLUMNAS = "id_festivo, DATE_FORMAT(fecha, '%Y-%m-%d') AS fecha, nombre, fuente, estado";
 const aFestivo = (f) => f && { idFestivo: f.id_festivo, fecha: f.fecha, nombre: f.nombre, fuente: f.fuente, estado: f.estado };

@@ -1,6 +1,6 @@
 // Único lugar con SQL de roles y permisos. Acepta una conexión opcional para participar en la
 // transacción del servicio. Mapea snake_case (BD) ↔ camelCase (API). Sin SELECT *.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 const { aIsoBogota } = require('../../utils/fechas');
 

@@ -1,6 +1,6 @@
 // Único lugar con SQL de tarifas. Acepta una conexión opcional para la transacción. Los DECIMAL llegan
 // como texto desde mysql2 y se devuelven como números.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 
 const COLUMNAS = `t.id_tarifa, t.nombre, t.tipo_vehiculo, t.tipo_cliente, t.valor_primera_hora, t.minutos_fraccion,
   t.valor_fraccion, t.tope_diario, t.minutos_gracia, t.vigente_desde, t.vigente_hasta, t.estado,

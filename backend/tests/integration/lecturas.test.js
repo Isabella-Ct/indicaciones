@@ -1,6 +1,6 @@
 // Pruebas de integración de las lecturas de placa (spec 014: HU-59). El servicio de reconocimiento se autentica con la
 // clave de integración (en pruebas, la de desarrollo por defecto); el reloj queda fijo el domingo 29/11/2026.
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const env = require('../../src/config/env');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { placaAleatoria } = require('../setup/infraestructura');

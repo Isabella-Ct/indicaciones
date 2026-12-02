@@ -1,5 +1,5 @@
 // Único lugar con SQL de parqueaderos y puertas. Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 const { aIsoBogota } = require('../../utils/fechas');
 

@@ -1,5 +1,5 @@
 // Funciones puras del módulo de roles (sin BD), probadas en tests/unit/roles.reglas.test.js.
-const { PERMISOS_PROTEGIDOS_ADMIN } = require('../../config/constantes');
+const { PERMISOS_PROTEGIDOS_ADMIN } = require('../../utils/constantes');
 
 /** RF-ROL-05: el nombre se compara sin mayúsculas ni espacios extremos. */
 const normalizarNombre = (nombre) => String(nombre ?? '').trim().toLowerCase();

@@ -1,6 +1,6 @@
 // Paginación y búsqueda de listados: ?page&limit&q (constitución §II, research R-07).
 const { z } = require('zod');
-const { LIMITE_POR_DEFECTO, LIMITE_MAXIMO } = require('../config/constantes');
+const { LIMITE_POR_DEFECTO, LIMITE_MAXIMO } = require('./constantes');
 
 /** Campos zod para el esquema `query` de cualquier listado. */
 const camposPaginacion = {

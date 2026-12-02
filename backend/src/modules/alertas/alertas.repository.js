@@ -1,6 +1,6 @@
 // Único lugar con SQL de alertas (spec 014) y de los conteos que las disparan (ocupación y permanencias). Las specs
 // 009 y 013 ya insertan sus alertas («sin_tarifa», «incidencia») en la misma tabla. Acepta una conexión opcional.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 
 const aAlerta = (f) => f && { idAlerta: f.id_alerta, tipo: f.tipo, mensaje: f.mensaje, referencia: f.referencia, fecha: f.fecha, leida: Boolean(f.leida) };
 

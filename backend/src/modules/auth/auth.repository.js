@@ -1,7 +1,7 @@
 // Acceso a datos de autenticación: usuario por documento, permisos del rol, sesiones (jti),
 // intentos de acceso (RN-07) y tokens de recuperación (RN-08). Único lugar con SQL del módulo.
-const { pool } = require('../../config/db');
-const { LOGIN_VENTANA_MIN, TOKEN_RECUPERACION_MIN } = require('../../config/constantes');
+const { pool } = require('../../config/database');
+const { LOGIN_VENTANA_MIN, TOKEN_RECUPERACION_MIN } = require('../../utils/constantes');
 
 /** Único lugar donde se lee contrasena_hash junto con el documento (login y recuperación). */
 async function buscarPorDocumento(tipoDocumento, numeroDocumento) {

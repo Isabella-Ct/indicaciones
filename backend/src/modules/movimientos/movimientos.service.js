@@ -1,6 +1,6 @@
 // Reglas de entradas y salidas (spec 007): RF-MOV-01..17, RN-13, RN-15, RN-16. Cada operación es una
 // transacción con bloqueo de filas, usa el reloj del servidor y deja su bitácora.
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./movimientos.repository');
 const vehiculos = require('../vehiculos/vehiculos.repository');
 const parqueaderos = require('../parqueaderos/parqueaderos.repository');
@@ -12,11 +12,11 @@ const lecturas = require('../lecturas/lecturas.service');
 const alertas = require('../alertas/alertas.service');
 const reloj = require('../../utils/reloj');
 const { AppError, errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
-const { siguienteConsecutivo } = require('../../utils/consecutivos');
+const { registrarBitacora } = require('../../models/bitacora.model');
+const { siguienteConsecutivo } = require('../../models/consecutivo.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { anioActualBogota } = require('../../utils/fechas');
-const { ROL_ADMINISTRADOR } = require('../../config/constantes');
+const { ROL_ADMINISTRADOR } = require('../../utils/constantes');
 const { placaValida, mensajeFormato } = require('../vehiculos/vehiculos.reglas');
 const { minutosEstadia, masDe24h, puedeAnularOperador, mensajePicoPlaca } = require('./movimientos.reglas');
 

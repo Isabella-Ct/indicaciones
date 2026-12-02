@@ -1,6 +1,6 @@
 // Único lugar con SQL de los reportes e indicadores (spec 015). Solo lectura. Los movimientos y las facturas anulados
 // no cuentan (RN-30); el listado de usuarios nunca lee columnas de autenticación (RNF-PRI-02).
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 
 const NO_ANULADO = "m.estado <> 'anulado'";
 

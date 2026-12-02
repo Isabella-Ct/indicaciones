@@ -2,9 +2,9 @@
 // 27/11/2026 a las 10:00 y las reservas son para el sábado 28/11/2026 (sin pico y placa), cada prueba en su propia
 // hora y en una sede propia, para no tocar las celdas de la semilla (research R-09). El control de cada minuto se
 // llama directamente con `controlar(ahora)`.
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const reservas = require('../../src/modules/reservas/reservas.service');
-const { bandejaMemoria, vaciarBandeja } = require('../../src/integrations/correo');
+const { bandejaMemoria, vaciarBandeja } = require('../../src/services/correo.service');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { crearVehiculo } = require('../setup/infraestructura');
 const { crearSede, fijarReloj } = require('../setup/sede');

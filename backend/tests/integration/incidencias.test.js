@@ -2,7 +2,7 @@
 // 27/11/2026 a las 10:00; cada prueba usa vehículos propios (research R-06). La evidencia es un PNG mínimo (firma +
 // bytes) y un JPG de más de 5 MB para el error.
 const fs = require('node:fs');
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { rutaArchivo } = require('../../src/utils/archivos');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { crearVehiculo, placaAleatoria, crearParqueadero, crearCeldas, abrirMovimiento } = require('../setup/infraestructura');

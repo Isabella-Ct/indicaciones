@@ -4,7 +4,7 @@
 // en multipart todo llega como texto, por eso se convierten booleanos y números.
 const { z } = require('zod');
 const { camposPaginacion } = require('../../utils/paginacion');
-const { TIPOS_DOCUMENTO } = require('../../config/constantes');
+const { TIPOS_DOCUMENTO } = require('../../utils/constantes');
 const r = require('./usuarios.reglas');
 
 const NOMBRE_VALIDO = /^\p{L}[\p{L} '-]*$/u;

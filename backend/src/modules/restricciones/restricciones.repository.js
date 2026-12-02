@@ -1,5 +1,5 @@
 // Único lugar con SQL de pico y placa. Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { nombreDia } = require('../../utils/fechas');
 const { digitosATexto, textoADigitos } = require('./restricciones.reglas');
 

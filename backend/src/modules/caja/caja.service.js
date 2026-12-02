@@ -1,13 +1,13 @@
 // Cuadre y cierre de caja (spec 009, research R-09): RF-FAC-17..19. Solo cuentan las facturas emitidas
 // (RF-FAC-14); el cierre deja sus pagos en ese cierre y los nuevos abren el turno siguiente.
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./caja.repository');
 const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
+const { registrarBitacora } = require('../../models/bitacora.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { aIsoBogota } = require('../../utils/fechas');
-const { ROL_ADMINISTRADOR } = require('../../config/constantes');
+const { ROL_ADMINISTRADOR } = require('../../utils/constantes');
 
 const METODOS = ['efectivo', 'tarjeta', 'transferencia', 'qr'];
 const redondear = (v) => Math.round(v * 100) / 100;

@@ -1,5 +1,5 @@
 // Único lugar con SQL de las lecturas de placa (spec 014). Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 
 const COLUMNAS = `l.id_lectura, l.placa_leida, l.confianza, l.id_puerta, p.nombre AS puerta, l.fecha_hora, l.imagen_url, l.estado,
   l.id_movimiento`;

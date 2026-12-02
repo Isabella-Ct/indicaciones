@@ -1,15 +1,15 @@
 // Incidencias (spec 013): RF-INC-01..08, RN-28. El registro, su código consecutivo y la alerta al Administrador van
 // en una transacción (research R-02); la evidencia se guarda antes y se borra si el registro falla (R-03). Las
 // incidencias no se borran: se cierran con una solución y ya no admiten cambios (R-05).
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./incidencias.repository');
 const vehiculos = require('../vehiculos/vehiculos.repository');
 const celdasRepositorio = require('../celdas/celdas.repository');
 const movimientosRepositorio = require('../movimientos/movimientos.repository');
 const reloj = require('../../utils/reloj');
 const { AppError, errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
-const { siguienteConsecutivo } = require('../../utils/consecutivos');
+const { registrarBitacora } = require('../../models/bitacora.model');
+const { siguienteConsecutivo } = require('../../models/consecutivo.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { aIsoBogota, anioActualBogota, sumarDias } = require('../../utils/fechas');
 const { guardarArchivo, borrarArchivo, rutaArchivo, tipoDeClave } = require('../../utils/archivos');

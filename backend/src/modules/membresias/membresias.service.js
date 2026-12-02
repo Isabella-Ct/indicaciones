@@ -1,7 +1,7 @@
 // Membresías (spec 010): RF-MEM-03..10, RN-23, RN-24. La membresía nace activa solo con su pago: membresía,
 // factura y pago van en la misma transacción (research R-03); la renovación alarga la misma fila con una
 // factura nueva (R-04) y el proceso diario marca las vencidas (R-05).
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./membresias.repository');
 const planesRepositorio = require('../planes/planes.repository');
 const vehiculosRepositorio = require('../vehiculos/vehiculos.repository');
@@ -9,7 +9,7 @@ const facturas = require('../facturas/facturas.service');
 const notificaciones = require('../notificaciones/notificaciones.service');
 const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
+const { registrarBitacora } = require('../../models/bitacora.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { enBogota, sumarDias } = require('../../utils/fechas');
 const { finDe, periodoRenovacion, diasRestantes, avisoRenovacion, fechaColombiana, DIAS_AVISO } = require('./membresias.reglas');

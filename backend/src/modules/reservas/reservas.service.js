@@ -3,7 +3,7 @@
 // de cada minuto marca la celda como reservada desde el inicio, la reasigna si está ocupada y vence las no
 // usadas (R-07). Los avisos al cliente van como notificación interna y por correo (después del commit), con el
 // servicio de notificaciones de la spec 014 (reintentos del correo).
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const env = require('../../config/env');
 const repositorio = require('./reservas.repository');
 const vehiculosRepositorio = require('../vehiculos/vehiculos.repository');
@@ -11,8 +11,8 @@ const celdasRepositorio = require('../celdas/celdas.repository');
 const notificaciones = require('../notificaciones/notificaciones.service');
 const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
-const { siguienteConsecutivo } = require('../../utils/consecutivos');
+const { registrarBitacora } = require('../../models/bitacora.model');
+const { siguienteConsecutivo } = require('../../models/consecutivo.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { aIsoBogota, enBogota, sumarDias, formatearFechaHora } = require('../../utils/fechas');
 const { franja, validarInicio } = require('./reservas.reglas');

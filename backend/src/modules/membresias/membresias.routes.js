@@ -3,8 +3,8 @@
 const { Router } = require('express');
 const controller = require('./membresias.controller');
 const esquemas = require('./membresias.validator');
-const { authorize } = require('../../middlewares/authorize');
-const { validate } = require('../../middlewares/validate');
+const { authorize } = require('../../middleware/authorize');
+const { validate } = require('../../middleware/validate');
 
 const router = Router();
 

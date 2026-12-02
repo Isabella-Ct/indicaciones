@@ -1,8 +1,8 @@
 // Punto de entrada: arranca el servidor HTTP y lo cierra en orden (servidor → pool).
 const env = require('./config/env');
-const { pool } = require('./config/db');
-const { crearApp } = require('./app');
-const programador = require('./tareas/programador');
+const { pool } = require('./config/database');
+const { crearApp } = require('./config/app');
+const programador = require('./config/tareas');
 
 const app = crearApp();
 

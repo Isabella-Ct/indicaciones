@@ -2,7 +2,7 @@
 const { Router } = require('express');
 const { z } = require('zod');
 const servicio = require('./disponibilidad.service');
-const { validate } = require('../../middlewares/validate');
+const { validate } = require('../../middleware/validate');
 const { ok } = require('../../utils/respuesta');
 
 const consulta = z

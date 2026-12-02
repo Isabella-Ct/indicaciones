@@ -1,11 +1,11 @@
 // Descuentos y promociones (spec 011): RF-DES-01, RF-DES-02, RF-DES-05, RN-02. La aplicación en la liquidación
 // (RF-DES-03, RF-DES-04) la hace liquidaciones.service con `elegirPara`. Editar o inactivar un descuento no
 // cambia las liquidaciones ya guardadas: guardan su descuento y su valor.
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./descuentos.repository');
 const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
+const { registrarBitacora } = require('../../models/bitacora.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { aIsoBogota } = require('../../utils/fechas');
 const { corresponde, elegir, situacion } = require('./descuentos.reglas');

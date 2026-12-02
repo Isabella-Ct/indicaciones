@@ -2,7 +2,7 @@
 // Vehiculo.modelo, Vehiculo.id_propietario). La placa se normaliza antes de validar su formato (R-02).
 const { z } = require('zod');
 const { camposPaginacion } = require('../../utils/paginacion');
-const { TIPOS_DOCUMENTO } = require('../../config/constantes');
+const { TIPOS_DOCUMENTO } = require('../../utils/constantes');
 const { anioActualBogota } = require('../../utils/fechas');
 const { normalizarPlaca, placaValida, mensajeFormato, modeloValido, MODELO_MINIMO } = require('./vehiculos.reglas');
 

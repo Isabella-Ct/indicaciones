@@ -1,6 +1,6 @@
 // Único lugar con SQL de celdas. El ocupante (placa y hora de entrada) sale de vehiculo y del movimiento
 // abierto de la celda (research R-07). Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 const { aIsoBogota } = require('../../utils/fechas');
 

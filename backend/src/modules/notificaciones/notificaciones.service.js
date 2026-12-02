@@ -1,12 +1,12 @@
 // Servicio de notificaciones (spec 014): RF-MON-06..08. La notificación se guarda en la transacción del evento
 // (`crear`) y el correo sale después del commit (`enviar`); si falla, el control de cada minuto la reintenta hasta
 // completar 3 intentos y, si no sale, queda solo en la aplicación con el fallo en la bitácora (research R-06).
-const { withTransaction } = require('../../config/db');
+const { withTransaction } = require('../../config/database');
 const repositorio = require('./notificaciones.repository');
-const { enviarCorreo } = require('../../integrations/correo');
+const { enviarCorreo } = require('../../services/correo.service');
 const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../utils/bitacora');
+const { registrarBitacora } = require('../../models/bitacora.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { aIsoBogota } = require('../../utils/fechas');
 const { MAX_INTENTOS, llevaCorreo, quedanIntentos } = require('./notificaciones.reglas');

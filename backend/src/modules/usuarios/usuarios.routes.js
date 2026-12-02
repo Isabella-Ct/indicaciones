@@ -3,9 +3,9 @@
 const { Router } = require('express');
 const controller = require('./usuarios.controller');
 const esquemas = require('./usuarios.validator');
-const { authorize } = require('../../middlewares/authorize');
-const { validate } = require('../../middlewares/validate');
-const { subirFoto } = require('../../middlewares/subir-foto');
+const { authorize } = require('../../middleware/authorize');
+const { validate } = require('../../middleware/validate');
+const { subirFoto } = require('../../middleware/upload');
 
 const router = Router();
 

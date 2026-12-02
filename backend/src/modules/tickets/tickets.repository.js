@@ -1,6 +1,6 @@
 // Único lugar con SQL de tickets (spec 007). Lee el ticket, su parqueadero y el correo del propietario
 // (el correo solo se usa para enviar; nunca se devuelve, RNF-PRI-02).
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { aIsoBogota } = require('../../utils/fechas');
 
 async function obtenerPorCodigo(codigo) {

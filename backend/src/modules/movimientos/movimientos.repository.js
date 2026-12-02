@@ -1,6 +1,6 @@
 // Único lugar con SQL de movimientos, tickets e intentos rechazados. Acepta una conexión opcional
 // para la transacción. Las fechas llegan del reloj del servidor (RN-16).
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 const { aIsoBogota } = require('../../utils/fechas');
 

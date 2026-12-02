@@ -1,6 +1,6 @@
 // Único lugar con SQL de notificaciones (spec 014). Las specs 002 y 012 ya las crean; desde esta spec todas pasan por
 // aquí para enviarse y reintentarse. Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 
 const aNotificacion = (f) =>
   f && {

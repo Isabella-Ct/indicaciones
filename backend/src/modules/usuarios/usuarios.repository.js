@@ -1,9 +1,9 @@
 // Único lugar con SQL de usuarios. Nunca selecciona contrasena_hash (RNF-SEG-02); acepta una
 // conexión opcional para participar en la transacción del servicio. snake_case ↔ camelCase.
-const { pool } = require('../../config/db');
+const { pool } = require('../../config/database');
 const { escapeLike } = require('../../utils/sql');
 const { aIsoBogota } = require('../../utils/fechas');
-const { ROL_ADMINISTRADOR } = require('../../config/constantes');
+const { ROL_ADMINISTRADOR } = require('../../utils/constantes');
 
 const COLUMNAS = `u.id_usuario, u.tipo_documento, u.numero_documento, u.nombre_completo, u.correo,
   u.celular, u.foto_url, u.id_rol, r.nombre AS rol_nombre, u.estado, u.debe_cambiar_contrasena,
