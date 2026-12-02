@@ -2,12 +2,12 @@
 // { titulo, periodo?, columnas, filas, resumen?, ... } (research R-01), que el controlador entrega en JSON, CSV o PDF.
 // Los listados en JSON se paginan; al exportar se incluyen todas las filas hasta 10.000.
 const repositorio = require('./reportes.repository');
-const restriccionesRepositorio = require('../restricciones/restricciones.repository');
+const restriccionesRepositorio = require('../../models/restriccion-placa.model');
 const festivos = require('../festivos/festivos.service');
 const reloj = require('../../utils/reloj');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { enBogota, nombreDia } = require('../../utils/fechas');
-const { digitoEvaluado, vigenteEn, motivo } = require('../restricciones/restricciones.reglas');
+const { digitoEvaluado, vigenteEn, motivo } = require('../../services/reglas/restricciones.reglas');
 const { TIPOS: TIPOS_INCIDENCIA } = require('../incidencias/incidencias.reglas');
 const { rango, periodo, tablaDeCalor, resumirIngresos, porcentaje } = require('./reportes.reglas');
 

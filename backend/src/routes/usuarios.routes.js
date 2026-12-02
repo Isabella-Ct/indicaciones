@@ -13,7 +13,7 @@ const router = Router();
 router.get('/me', authorize('perfil.ver'), controller.misDatos);
 
 // GET /api/v1/usuarios/me/vehiculos — HU-28 · RF-VEH-12 (spec 005)
-router.get('/me/vehiculos', authorize('perfil.ver'), require('../modules/vehiculos/vehiculos.controller').misVehiculos);
+router.get('/me/vehiculos', authorize('perfil.ver'), require('../controllers/vehiculos.controller').misVehiculos);
 
 // GET /api/v1/usuarios/me/facturas — HU-43 · RF-FAC-16 (spec 009)
 router.get(

@@ -1,8 +1,28 @@
 // Único lugar con SQL de movimientos, tickets e intentos rechazados. Acepta una conexión opcional
 // para la transacción. Las fechas llegan del reloj del servidor (RN-16).
-const { pool } = require('../../config/database');
-const { escapeLike } = require('../../utils/sql');
-const { aIsoBogota } = require('../../utils/fechas');
+const { pool } = require('../config/database');
+const { escapeLike } = require('../utils/sql');
+const { aIsoBogota } = require('../utils/fechas');
+
+/** Entidad Movimiento: campos en camelCase (API) ↔ columnas snake_case (BD). */
+class Movimiento {
+  constructor({ idMovimiento, estado, vehiculo, parqueadero, celda, puertaEntrada, fechaHoraEntrada, operadorEntrada, puertaSalida, fechaHoraSalida, operadorSalida, minutosEstadia, ticket, anulacion, _entrada }) {
+    Object.assign(this, { idMovimiento, estado, vehiculo, parqueadero, celda, puertaEntrada, fechaHoraEntrada, operadorEntrada, puertaSalida, fechaHoraSalida, operadorSalida, minutosEstadia, ticket, anulacion, _entrada });
+  }
+
+  static fromRow(fila) {
+    return aMovimiento(fila);
+  }
+
+  /** Columnas simples de la entidad (los campos derivados, como conteos o textos compuestos, no se incluyen). */
+  toRow() {
+    return { id_movimiento: this.idMovimiento, estado: this.estado, minutos_estadia: this.minutosEstadia, fecha_hora_entrada: this._entrada };
+  }
+
+  toJSON() {
+    return { ...this };
+  }
+}
 
 const COLUMNAS = `m.id_movimiento, m.estado, m.fecha_hora_entrada, m.fecha_hora_salida, m.minutos_estadia,
   m.motivo_anulacion, m.fecha_anulacion, m.id_vehiculo, m.id_celda,
@@ -28,7 +48,7 @@ const DESDE = `FROM movimiento m
 const ref = (idValor, nombre, clave = 'idPuerta') => (idValor ? { [clave]: idValor, nombre } : null);
 
 const aMovimiento = (f) =>
-  f && {
+  f && new Movimiento({
     idMovimiento: f.id_movimiento,
     estado: f.estado,
     vehiculo: { idVehiculo: f.id_vehiculo, placa: f.placa, tipo: f.tipo, ocasional: f.id_propietario === null },
@@ -45,7 +65,7 @@ const aMovimiento = (f) =>
     anulacion: f.estado === 'anulado' ? { motivo: f.motivo_anulacion, usuario: f.usuario_anulacion, fecha: aIsoBogota(f.fecha_anulacion) } : null,
     // Interno: la fecha de entrada como Date para calcular minutos.
     _entrada: f.fecha_hora_entrada,
-  };
+  });
 
 async function obtenerPorId(id, { conexion = pool, bloquear = false } = {}) {
   if (bloquear) await conexion.query('SELECT id_movimiento FROM movimiento WHERE id_movimiento = ? FOR UPDATE', [id]);
@@ -123,4 +143,4 @@ async function insertarRechazo({ placa, tipo, idVehiculo, idPuerta, fecha, motiv
   );
 }
 
-module.exports = { obtenerPorId, abiertoDeVehiculo, obtenerPorTicket, listar, insertar, insertarTicket, cerrar, anular, insertarRechazo };
+module.exports = { Movimiento, obtenerPorId, abiertoDeVehiculo, obtenerPorTicket, listar, insertar, insertarTicket, cerrar, anular, insertarRechazo };

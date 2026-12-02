@@ -1,6 +1,6 @@
 // Reglas puras de entradas y salidas (spec 007): minutos de estadía (RN-16), permanencia de más de
 // 24 horas (RF-MOV-14), límite de anulación del Operador (RF-MOV-16) y textos para el usuario.
-const { digitoEvaluado } = require('../restricciones/restricciones.reglas');
+const { digitoEvaluado } = require('./restricciones.reglas');
 
 const MINUTOS_DIA = 24 * 60;
 const MINUTOS_ANULACION_OPERADOR = 15;

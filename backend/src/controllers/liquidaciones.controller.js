@@ -1,6 +1,6 @@
 // Traduce HTTP ↔ servicio de liquidaciones (sin SQL ni reglas de negocio).
-const servicio = require('./liquidaciones.service');
-const { ok } = require('../../utils/respuesta');
+const servicio = require('../services/liquidaciones.service');
+const { ok } = require('../utils/respuesta');
 
 const actor = (req) => ({ idUsuario: req.usuario.idUsuario, permisos: req.usuario.permisos, ip: req.ip });
 

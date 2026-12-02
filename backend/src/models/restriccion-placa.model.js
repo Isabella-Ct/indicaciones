@@ -1,14 +1,34 @@
 // Único lugar con SQL de pico y placa. Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/database');
-const { nombreDia } = require('../../utils/fechas');
-const { digitosATexto, textoADigitos } = require('./restricciones.reglas');
+const { pool } = require('../config/database');
+const { nombreDia } = require('../utils/fechas');
+const { digitosATexto, textoADigitos } = require('../services/reglas/restricciones.reglas');
+
+/** Entidad RestriccionPlaca: campos en camelCase (API) ↔ columnas snake_case (BD). */
+class RestriccionPlaca {
+  constructor({ idRestriccion, diaSemana, nombreDia, tipoVehiculo, digitos, posicionDigito, horaInicio, horaFin, vigenteDesde, vigenteHasta, estado }) {
+    Object.assign(this, { idRestriccion, diaSemana, nombreDia, tipoVehiculo, digitos, posicionDigito, horaInicio, horaFin, vigenteDesde, vigenteHasta, estado });
+  }
+
+  static fromRow(fila) {
+    return aRestriccion(fila);
+  }
+
+  /** Columnas simples de la entidad (los campos derivados, como conteos o textos compuestos, no se incluyen). */
+  toRow() {
+    return { id_restriccion: this.idRestriccion, dia_semana: this.diaSemana, tipo_vehiculo: this.tipoVehiculo, posicion_digito: this.posicionDigito, hora_inicio: this.horaInicio, hora_fin: this.horaFin, vigente_desde: this.vigenteDesde, estado: this.estado };
+  }
+
+  toJSON() {
+    return { ...this };
+  }
+}
 
 const COLUMNAS = `id_restriccion, dia_semana, tipo_vehiculo, digitos, posicion_digito,
   TIME_FORMAT(hora_inicio, '%H:%i') AS hora_inicio, TIME_FORMAT(hora_fin, '%H:%i') AS hora_fin,
   DATE_FORMAT(vigente_desde, '%Y-%m-%d') AS vigente_desde, DATE_FORMAT(vigente_hasta, '%Y-%m-%d') AS vigente_hasta, estado`;
 
 const aRestriccion = (f) =>
-  f && {
+  f && new RestriccionPlaca({
     idRestriccion: f.id_restriccion,
     diaSemana: f.dia_semana,
     nombreDia: nombreDia(f.dia_semana),
@@ -20,7 +40,7 @@ const aRestriccion = (f) =>
     vigenteDesde: f.vigente_desde,
     vigenteHasta: f.vigente_hasta ?? null,
     estado: f.estado,
-  };
+  });
 
 /** RF-PYP-01: listado para la tabla semanal (por día y tipo). */
 async function listar({ tipo, dia, estado, limit, offset }) {
@@ -103,4 +123,4 @@ async function actualizar(id, datos, { conexion }) {
   );
 }
 
-module.exports = { listar, obtenerPorId, activasDelDia, activasDeDia, insertar, actualizar };
+module.exports = { RestriccionPlaca, listar, obtenerPorId, activasDelDia, activasDeDia, insertar, actualizar };

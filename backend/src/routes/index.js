@@ -22,14 +22,14 @@ function rutasProtegidas() {
     { ruta: '/puertas', router: require('./parqueaderos.routes').puertasRouter },
     { ruta: '/celdas', router: require('./celdas.routes') },
     // spec 005-vehiculos
-    { ruta: '/vehiculos', router: require('../modules/vehiculos/vehiculos.routes') },
+    { ruta: '/vehiculos', router: require('./vehiculos.routes') },
     // spec 006-pico-y-placa
-    { ruta: '/restricciones-placa', router: require('../modules/restricciones/restricciones.routes') },
+    { ruta: '/restricciones-placa', router: require('./restricciones.routes') },
     // spec 007-control-ingreso-salida
-    { ruta: '/movimientos', router: require('../modules/movimientos/movimientos.routes') },
-    { ruta: '/tickets', router: require('../modules/tickets/tickets.routes') },
+    { ruta: '/movimientos', router: require('./movimientos.routes') },
+    { ruta: '/tickets', router: require('./tickets.routes') },
     // spec 008-tarifas (GET ?vigentes=true es público: ver arriba)
-    { ruta: '/tarifas', router: require('../modules/tarifas/tarifas.routes').tarifasRouter },
+    { ruta: '/tarifas', router: require('./tarifas.routes').tarifasRouter },
     // spec 009-facturacion-pagos
     { ruta: '/pagos', router: require('../modules/facturas/facturas.routes').pagosRouter },
     { ruta: '/facturas', router: require('../modules/facturas/facturas.routes').facturasRouter },
@@ -60,7 +60,7 @@ const api = express.Router();
 api.use('/health', saludRoutes);
 api.use('/auth', authRoutes);
 api.use('/disponibilidad', require('./disponibilidad.routes'));
-api.use('/tarifas', require('../modules/tarifas/tarifas.routes').tarifasPublicasRouter);
+api.use('/tarifas', require('./tarifas.routes').tarifasPublicasRouter);
 // Servicio de reconocimiento de placas: clave de integración, no sesión (spec 014, RF-MON-01).
 api.use('/lecturas-placa', require('../modules/lecturas/lecturas.routes').lecturasIntegracionRouter);
 // Protegidas

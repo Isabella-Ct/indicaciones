@@ -1,13 +1,13 @@
 // Reglas de tarifas (spec 008): RF-TAR-01..07, RN-18, RN-19. Escrituras en transacción con bloqueo de las
 // tarifas de la misma combinación y bitácora. `vigenteEn` lo usa la liquidación (spec 009).
-const { withTransaction } = require('../../config/database');
-const repositorio = require('./tarifas.repository');
-const reloj = require('../../utils/reloj');
-const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../models/bitacora.model');
-const { aLimites, meta } = require('../../utils/paginacion');
-const { aIsoBogota } = require('../../utils/fechas');
-const { vigenciasSeCruzan, contiene, situacion, cambiosNoPermitidosEnUsada, etiqueta } = require('./tarifas.reglas');
+const { withTransaction } = require('../config/database');
+const repositorio = require('../models/tarifa.model');
+const reloj = require('../utils/reloj');
+const { errores } = require('../utils/errores');
+const { registrarBitacora } = require('../models/bitacora.model');
+const { aLimites, meta } = require('../utils/paginacion');
+const { aIsoBogota } = require('../utils/fechas');
+const { vigenciasSeCruzan, contiene, situacion, cambiosNoPermitidosEnUsada, etiqueta } = require('./reglas/tarifas.reglas');
 
 const NO_ENCONTRADA = () => errores.noEncontrado('Tarifa no encontrada.', 'TARIFA_NO_ENCONTRADA');
 

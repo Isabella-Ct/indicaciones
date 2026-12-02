@@ -1,10 +1,10 @@
 // /api/v1/restricciones-placa — SRS Apéndice B.1 §4.6 (spec 006-pico-y-placa). authenticate se aplica al
 // montar el router (app.js). /hoy va antes de /:id.
 const { Router } = require('express');
-const controller = require('./restricciones.controller');
-const esquemas = require('./restricciones.validator');
-const { authorize } = require('../../middleware/authorize');
-const { validate } = require('../../middleware/validate');
+const controller = require('../controllers/restricciones.controller');
+const esquemas = require('../utils/validadores/restricciones.validador');
+const { authorize } = require('../middleware/authorize');
+const { validate } = require('../middleware/validate');
 
 const router = Router();
 

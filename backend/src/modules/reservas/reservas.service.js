@@ -6,7 +6,7 @@
 const { withTransaction } = require('../../config/database');
 const env = require('../../config/env');
 const repositorio = require('./reservas.repository');
-const vehiculosRepositorio = require('../vehiculos/vehiculos.repository');
+const vehiculosRepositorio = require('../../models/vehiculo.model');
 const celdasRepositorio = require('../../models/celda.model');
 const notificaciones = require('../notificaciones/notificaciones.service');
 const reloj = require('../../utils/reloj');

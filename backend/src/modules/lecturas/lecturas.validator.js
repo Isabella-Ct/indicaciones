@@ -2,7 +2,7 @@
 // LecturaPlaca.id_puerta, LecturaPlaca.fecha_hora, LecturaPlaca.imagen_url, LecturaPlaca.estado).
 const { z } = require('zod');
 const { camposPaginacion } = require('../../utils/paginacion');
-const { normalizarPlaca } = require('../vehiculos/vehiculos.reglas');
+const { normalizarPlaca } = require('../../services/reglas/vehiculos.reglas');
 
 const NO_PERMITIDOS = 'Hay campos que no se pueden enviar.';
 const HORA = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/;

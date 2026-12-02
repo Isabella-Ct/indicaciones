@@ -2,8 +2,8 @@
 // transacción (research R-04); el comprobante se emite con POST /facturas (tercero y PDF por correo, R-05).
 const { withTransaction } = require('../../config/database');
 const repositorio = require('./facturas.repository');
-const liquidacionesRepositorio = require('../liquidaciones/liquidaciones.repository');
-const liquidaciones = require('../liquidaciones/liquidaciones.service');
+const liquidacionesRepositorio = require('../../models/liquidacion.model');
+const liquidaciones = require('../../services/liquidaciones.service');
 const { generarPdf } = require('./factura.pdf');
 const notificaciones = require('../notificaciones/notificaciones.service');
 const reloj = require('../../utils/reloj');
@@ -12,8 +12,8 @@ const { registrarBitacora } = require('../../models/bitacora.model');
 const { siguienteConsecutivo } = require('../../models/consecutivo.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { sumarDias } = require('../../utils/fechas');
-const { pesos } = require('../liquidaciones/liquidaciones.reglas');
-const { enmascararCorreo } = require('../movimientos/movimientos.reglas');
+const { pesos } = require('../../services/reglas/liquidaciones.reglas');
+const { enmascararCorreo } = require('../../services/reglas/movimientos.reglas');
 
 const NO_ENCONTRADA = () => errores.noEncontrado('Factura no encontrada.', 'FACTURA_NO_ENCONTRADA');
 const YA_PAGADO = () => errores.conflicto('El servicio ya fue pagado', 'YA_PAGADO');

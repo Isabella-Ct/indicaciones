@@ -1,10 +1,10 @@
 // Esquemas de vehículos (data-model.md: Vehiculo.placa, Vehiculo.tipo, Vehiculo.color, Vehiculo.marca,
 // Vehiculo.modelo, Vehiculo.id_propietario). La placa se normaliza antes de validar su formato (R-02).
 const { z } = require('zod');
-const { camposPaginacion } = require('../../utils/paginacion');
-const { TIPOS_DOCUMENTO } = require('../../utils/constantes');
-const { anioActualBogota } = require('../../utils/fechas');
-const { normalizarPlaca, placaValida, mensajeFormato, modeloValido, MODELO_MINIMO } = require('./vehiculos.reglas');
+const { camposPaginacion } = require('../paginacion');
+const { TIPOS_DOCUMENTO } = require('../constantes');
+const { anioActualBogota } = require('../fechas');
+const { normalizarPlaca, placaValida, mensajeFormato, modeloValido, MODELO_MINIMO } = require('../../services/reglas/vehiculos.reglas');
 
 const NO_PERMITIDOS = 'Hay campos que no se pueden enviar.';
 

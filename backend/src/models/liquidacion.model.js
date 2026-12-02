@@ -1,6 +1,25 @@
 // Único lugar con SQL de liquidaciones (spec 009). Lee el movimiento con su vehículo, la liquidación guardada,
 // la membresía que cubre la estadía y escribe la alerta «sin tarifa» (spec 014). Acepta una conexión opcional.
-const { pool } = require('../../config/database');
+const { pool } = require('../config/database');
+
+/** Entidad Liquidacion (tabla liquidacion): campos en camelCase (API) ↔ columnas snake_case (BD). */
+class Liquidacion {
+  constructor({ idLiquidacion, idMovimiento, idTarifa, minutosCobrados, valorBruto, idDescuento, valorDescuento, cubiertoPorMembresia, valorTotal, createdAt, updatedAt }) {
+    Object.assign(this, { idLiquidacion, idMovimiento, idTarifa, minutosCobrados, valorBruto, idDescuento, valorDescuento, cubiertoPorMembresia, valorTotal, createdAt, updatedAt });
+  }
+
+  static fromRow(fila) {
+    return new Liquidacion({ idLiquidacion: fila.id_liquidacion, idMovimiento: fila.id_movimiento, idTarifa: fila.id_tarifa, minutosCobrados: fila.minutos_cobrados, valorBruto: fila.valor_bruto, idDescuento: fila.id_descuento, valorDescuento: fila.valor_descuento, cubiertoPorMembresia: fila.cubierto_por_membresia, valorTotal: fila.valor_total, createdAt: fila.created_at, updatedAt: fila.updated_at });
+  }
+
+  toRow() {
+    return { id_liquidacion: this.idLiquidacion, id_movimiento: this.idMovimiento, id_tarifa: this.idTarifa, minutos_cobrados: this.minutosCobrados, valor_bruto: this.valorBruto, id_descuento: this.idDescuento, valor_descuento: this.valorDescuento, cubierto_por_membresia: this.cubiertoPorMembresia, valor_total: this.valorTotal, created_at: this.createdAt, updated_at: this.updatedAt };
+  }
+
+  toJSON() {
+    return { ...this };
+  }
+}
 
 const numero = (v) => (v === null || v === undefined ? null : Number(v));
 
@@ -80,4 +99,4 @@ async function alertarSinTarifa({ idMovimiento, mensaje, fecha }) {
   await pool.query("INSERT INTO alerta (tipo, mensaje, referencia, fecha) VALUES ('sin_tarifa', ?, ?, ?)", [mensaje.slice(0, 200), referencia, fecha]);
 }
 
-module.exports = { movimientoParaLiquidar, porMovimiento, insertar, membresiaQueCubre, alertarSinTarifa };
+module.exports = { Liquidacion, movimientoParaLiquidar, porMovimiento, insertar, membresiaQueCubre, alertarSinTarifa };

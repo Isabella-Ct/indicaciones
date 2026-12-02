@@ -1,6 +1,6 @@
 // Traduce HTTP ↔ servicio de pico y placa (sin SQL ni reglas de negocio).
-const servicio = require('./restricciones.service');
-const { ok, creado } = require('../../utils/respuesta');
+const servicio = require('../services/restricciones.service');
+const { ok, creado } = require('../utils/respuesta');
 
 const actor = (req) => ({ idUsuario: req.usuario.idUsuario, permisos: req.usuario.permisos, ip: req.ip });
 const id = (req) => req.validado.params.id;

@@ -1,6 +1,26 @@
 // Único lugar con SQL de tarifas. Acepta una conexión opcional para la transacción. Los DECIMAL llegan
 // como texto desde mysql2 y se devuelven como números.
-const { pool } = require('../../config/database');
+const { pool } = require('../config/database');
+
+/** Entidad Tarifa: campos en camelCase (API) ↔ columnas snake_case (BD). */
+class Tarifa {
+  constructor({ idTarifa, nombre, tipoVehiculo, tipoCliente, valorPrimeraHora, minutosFraccion, valorFraccion, topeDiario, minutosGracia, vigenteDesde, vigenteHasta, estado, usada }) {
+    Object.assign(this, { idTarifa, nombre, tipoVehiculo, tipoCliente, valorPrimeraHora, minutosFraccion, valorFraccion, topeDiario, minutosGracia, vigenteDesde, vigenteHasta, estado, usada });
+  }
+
+  static fromRow(fila) {
+    return aTarifa(fila);
+  }
+
+  /** Columnas simples de la entidad (los campos derivados, como conteos o textos compuestos, no se incluyen). */
+  toRow() {
+    return { id_tarifa: this.idTarifa, nombre: this.nombre, tipo_vehiculo: this.tipoVehiculo, tipo_cliente: this.tipoCliente, valor_primera_hora: this.valorPrimeraHora, minutos_fraccion: this.minutosFraccion, valor_fraccion: this.valorFraccion, tope_diario: this.topeDiario, minutos_gracia: this.minutosGracia, vigente_desde: this.vigenteDesde, estado: this.estado, usada: this.usada };
+  }
+
+  toJSON() {
+    return { ...this };
+  }
+}
 
 const COLUMNAS = `t.id_tarifa, t.nombre, t.tipo_vehiculo, t.tipo_cliente, t.valor_primera_hora, t.minutos_fraccion,
   t.valor_fraccion, t.tope_diario, t.minutos_gracia, t.vigente_desde, t.vigente_hasta, t.estado,
@@ -9,7 +29,7 @@ const COLUMNAS = `t.id_tarifa, t.nombre, t.tipo_vehiculo, t.tipo_cliente, t.valo
 const numero = (v) => (v === null || v === undefined ? null : Number(v));
 
 const aTarifa = (f) =>
-  f && {
+  f && new Tarifa({
     idTarifa: f.id_tarifa,
     nombre: f.nombre,
     tipoVehiculo: f.tipo_vehiculo,
@@ -23,7 +43,7 @@ const aTarifa = (f) =>
     vigenteHasta: f.vigente_hasta ?? null,
     estado: f.estado,
     usada: Boolean(f.usada),
-  };
+  });
 
 /** Listado administrativo (RF-TAR-01) con filtros. */
 async function listar({ tipoVehiculo, tipoCliente, estado, limit, offset }) {
@@ -115,4 +135,4 @@ async function cambiarEstado(id, estado, { conexion }) {
   await conexion.query('UPDATE tarifa SET estado = ? WHERE id_tarifa = ?', [estado, id]);
 }
 
-module.exports = { listar, noVencidas, obtenerPorId, activasDe, insertar, actualizar, cerrarVigencia, cambiarEstado };
+module.exports = { Tarifa, listar, noVencidas, obtenerPorId, activasDe, insertar, actualizar, cerrarVigencia, cambiarEstado };

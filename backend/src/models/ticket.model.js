@@ -1,7 +1,26 @@
 // Único lugar con SQL de tickets (spec 007). Lee el ticket, su parqueadero y el correo del propietario
 // (el correo solo se usa para enviar; nunca se devuelve, RNF-PRI-02).
-const { pool } = require('../../config/database');
-const { aIsoBogota } = require('../../utils/fechas');
+const { pool } = require('../config/database');
+const { aIsoBogota } = require('../utils/fechas');
+
+/** Entidad Ticket (tabla ticket): campos en camelCase (API) ↔ columnas snake_case (BD). */
+class Ticket {
+  constructor({ idTicket, idMovimiento, codigo, fechaEmision, impreso, valido, extraviado, createdAt, updatedAt }) {
+    Object.assign(this, { idTicket, idMovimiento, codigo, fechaEmision, impreso, valido, extraviado, createdAt, updatedAt });
+  }
+
+  static fromRow(fila) {
+    return new Ticket({ idTicket: fila.id_ticket, idMovimiento: fila.id_movimiento, codigo: fila.codigo, fechaEmision: fila.fecha_emision, impreso: fila.impreso, valido: fila.valido, extraviado: fila.extraviado, createdAt: fila.created_at, updatedAt: fila.updated_at });
+  }
+
+  toRow() {
+    return { id_ticket: this.idTicket, id_movimiento: this.idMovimiento, codigo: this.codigo, fecha_emision: this.fechaEmision, impreso: this.impreso, valido: this.valido, extraviado: this.extraviado, created_at: this.createdAt, updated_at: this.updatedAt };
+  }
+
+  toJSON() {
+    return { ...this };
+  }
+}
 
 async function obtenerPorCodigo(codigo) {
   const [[fila]] = await pool.query(
@@ -30,4 +49,4 @@ async function obtenerPorCodigo(codigo) {
     : null;
 }
 
-module.exports = { obtenerPorCodigo };
+module.exports = { Ticket, obtenerPorCodigo };

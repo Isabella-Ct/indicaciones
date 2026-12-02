@@ -1,10 +1,10 @@
 // /api/v1/tickets — SRS Apéndice B.1 §4.7 (spec 007-control-ingreso-salida, HU-32). authenticate se aplica
 // al montar el router (app.js).
 const { Router } = require('express');
-const controller = require('./tickets.controller');
-const { params } = require('./tickets.validator');
-const { authorize } = require('../../middleware/authorize');
-const { validate } = require('../../middleware/validate');
+const controller = require('../controllers/tickets.controller');
+const { params } = require('../utils/validadores/tickets.validador');
+const { authorize } = require('../middleware/authorize');
+const { validate } = require('../middleware/validate');
 
 const router = Router();
 

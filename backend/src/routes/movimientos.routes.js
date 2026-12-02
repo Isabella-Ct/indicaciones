@@ -1,11 +1,11 @@
 // /api/v1/movimientos — SRS Apéndice B.1 §4.7 (spec 007-control-ingreso-salida). authenticate se aplica al
 // montar el router (app.js).
 const { Router } = require('express');
-const controller = require('./movimientos.controller');
-const liquidaciones = require('../liquidaciones/liquidaciones.controller');
-const esquemas = require('./movimientos.validator');
-const { authorize } = require('../../middleware/authorize');
-const { validate } = require('../../middleware/validate');
+const controller = require('../controllers/movimientos.controller');
+const liquidaciones = require('../controllers/liquidaciones.controller');
+const esquemas = require('../utils/validadores/movimientos.validador');
+const { authorize } = require('../middleware/authorize');
+const { validate } = require('../middleware/validate');
 
 const router = Router();
 

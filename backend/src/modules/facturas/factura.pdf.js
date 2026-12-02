@@ -2,7 +2,7 @@
 // estándar (Helvetica), así no depende de las fuentes del sistema.
 const PDFDocument = require('pdfkit');
 const { formatearFechaHora, formatearDuracion } = require('../../utils/fechas');
-const { pesos } = require('../liquidaciones/liquidaciones.reglas');
+const { pesos } = require('../../services/reglas/liquidaciones.reglas');
 
 const ANCHO = 226.77; // 80 mm en puntos
 const MARGEN = 12;

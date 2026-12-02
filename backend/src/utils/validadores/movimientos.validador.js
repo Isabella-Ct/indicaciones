@@ -2,8 +2,8 @@
 // Movimiento.id_puerta_salida, Movimiento.motivo_anulacion, Ticket.extraviado). La placa se normaliza
 // como en la spec 005; su formato se valida en el servicio, cuando ya se conoce el tipo.
 const { z } = require('zod');
-const { camposPaginacion } = require('../../utils/paginacion');
-const { normalizarPlaca } = require('../vehiculos/vehiculos.reglas');
+const { camposPaginacion } = require('../paginacion');
+const { normalizarPlaca } = require('../../services/reglas/vehiculos.reglas');
 
 const NO_PERMITIDOS = 'Hay campos que no se pueden enviar.';
 

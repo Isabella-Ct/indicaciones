@@ -1,18 +1,18 @@
 // Liquidación de un movimiento (spec 009, research R-03): RF-FAC-01..04, RN-19, RN-20, RN-21; con el descuento
 // de la spec 011 (RF-DES-03, RF-DES-04, RN-25), vigente a la hora de salida.
 // Cerrado → se guarda una vez; abierto → vista previa con el reloj; anulado → 409. Sin tarifa → 409 y alerta.
-const { withTransaction } = require('../../config/database');
-const repositorio = require('./liquidaciones.repository');
-const tarifasRepositorio = require('../tarifas/tarifas.repository');
-const tarifas = require('../tarifas/tarifas.service');
-const descuentos = require('../descuentos/descuentos.service');
-const descuentosRepositorio = require('../descuentos/descuentos.repository');
-const reloj = require('../../utils/reloj');
-const { AppError, errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../models/bitacora.model');
-const { tipoClienteDe } = require('../tarifas/tarifas.reglas');
-const { minutosEstadia } = require('../movimientos/movimientos.reglas');
-const { calcular, aplicarDescuento } = require('./liquidaciones.reglas');
+const { withTransaction } = require('../config/database');
+const repositorio = require('../models/liquidacion.model');
+const tarifasRepositorio = require('../models/tarifa.model');
+const tarifas = require('./tarifas.service');
+const descuentos = require('../modules/descuentos/descuentos.service');
+const descuentosRepositorio = require('../modules/descuentos/descuentos.repository');
+const reloj = require('../utils/reloj');
+const { AppError, errores } = require('../utils/errores');
+const { registrarBitacora } = require('../models/bitacora.model');
+const { tipoClienteDe } = require('./reglas/tarifas.reglas');
+const { minutosEstadia } = require('./reglas/movimientos.reglas');
+const { calcular, aplicarDescuento } = require('./reglas/liquidaciones.reglas');
 
 const NO_ENCONTRADO = () => errores.noEncontrado('Movimiento no encontrado.', 'MOVIMIENTO_NO_ENCONTRADO');
 

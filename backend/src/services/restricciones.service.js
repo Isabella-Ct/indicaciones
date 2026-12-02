@@ -1,14 +1,14 @@
 // Reglas de pico y placa (spec 006): RF-PYP-01..05, RN-13, RN-14. Escrituras en transacción con
 // bloqueo de las restricciones del día y tipo, y bitácora. `evaluar` lo usa la entrada (spec 007).
-const { withTransaction } = require('../../config/database');
-const repositorio = require('./restricciones.repository');
-const festivos = require('../festivos/festivos.service');
-const reloj = require('../../utils/reloj');
-const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../models/bitacora.model');
-const { aLimites, meta } = require('../../utils/paginacion');
-const { enBogota, nombreDia } = require('../../utils/fechas');
-const { vigenciasSeCruzan, vigenteEn, restringe, motivo } = require('./restricciones.reglas');
+const { withTransaction } = require('../config/database');
+const repositorio = require('../models/restriccion-placa.model');
+const festivos = require('../modules/festivos/festivos.service');
+const reloj = require('../utils/reloj');
+const { errores } = require('../utils/errores');
+const { registrarBitacora } = require('../models/bitacora.model');
+const { aLimites, meta } = require('../utils/paginacion');
+const { enBogota, nombreDia } = require('../utils/fechas');
+const { vigenciasSeCruzan, vigenteEn, restringe, motivo } = require('./reglas/restricciones.reglas');
 
 const NO_ENCONTRADA = () => errores.noEncontrado('Restricción no encontrada.', 'RESTRICCION_NO_ENCONTRADA');
 const CAMPOS = ['diaSemana', 'tipoVehiculo', 'digitos', 'posicionDigito', 'horaInicio', 'horaFin', 'vigenteDesde', 'vigenteHasta', 'estado'];

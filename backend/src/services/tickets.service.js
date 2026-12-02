@@ -1,12 +1,12 @@
 // Ticket de ingreso (spec 007, HU-32): consulta por código (RF-MOV-08) y envío al correo del
 // propietario (RF-MOV-07). El correo nunca sale en la respuesta (RNF-PRI-02).
-const repositorio = require('./tickets.repository');
-const movimientos = require('../movimientos/movimientos.repository');
-const { publico } = require('../movimientos/movimientos.service');
-const { enviarCorreo } = require('../../services/correo.service');
-const { errores } = require('../../utils/errores');
-const { formatearFechaHora } = require('../../utils/fechas');
-const { enmascararCorreo } = require('../movimientos/movimientos.reglas');
+const repositorio = require('../models/ticket.model');
+const movimientos = require('../models/movimiento.model');
+const { publico } = require('./movimientos.service');
+const { enviarCorreo } = require('./correo.service');
+const { errores } = require('../utils/errores');
+const { formatearFechaHora } = require('../utils/fechas');
+const { enmascararCorreo } = require('./reglas/movimientos.reglas');
 
 const NO_ENCONTRADO = () => errores.noEncontrado('El ticket no existe.', 'TICKET_NO_ENCONTRADO');
 

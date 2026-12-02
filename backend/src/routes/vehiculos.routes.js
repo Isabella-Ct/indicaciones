@@ -1,10 +1,10 @@
 // /api/v1/vehiculos — SRS Apéndice B.1 §4.5 (spec 005-vehiculos). authenticate se aplica al montar
 // el router (app.js). GET /usuarios/me/vehiculos está en usuarios.routes.js y usa este controlador.
 const { Router } = require('express');
-const controller = require('./vehiculos.controller');
-const esquemas = require('./vehiculos.validator');
-const { authorize } = require('../../middleware/authorize');
-const { validate } = require('../../middleware/validate');
+const controller = require('../controllers/vehiculos.controller');
+const esquemas = require('../utils/validadores/vehiculos.validador');
+const { authorize } = require('../middleware/authorize');
+const { validate } = require('../middleware/validate');
 
 const router = Router();
 

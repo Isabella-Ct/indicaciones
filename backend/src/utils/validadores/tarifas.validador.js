@@ -2,7 +2,7 @@
 // Tarifa.valor_primera_hora, Tarifa.minutos_fraccion, Tarifa.valor_fraccion, Tarifa.tope_diario,
 // Tarifa.minutos_gracia, Tarifa.vigente_desde, Tarifa.vigente_hasta, Tarifa.estado). Las fechas son de Bogotá.
 const { z } = require('zod');
-const { camposPaginacion } = require('../../utils/paginacion');
+const { camposPaginacion } = require('../paginacion');
 
 const NO_PERMITIDOS = 'Hay campos que no se pueden enviar.';
 const FECHA = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/;

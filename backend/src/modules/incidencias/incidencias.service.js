@@ -3,9 +3,9 @@
 // incidencias no se borran: se cierran con una solución y ya no admiten cambios (R-05).
 const { withTransaction } = require('../../config/database');
 const repositorio = require('./incidencias.repository');
-const vehiculos = require('../vehiculos/vehiculos.repository');
+const vehiculos = require('../../models/vehiculo.model');
 const celdasRepositorio = require('../../models/celda.model');
-const movimientosRepositorio = require('../movimientos/movimientos.repository');
+const movimientosRepositorio = require('../../models/movimiento.model');
 const reloj = require('../../utils/reloj');
 const { AppError, errores } = require('../../utils/errores');
 const { registrarBitacora } = require('../../models/bitacora.model');
@@ -13,7 +13,7 @@ const { siguienteConsecutivo } = require('../../models/consecutivo.model');
 const { aLimites, meta } = require('../../utils/paginacion');
 const { aIsoBogota, anioActualBogota, sumarDias } = require('../../utils/fechas');
 const { guardarArchivo, borrarArchivo, rutaArchivo, tipoDeClave } = require('../../utils/archivos');
-const { placaValida, mensajeFormato } = require('../vehiculos/vehiculos.reglas');
+const { placaValida, mensajeFormato } = require('../../services/reglas/vehiculos.reglas');
 const { TIPOS, fechaEventoValida, puedeCambiar, estadoTrasNota } = require('./incidencias.reglas');
 
 const NO_ENCONTRADA = () => errores.noEncontrado('Incidencia no encontrada.', 'INCIDENCIA_NO_ENCONTRADA');

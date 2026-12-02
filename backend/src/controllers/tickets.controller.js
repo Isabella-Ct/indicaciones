@@ -1,6 +1,6 @@
 // Traduce HTTP ↔ servicio de tickets (sin SQL ni reglas de negocio).
-const servicio = require('./tickets.service');
-const { ok } = require('../../utils/respuesta');
+const servicio = require('../services/tickets.service');
+const { ok } = require('../utils/respuesta');
 
 const codigo = (req) => req.validado.params.codigo;
 

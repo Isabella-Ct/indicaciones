@@ -3,10 +3,10 @@
 //   Cualquier otra petición sigue al router protegido con next('router').
 // - `tarifasRouter` (con authenticate al montarlo en app.js): listado administrativo, crear, editar y estado.
 const { Router } = require('express');
-const controller = require('./tarifas.controller');
-const esquemas = require('./tarifas.validator');
-const { authorize } = require('../../middleware/authorize');
-const { validate } = require('../../middleware/validate');
+const controller = require('../controllers/tarifas.controller');
+const esquemas = require('../utils/validadores/tarifas.validador');
+const { authorize } = require('../middleware/authorize');
+const { validate } = require('../middleware/validate');
 
 const tarifasPublicasRouter = Router();
 

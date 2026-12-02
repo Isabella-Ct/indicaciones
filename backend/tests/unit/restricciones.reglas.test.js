@@ -6,7 +6,7 @@ const {
   vigenciasSeCruzan,
   restringe,
   motivo,
-} = require('../../src/modules/restricciones/restricciones.reglas');
+} = require('../../src/services/reglas/restricciones.reglas');
 
 const lunesCarro = {
   diaSemana: 1,

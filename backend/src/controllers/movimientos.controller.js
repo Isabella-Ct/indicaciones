@@ -1,6 +1,6 @@
 // Traduce HTTP ↔ servicio de movimientos (sin SQL ni reglas de negocio).
-const servicio = require('./movimientos.service');
-const { ok, creado } = require('../../utils/respuesta');
+const servicio = require('../services/movimientos.service');
+const { ok, creado } = require('../utils/respuesta');
 
 const actor = (req) => ({ idUsuario: req.usuario.idUsuario, rol: req.usuario.rol, permisos: req.usuario.permisos, ip: req.ip });
 const id = (req) => req.validado.params.id;

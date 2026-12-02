@@ -5,7 +5,7 @@ const {
   puedeAnularOperador,
   mensajePicoPlaca,
   enmascararCorreo,
-} = require('../../src/modules/movimientos/movimientos.reglas');
+} = require('../../src/services/reglas/movimientos.reglas');
 
 const a = (iso) => new Date(iso);
 

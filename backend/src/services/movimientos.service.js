@@ -1,28 +1,28 @@
 // Reglas de entradas y salidas (spec 007): RF-MOV-01..17, RN-13, RN-15, RN-16. Cada operación es una
 // transacción con bloqueo de filas, usa el reloj del servidor y deja su bitácora.
-const { withTransaction } = require('../../config/database');
-const repositorio = require('./movimientos.repository');
-const vehiculos = require('../vehiculos/vehiculos.repository');
-const parqueaderos = require('../../models/parqueadero.model');
-const puertas = require('../../models/puerta-acceso.model');
-const celdasRepositorio = require('../../models/celda.model');
-const celdas = require('../../services/celdas.service');
-const restricciones = require('../restricciones/restricciones.service');
-const reservas = require('../reservas/reservas.service');
-const lecturas = require('../lecturas/lecturas.service');
-const alertas = require('../alertas/alertas.service');
-const reloj = require('../../utils/reloj');
-const { AppError, errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../models/bitacora.model');
-const { siguienteConsecutivo } = require('../../models/consecutivo.model');
-const { aLimites, meta } = require('../../utils/paginacion');
-const { anioActualBogota } = require('../../utils/fechas');
-const { ROL_ADMINISTRADOR } = require('../../utils/constantes');
-const { placaValida, mensajeFormato } = require('../vehiculos/vehiculos.reglas');
-const { minutosEstadia, masDe24h, puedeAnularOperador, mensajePicoPlaca } = require('./movimientos.reglas');
+const { withTransaction } = require('../config/database');
+const repositorio = require('../models/movimiento.model');
+const vehiculos = require('../models/vehiculo.model');
+const parqueaderos = require('../models/parqueadero.model');
+const puertas = require('../models/puerta-acceso.model');
+const celdasRepositorio = require('../models/celda.model');
+const celdas = require('./celdas.service');
+const restricciones = require('./restricciones.service');
+const reservas = require('../modules/reservas/reservas.service');
+const lecturas = require('../modules/lecturas/lecturas.service');
+const alertas = require('../modules/alertas/alertas.service');
+const reloj = require('../utils/reloj');
+const { AppError, errores } = require('../utils/errores');
+const { registrarBitacora } = require('../models/bitacora.model');
+const { siguienteConsecutivo } = require('../models/consecutivo.model');
+const { aLimites, meta } = require('../utils/paginacion');
+const { anioActualBogota } = require('../utils/fechas');
+const { ROL_ADMINISTRADOR } = require('../utils/constantes');
+const { placaValida, mensajeFormato } = require('./reglas/vehiculos.reglas');
+const { minutosEstadia, masDe24h, puedeAnularOperador, mensajePicoPlaca } = require('./reglas/movimientos.reglas');
 
 // Carga diferida: liquidaciones usa reglas de movimientos (evita un ciclo de require).
-const liquidaciones = () => require('../liquidaciones/liquidaciones.service');
+const liquidaciones = () => require('./liquidaciones.service');
 
 const SIN_REGISTRAR = 'Sin registrar';
 const NO_ABIERTO = () => new AppError(404, 'MOVIMIENTO_NO_ABIERTO', 'El vehículo no tiene una entrada registrada');

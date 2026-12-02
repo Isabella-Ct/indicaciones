@@ -1,9 +1,29 @@
 // Único lugar con SQL de vehículos y de su historial de propietarios. Acepta una conexión opcional
 // para la transacción. «dentro» = movimiento abierto (research R-07).
-const { pool } = require('../../config/database');
-const { escapeLike } = require('../../utils/sql');
-const { aIsoBogota } = require('../../utils/fechas');
-const { normalizarPlaca } = require('./vehiculos.reglas');
+const { pool } = require('../config/database');
+const { escapeLike } = require('../utils/sql');
+const { aIsoBogota } = require('../utils/fechas');
+const { normalizarPlaca } = require('../services/reglas/vehiculos.reglas');
+
+/** Entidad Vehiculo: campos en camelCase (API) ↔ columnas snake_case (BD). */
+class Vehiculo {
+  constructor({ idVehiculo, placa, tipo, color, marca, modelo, estado, dentro, celdaActual, propietario, createdAt, updatedAt }) {
+    Object.assign(this, { idVehiculo, placa, tipo, color, marca, modelo, estado, dentro, celdaActual, propietario, createdAt, updatedAt });
+  }
+
+  static fromRow(fila) {
+    return aVehiculo(fila);
+  }
+
+  /** Columnas simples de la entidad (los campos derivados, como conteos o textos compuestos, no se incluyen). */
+  toRow() {
+    return { id_vehiculo: this.idVehiculo, placa: this.placa, tipo: this.tipo, color: this.color, marca: this.marca, modelo: this.modelo, estado: this.estado };
+  }
+
+  toJSON() {
+    return { ...this };
+  }
+}
 
 const COLUMNAS = `v.id_vehiculo, v.placa, v.tipo, v.color, v.marca, v.modelo, v.estado, v.id_propietario,
   v.created_at, v.updated_at,
@@ -17,7 +37,7 @@ const DESDE = `FROM vehiculo v
   LEFT JOIN celda c ON c.id_celda = m.id_celda`;
 
 const aVehiculo = (f) =>
-  f && {
+  f && new Vehiculo({
     idVehiculo: f.id_vehiculo,
     placa: f.placa,
     tipo: f.tipo,
@@ -38,7 +58,7 @@ const aVehiculo = (f) =>
       : null,
     createdAt: aIsoBogota(f.created_at),
     updatedAt: aIsoBogota(f.updated_at),
-  };
+  });
 
 /** RF-VEH-10: página de vehículos con búsqueda por placa o propietario y filtros (R-08). */
 async function listar({ q, tipo, propietario, dentro, idPropietarioSesion, limit, offset }) {
@@ -165,14 +185,4 @@ async function ultimosMovimientos(id) {
   }));
 }
 
-module.exports = {
-  listar,
-  obtenerPorId,
-  obtenerPorPlaca,
-  insertar,
-  actualizar,
-  cambiarPropietario,
-  buscarUsuario,
-  historial,
-  ultimosMovimientos,
-};
+module.exports = { Vehiculo, listar, obtenerPorId, obtenerPorPlaca, insertar, actualizar, cambiarPropietario, buscarUsuario, historial, ultimosMovimientos };

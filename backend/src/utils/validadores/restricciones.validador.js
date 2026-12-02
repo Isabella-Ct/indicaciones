@@ -2,7 +2,7 @@
 // RestriccionPlaca.digitos, RestriccionPlaca.posicion_digito, RestriccionPlaca.hora_inicio,
 // RestriccionPlaca.hora_fin, RestriccionPlaca.vigente_desde, RestriccionPlaca.vigente_hasta, RestriccionPlaca.estado).
 const { z } = require('zod');
-const { camposPaginacion } = require('../../utils/paginacion');
+const { camposPaginacion } = require('../paginacion');
 
 const NO_PERMITIDOS = 'Hay campos que no se pueden enviar.';
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
