@@ -2,7 +2,7 @@
 // (research R-09): la suscripción del 16/11/2026 vence el 15/12/2026 y su renovación va del 16/12/2026 al
 // 14/01/2027. Cada prueba usa vehículos y clientes propios para poder repetir la suite.
 const { pool } = require('../../src/config/database');
-const membresias = require('../../src/modules/membresias/membresias.service');
+const membresias = require('../../src/services/membresias.service');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { crearVehiculo } = require('../setup/infraestructura');
 const { crearSede, fijarReloj } = require('../setup/sede');

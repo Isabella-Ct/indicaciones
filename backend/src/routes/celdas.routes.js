@@ -21,8 +21,8 @@ router.get('/', authorize('celdas.ver'), validate({ query: esquemas.listar }), c
 router.get(
   '/disponibles',
   authorize('celdas.ver'),
-  validate({ query: require('../modules/reservas/reservas.validator').disponibles }),
-  require('../modules/reservas/reservas.controller').disponibles
+  validate({ query: require('../utils/validadores/reservas.validador').disponibles }),
+  require('../controllers/reservas.controller').disponibles
 );
 
 router.get('/:id', authorize('celdas.ver'), validate({ params: esquemas.params }), controller.obtener);

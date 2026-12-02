@@ -31,16 +31,16 @@ function rutasProtegidas() {
     // spec 008-tarifas (GET ?vigentes=true es público: ver arriba)
     { ruta: '/tarifas', router: require('./tarifas.routes').tarifasRouter },
     // spec 009-facturacion-pagos
-    { ruta: '/pagos', router: require('../modules/facturas/facturas.routes').pagosRouter },
-    { ruta: '/facturas', router: require('../modules/facturas/facturas.routes').facturasRouter },
-    { ruta: '/caja', router: require('../modules/caja/caja.routes') },
+    { ruta: '/pagos', router: require('./facturas.routes').pagosRouter },
+    { ruta: '/facturas', router: require('./facturas.routes').facturasRouter },
+    { ruta: '/caja', router: require('./caja.routes') },
     // spec 010-membresias
-    { ruta: '/planes-membresia', router: require('../modules/planes/planes.routes') },
-    { ruta: '/membresias', router: require('../modules/membresias/membresias.routes') },
+    { ruta: '/planes-membresia', router: require('./planes.routes') },
+    { ruta: '/membresias', router: require('./membresias.routes') },
     // spec 011-descuentos
-    { ruta: '/descuentos', router: require('../modules/descuentos/descuentos.routes') },
+    { ruta: '/descuentos', router: require('./descuentos.routes') },
     // spec 012-reservas
-    { ruta: '/reservas', router: require('../modules/reservas/reservas.routes') },
+    { ruta: '/reservas', router: require('./reservas.routes') },
     // spec 013-incidencias
     { ruta: '/incidencias', router: require('../modules/incidencias/incidencias.routes') },
     // spec 014-monitoreo-alertas (POST /lecturas-placa usa la clave de integración: ver arriba)

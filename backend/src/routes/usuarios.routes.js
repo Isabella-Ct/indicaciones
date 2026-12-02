@@ -19,19 +19,19 @@ router.get('/me/vehiculos', authorize('perfil.ver'), require('../controllers/veh
 router.get(
   '/me/facturas',
   authorize('perfil.ver'),
-  validate({ query: require('../modules/facturas/facturas.validator').listar }),
-  require('../modules/facturas/facturas.controller').misFacturas
+  validate({ query: require('../utils/validadores/facturas.validador').listar }),
+  require('../controllers/facturas.controller').misFacturas
 );
 
 // GET /api/v1/usuarios/me/membresias — HU-48 · RF-MEM-09, RF-MEM-10 (spec 010)
-router.get('/me/membresias', authorize('perfil.ver'), require('../modules/membresias/membresias.controller').mias);
+router.get('/me/membresias', authorize('perfil.ver'), require('../controllers/membresias.controller').mias);
 
 // GET /api/v1/usuarios/me/reservas — HU-53 (spec 012)
 router.get(
   '/me/reservas',
   authorize('perfil.ver'),
-  validate({ query: require('../modules/reservas/reservas.validator').mias }),
-  require('../modules/reservas/reservas.controller').mias
+  validate({ query: require('../utils/validadores/reservas.validador').mias }),
+  require('../controllers/reservas.controller').mias
 );
 
 // GET /api/v1/usuarios/me/notificaciones — HU-62 · RF-MON-08 (spec 014)

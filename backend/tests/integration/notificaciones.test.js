@@ -1,7 +1,7 @@
 // Pruebas de integración de las notificaciones (spec 014: HU-61, HU-62). El correo va a la bandeja en memoria; para
 // simular un correo caído se cambia el transporte por uno que falla.
 const { pool } = require('../../src/config/database');
-const membresias = require('../../src/modules/membresias/membresias.service');
+const membresias = require('../../src/services/membresias.service');
 const notificaciones = require('../../src/modules/notificaciones/notificaciones.service');
 const { withTransaction } = require('../../src/config/database');
 const { bandejaMemoria, vaciarBandeja, usarTransporte } = require('../../src/services/correo.service');

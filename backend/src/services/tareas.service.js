@@ -3,8 +3,8 @@
 // - spec 012 (research R-07): control de reservas (RF-RES-08, RF-RES-09).
 // - spec 014 (research R-04, R-06): alertas de permanencia larga, reintentos del correo y avisos de membresías por vencer.
 // - spec 016 (research R-06): sincronización de festivos con Nager.Date. Si la API externa falla, se reintenta al día siguiente.
-const membresias = require('../modules/membresias/membresias.service');
-const reservas = require('../modules/reservas/reservas.service');
+const membresias = require('./membresias.service');
+const reservas = require('./reservas.service');
 const alertas = require('../modules/alertas/alertas.service');
 const notificaciones = require('../modules/notificaciones/notificaciones.service');
 const festivos = require('../modules/festivos/festivos.service');

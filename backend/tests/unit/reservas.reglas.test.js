@@ -1,5 +1,5 @@
 // Pruebas unitarias de las reglas de reservas (spec 012: RF-RES-01, RF-RES-02, RN-27).
-const { franja, seCruzan, validarInicio, enFranja, vencida } = require('../../src/modules/reservas/reservas.reglas');
+const { franja, seCruzan, validarInicio, enFranja, vencida } = require('../../src/services/reglas/reservas.reglas');
 
 const ahora = new Date('2026-11-27T10:00:00-05:00');
 const reserva = { fechaHoraInicio: new Date('2026-11-28T08:00:00-05:00'), minutosEspera: 30 };
