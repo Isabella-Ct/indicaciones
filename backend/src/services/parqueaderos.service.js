@@ -1,9 +1,10 @@
 // Reglas de parqueaderos y puertas (spec 004): RF-CLD-01..08, RN-10. Escrituras en transacción con bitácora.
-const { withTransaction } = require('../../config/database');
-const repositorio = require('./parqueaderos.repository');
-const { errores } = require('../../utils/errores');
-const { registrarBitacora } = require('../../models/bitacora.model');
-const { aLimites, meta } = require('../../utils/paginacion');
+const { withTransaction } = require('../config/database');
+const repositorio = require('../models/parqueadero.model');
+const puertasModel = require('../models/puerta-acceso.model');
+const { errores } = require('../utils/errores');
+const { registrarBitacora } = require('../models/bitacora.model');
+const { aLimites, meta } = require('../utils/paginacion');
 
 const NO_ENCONTRADO = () => errores.noEncontrado('Parqueadero no encontrado.', 'PARQUEADERO_NO_ENCONTRADO');
 const PUERTA_NO_ENCONTRADA = () => errores.noEncontrado('Puerta no encontrada.', 'PUERTA_NO_ENCONTRADA');
@@ -51,7 +52,7 @@ async function obtener(id) {
   const parqueadero = await repositorio.obtenerPorId(id);
   if (!parqueadero) throw NO_ENCONTRADO();
   const [puertas, resumen] = await Promise.all([
-    repositorio.listarPuertas(id, {}),
+    puertasModel.listarPuertas(id, {}),
     repositorio.resumenCeldas(id),
   ]);
   return { ...parqueadero, puertas, resumen };
@@ -117,7 +118,7 @@ async function inactivar(id, actor) {
 // ---------------------------------------------------------------- HU-19 · puertas
 async function listarPuertas(idParqueadero, filtros) {
   if (!(await repositorio.obtenerPorId(idParqueadero))) throw NO_ENCONTRADO();
-  return repositorio.listarPuertas(idParqueadero, filtros);
+  return puertasModel.listarPuertas(idParqueadero, filtros);
 }
 
 async function crearPuerta(idParqueadero, datos, actor) {
@@ -128,11 +129,11 @@ async function crearPuerta(idParqueadero, datos, actor) {
       if (parqueadero.estado !== 'activo') {
         throw errores.conflicto('El parqueadero está inactivo.', 'PARQUEADERO_INACTIVO');
       }
-      const idPuerta = await repositorio.insertarPuerta(idParqueadero, datos, { conexion });
+      const idPuerta = await puertasModel.insertarPuerta(idParqueadero, datos, { conexion });
       await bitacora(conexion, actor, 'crear', 'puerta', idPuerta, null, { idParqueadero, ...datos, estado: 'activo' });
       return idPuerta;
     });
-    return repositorio.obtenerPuerta(id);
+    return puertasModel.obtenerPuerta(id);
   } catch (error) {
     return traducirDuplicado(error);
   }
@@ -141,10 +142,10 @@ async function crearPuerta(idParqueadero, datos, actor) {
 async function actualizarPuerta(id, { estado, ...datos }, actor) {
   try {
     await withTransaction(async (conexion) => {
-      const puerta = await repositorio.obtenerPuerta(id, { conexion, bloquear: true });
+      const puerta = await puertasModel.obtenerPuerta(id, { conexion, bloquear: true });
       if (!puerta) throw PUERTA_NO_ENCONTRADA();
       const nuevo = { ...datos, estado: estado ?? puerta.estado };
-      await repositorio.actualizarPuerta(id, nuevo, { conexion });
+      await puertasModel.actualizarPuerta(id, nuevo, { conexion });
       await bitacora(
         conexion,
         actor,
@@ -158,7 +159,7 @@ async function actualizarPuerta(id, { estado, ...datos }, actor) {
   } catch (error) {
     return traducirDuplicado(error);
   }
-  return repositorio.obtenerPuerta(id);
+  return puertasModel.obtenerPuerta(id);
 }
 
 module.exports = { crear, listar, obtener, actualizar, inactivar, listarPuertas, crearPuerta, actualizarPuerta };

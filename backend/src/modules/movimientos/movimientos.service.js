@@ -3,9 +3,10 @@
 const { withTransaction } = require('../../config/database');
 const repositorio = require('./movimientos.repository');
 const vehiculos = require('../vehiculos/vehiculos.repository');
-const parqueaderos = require('../parqueaderos/parqueaderos.repository');
-const celdasRepositorio = require('../celdas/celdas.repository');
-const celdas = require('../celdas/celdas.service');
+const parqueaderos = require('../../models/parqueadero.model');
+const puertas = require('../../models/puerta-acceso.model');
+const celdasRepositorio = require('../../models/celda.model');
+const celdas = require('../../services/celdas.service');
 const restricciones = require('../restricciones/restricciones.service');
 const reservas = require('../reservas/reservas.service');
 const lecturas = require('../lecturas/lecturas.service');
@@ -39,7 +40,7 @@ function publico(movimiento, ahora = reloj.ahora()) {
 
 /** Puerta activa del uso pedido (entrada | salida, o mixta) de un parqueadero activo; si no → 409. */
 async function puertaPara(uso, idPuerta, conexion) {
-  const puerta = await parqueaderos.obtenerPuerta(idPuerta, { conexion });
+  const puerta = await puertas.obtenerPuerta(idPuerta, { conexion });
   if (!puerta) throw errores.validacion([{ campo: 'idPuerta', mensaje: 'La puerta no existe.' }]);
   const parqueadero = await parqueaderos.obtenerPorId(puerta.idParqueadero, { conexion });
   if (puerta.estado !== 'activo' || ![uso, 'mixta'].includes(puerta.tipo) || parqueadero?.estado !== 'activo') {

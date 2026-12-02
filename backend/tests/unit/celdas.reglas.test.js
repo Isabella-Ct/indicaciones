@@ -1,4 +1,4 @@
-const { normalizarCodigo, codigosDelRango, transicionManual } = require('../../src/modules/celdas/celdas.reglas');
+const { normalizarCodigo, codigosDelRango, transicionManual } = require('../../src/services/reglas/celdas.reglas');
 
 describe('Reglas puras de celdas (spec 004 R-05)', () => {
   test('RF-CLD-10 normalizarCodigo en mayúsculas y sin espacios extremos', () => {

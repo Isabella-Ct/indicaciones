@@ -1,7 +1,27 @@
 // Único lugar con SQL de parqueaderos y puertas. Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/database');
-const { escapeLike } = require('../../utils/sql');
-const { aIsoBogota } = require('../../utils/fechas');
+const { pool } = require('../config/database');
+const { escapeLike } = require('../utils/sql');
+const { aIsoBogota } = require('../utils/fechas');
+
+/** Entidad Parqueadero: campos en camelCase (API) ↔ columnas snake_case (BD). */
+class Parqueadero {
+  constructor({ idParqueadero, nombre, direccion, pisos, horario, estado, celdas, createdAt, updatedAt }) {
+    Object.assign(this, { idParqueadero, nombre, direccion, pisos, horario, estado, celdas, createdAt, updatedAt });
+  }
+
+  static fromRow(fila) {
+    return aParqueadero(fila);
+  }
+
+  /** Columnas simples de la entidad (los campos derivados, como conteos o textos compuestos, no se incluyen). */
+  toRow() {
+    return { id_parqueadero: this.idParqueadero, nombre: this.nombre, direccion: this.direccion, pisos: this.pisos, horario: this.horario, estado: this.estado };
+  }
+
+  toJSON() {
+    return { ...this };
+  }
+}
 
 const MOTIVO_PARQUEADERO_INACTIVO = 'Parqueadero inactivo';
 
@@ -10,7 +30,7 @@ const COLUMNAS = `p.id_parqueadero, p.nombre, p.direccion, p.pisos, p.horario, p
   COALESCE(SUM(c.tipo_vehiculo = 'moto'), 0) AS celdas_moto,
   COUNT(c.id_celda) AS celdas_total`;
 
-const aParqueadero = (f) => ({
+const aParqueadero = (f) => new Parqueadero({
   idParqueadero: f.id_parqueadero,
   nombre: f.nombre,
   direccion: f.direccion,
@@ -20,14 +40,6 @@ const aParqueadero = (f) => ({
   celdas: { carro: Number(f.celdas_carro), moto: Number(f.celdas_moto), total: Number(f.celdas_total) },
   createdAt: aIsoBogota(f.created_at),
   updatedAt: aIsoBogota(f.updated_at),
-});
-
-const aPuerta = (f) => ({
-  idPuerta: f.id_puerta,
-  idParqueadero: f.id_parqueadero,
-  nombre: f.nombre,
-  tipo: f.tipo,
-  estado: f.estado,
 });
 
 /** RF-CLD-02: página de parqueaderos con el total de celdas por tipo, en una sola consulta. */
@@ -131,58 +143,4 @@ async function cambiarEstado(id, estado, { conexion }) {
   }
 }
 
-// ---------------------------------------------------------------- puertas (RF-CLD-07, RF-CLD-08)
-async function listarPuertas(idParqueadero, { uso, estado }) {
-  const condiciones = ['id_parqueadero = ?'];
-  const valores = [idParqueadero];
-  if (uso) {
-    // RF-CLD-08: solo puertas activas del tipo del movimiento o mixtas.
-    condiciones.push("estado = 'activo' AND tipo IN (?, 'mixta')");
-    valores.push(uso);
-  } else if (estado) {
-    condiciones.push('estado = ?');
-    valores.push(estado);
-  }
-  const [filas] = await pool.query(
-    `SELECT id_puerta, id_parqueadero, nombre, tipo, estado FROM puerta_acceso
-      WHERE ${condiciones.join(' AND ')} ORDER BY nombre`,
-    valores
-  );
-  return filas.map(aPuerta);
-}
-
-async function obtenerPuerta(id, { conexion = pool, bloquear = false } = {}) {
-  const [filas] = await conexion.query(
-    `SELECT id_puerta, id_parqueadero, nombre, tipo, estado FROM puerta_acceso WHERE id_puerta = ? ${bloquear ? 'FOR UPDATE' : ''}`,
-    [id]
-  );
-  return filas[0] ? aPuerta(filas[0]) : null;
-}
-
-async function insertarPuerta(idParqueadero, { nombre, tipo }, { conexion }) {
-  const [r] = await conexion.query(
-    "INSERT INTO puerta_acceso (id_parqueadero, nombre, tipo, estado) VALUES (?, ?, ?, 'activo')",
-    [idParqueadero, nombre, tipo]
-  );
-  return r.insertId;
-}
-
-async function actualizarPuerta(id, { nombre, tipo, estado }, { conexion }) {
-  await conexion.query('UPDATE puerta_acceso SET nombre = ?, tipo = ?, estado = ? WHERE id_puerta = ?', [nombre, tipo, estado, id]);
-}
-
-module.exports = {
-  MOTIVO_PARQUEADERO_INACTIVO,
-  listar,
-  obtenerPorId,
-  resumenCeldas,
-  insertar,
-  actualizar,
-  pisoMaximoConCeldas,
-  contarOcupadas,
-  cambiarEstado,
-  listarPuertas,
-  obtenerPuerta,
-  insertarPuerta,
-  actualizarPuerta,
-};
+module.exports = { Parqueadero, MOTIVO_PARQUEADERO_INACTIVO, listar, obtenerPorId, resumenCeldas, insertar, actualizar, pisoMaximoConCeldas, contarOcupadas, cambiarEstado };

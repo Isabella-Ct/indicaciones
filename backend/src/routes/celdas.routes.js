@@ -1,9 +1,9 @@
 // /api/v1/celdas — SRS Apéndice B.1 §4.4 (spec 004-parqueaderos-celdas). /lote va antes de /:id.
 const { Router } = require('express');
-const controller = require('./celdas.controller');
-const esquemas = require('./celdas.validator');
-const { authorize } = require('../../middleware/authorize');
-const { validate } = require('../../middleware/validate');
+const controller = require('../controllers/celdas.controller');
+const esquemas = require('../utils/validadores/celdas.validador');
+const { authorize } = require('../middleware/authorize');
+const { validate } = require('../middleware/validate');
 
 const router = Router();
 
@@ -21,8 +21,8 @@ router.get('/', authorize('celdas.ver'), validate({ query: esquemas.listar }), c
 router.get(
   '/disponibles',
   authorize('celdas.ver'),
-  validate({ query: require('../reservas/reservas.validator').disponibles }),
-  require('../reservas/reservas.controller').disponibles
+  validate({ query: require('../modules/reservas/reservas.validator').disponibles }),
+  require('../modules/reservas/reservas.controller').disponibles
 );
 
 router.get('/:id', authorize('celdas.ver'), validate({ params: esquemas.params }), controller.obtener);

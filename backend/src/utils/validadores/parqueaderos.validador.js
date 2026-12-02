@@ -2,7 +2,7 @@
 // Parqueadero.pisos, Parqueadero.horario, Parqueadero.estado; PuertaAcceso.nombre, PuertaAcceso.tipo,
 // PuertaAcceso.estado).
 const { z } = require('zod');
-const { camposPaginacion } = require('../../utils/paginacion');
+const { camposPaginacion } = require('../paginacion');
 
 const texto = (min, max, etiqueta) =>
   z

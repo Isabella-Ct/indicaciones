@@ -4,7 +4,7 @@
 const { withTransaction } = require('../../config/database');
 const env = require('../../config/env');
 const repositorio = require('./lecturas.repository');
-const parqueaderos = require('../parqueaderos/parqueaderos.repository');
+const puertas = require('../../models/puerta-acceso.model');
 const alertas = require('../alertas/alertas.service');
 const reloj = require('../../utils/reloj');
 const { errores } = require('../../utils/errores');
@@ -24,7 +24,7 @@ const publica = (l) => l && { ...l, dudosa: esDudosa(l), fechaHora: aIsoBogota(l
 /** RF-MON-01: guarda la lectura pendiente; si es dudosa, alerta al Administrador (RF-MON-04). */
 async function recibir({ placa, confianza, idPuerta, fechaHora, imagenUrl }) {
   const id = await withTransaction(async (conexion) => {
-    const puerta = await parqueaderos.obtenerPuerta(idPuerta, { conexion });
+    const puerta = await puertas.obtenerPuerta(idPuerta, { conexion });
     if (!puerta || puerta.estado !== 'activo') throw errores.validacion([{ campo: 'idPuerta', mensaje: 'La puerta no existe o está inactiva.' }]);
     const idLectura = await repositorio.insertar({ placa, confianza, idPuerta, fechaHora: fechaHora ?? reloj.ahora(), imagenUrl: imagenUrl ?? null }, { conexion });
     if (confianza < env.LECTURA_UMBRAL_CONFIANZA) {

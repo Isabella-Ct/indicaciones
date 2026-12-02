@@ -1,6 +1,6 @@
 // Disponibilidad en tiempo real (HU-24 · RF-CLD-22, RF-CLD-23): pública y sin datos personales.
-const repositorio = require('./disponibilidad.repository');
-const { aIsoBogota } = require('../../utils/fechas');
+const repositorio = require('../models/celda.model');
+const { aIsoBogota } = require('../utils/fechas');
 
 const tipo = (disponibles, total) => ({
   disponibles: Number(disponibles),

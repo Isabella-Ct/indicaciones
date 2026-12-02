@@ -1,8 +1,28 @@
 // Único lugar con SQL de celdas. El ocupante (placa y hora de entrada) sale de vehiculo y del movimiento
 // abierto de la celda (research R-07). Acepta una conexión opcional para la transacción.
-const { pool } = require('../../config/database');
-const { escapeLike } = require('../../utils/sql');
-const { aIsoBogota } = require('../../utils/fechas');
+const { pool } = require('../config/database');
+const { escapeLike } = require('../utils/sql');
+const { aIsoBogota } = require('../utils/fechas');
+
+/** Entidad Celda: campos en camelCase (API) ↔ columnas snake_case (BD). */
+class Celda {
+  constructor({ idCelda, idParqueadero, parqueadero, codigo, tipoVehiculo, piso, area, estado, motivoInhabilitacion, _ocupante, _parqueaderoEstado, _pisos, _idVehiculoActual }) {
+    Object.assign(this, { idCelda, idParqueadero, parqueadero, codigo, tipoVehiculo, piso, area, estado, motivoInhabilitacion, _ocupante, _parqueaderoEstado, _pisos, _idVehiculoActual });
+  }
+
+  static fromRow(fila) {
+    return aCelda(fila);
+  }
+
+  /** Columnas simples de la entidad (los campos derivados, como conteos o textos compuestos, no se incluyen). */
+  toRow() {
+    return { id_celda: this.idCelda, id_parqueadero: this.idParqueadero, parqueadero: this.parqueadero, codigo: this.codigo, tipo_vehiculo: this.tipoVehiculo, piso: this.piso, area: this.area, estado: this.estado, motivo_inhabilitacion: this.motivoInhabilitacion, parqueadero_estado: this._parqueaderoEstado, pisos: this._pisos, id_vehiculo_actual: this._idVehiculoActual };
+  }
+
+  toJSON() {
+    return { ...this };
+  }
+}
 
 const COLUMNAS = `c.id_celda, c.id_parqueadero, p.nombre AS parqueadero, p.estado AS parqueadero_estado, p.pisos,
   c.codigo, c.tipo_vehiculo, c.piso, c.area, c.estado, c.motivo_inhabilitacion, c.id_vehiculo_actual,
@@ -14,7 +34,7 @@ const DESDE = `FROM celda c
   LEFT JOIN movimiento m ON m.id_celda = c.id_celda AND m.estado = 'abierto'`;
 
 function aCelda(f) {
-  return {
+  return new Celda({
     idCelda: f.id_celda,
     idParqueadero: f.id_parqueadero,
     parqueadero: f.parqueadero,
@@ -31,7 +51,7 @@ function aCelda(f) {
     _parqueaderoEstado: f.parqueadero_estado,
     _pisos: f.pisos,
     _idVehiculoActual: f.id_vehiculo_actual,
-  };
+  });
 }
 
 /** RF-CLD-16/17: celdas filtradas, ordenadas por piso, área y código. */
@@ -131,16 +151,22 @@ async function primeraDisponible(idParqueadero, tipoVehiculo, { conexion }) {
   return filas[0]?.id_celda ?? null;
 }
 
-module.exports = {
-  listar,
-  obtenerPorId,
-  parqueaderoParaCeldas,
-  insertar,
-  codigosExistentes,
-  insertarVarias,
-  actualizar,
-  cambiarEstado,
-  ocupar,
-  liberar,
-  primeraDisponible,
-};
+/** Parqueaderos activos con disponibles y total (sin inhabilitadas) por tipo. */
+async function porParqueadero({ idParqueadero } = {}) {
+  const [filas] = await pool.query(
+    `SELECT p.id_parqueadero, p.nombre, p.direccion, p.horario,
+            COALESCE(SUM(c.tipo_vehiculo = 'carro' AND c.estado = 'disponible'), 0) AS carro_disponibles,
+            COALESCE(SUM(c.tipo_vehiculo = 'carro' AND c.estado <> 'inhabilitada'), 0) AS carro_total,
+            COALESCE(SUM(c.tipo_vehiculo = 'moto' AND c.estado = 'disponible'), 0) AS moto_disponibles,
+            COALESCE(SUM(c.tipo_vehiculo = 'moto' AND c.estado <> 'inhabilitada'), 0) AS moto_total
+       FROM parqueadero p
+       LEFT JOIN celda c ON c.id_parqueadero = p.id_parqueadero
+      WHERE p.estado = 'activo' ${idParqueadero ? 'AND p.id_parqueadero = ?' : ''}
+      GROUP BY p.id_parqueadero
+      ORDER BY p.nombre`,
+    idParqueadero ? [idParqueadero] : []
+  );
+  return filas;
+}
+
+module.exports = { Celda, listar, obtenerPorId, parqueaderoParaCeldas, insertar, codigosExistentes, insertarVarias, actualizar, cambiarEstado, ocupar, liberar, primeraDisponible, porParqueadero };

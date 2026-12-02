@@ -1,9 +1,9 @@
 // /api/v1/parqueaderos y /api/v1/puertas — SRS Apéndice B.1 §4.4 (spec 004-parqueaderos-celdas).
 const { Router } = require('express');
-const controller = require('./parqueaderos.controller');
-const esquemas = require('./parqueaderos.validator');
-const { authorize } = require('../../middleware/authorize');
-const { validate } = require('../../middleware/validate');
+const controller = require('../controllers/parqueaderos.controller');
+const esquemas = require('../utils/validadores/parqueaderos.validador');
+const { authorize } = require('../middleware/authorize');
+const { validate } = require('../middleware/validate');
 
 const parqueaderosRouter = Router();
 

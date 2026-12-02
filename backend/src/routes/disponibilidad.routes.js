@@ -1,9 +1,9 @@
 // GET /api/v1/disponibilidad — HU-24 · RF-CLD-22, RF-CLD-23. Público (RNF-SEG-03), sin caché.
 const { Router } = require('express');
 const { z } = require('zod');
-const servicio = require('./disponibilidad.service');
-const { validate } = require('../../middleware/validate');
-const { ok } = require('../../utils/respuesta');
+const servicio = require('../services/disponibilidad.service');
+const { validate } = require('../middleware/validate');
+const { ok } = require('../utils/respuesta');
 
 const consulta = z
   .object({

@@ -18,9 +18,9 @@ function rutasProtegidas() {
     // spec 002-gestion-usuarios
     { ruta: '/usuarios', router: require('./usuarios.routes') },
     // spec 004-parqueaderos-celdas
-    { ruta: '/parqueaderos', router: require('../modules/parqueaderos/parqueaderos.routes').parqueaderosRouter },
-    { ruta: '/puertas', router: require('../modules/parqueaderos/parqueaderos.routes').puertasRouter },
-    { ruta: '/celdas', router: require('../modules/celdas/celdas.routes') },
+    { ruta: '/parqueaderos', router: require('./parqueaderos.routes').parqueaderosRouter },
+    { ruta: '/puertas', router: require('./parqueaderos.routes').puertasRouter },
+    { ruta: '/celdas', router: require('./celdas.routes') },
     // spec 005-vehiculos
     { ruta: '/vehiculos', router: require('../modules/vehiculos/vehiculos.routes') },
     // spec 006-pico-y-placa
@@ -59,7 +59,7 @@ const api = express.Router();
 // Públicas (RNF-SEG-03)
 api.use('/health', saludRoutes);
 api.use('/auth', authRoutes);
-api.use('/disponibilidad', require('../modules/disponibilidad/disponibilidad.routes'));
+api.use('/disponibilidad', require('./disponibilidad.routes'));
 api.use('/tarifas', require('../modules/tarifas/tarifas.routes').tarifasPublicasRouter);
 // Servicio de reconocimiento de placas: clave de integración, no sesión (spec 014, RF-MON-01).
 api.use('/lecturas-placa', require('../modules/lecturas/lecturas.routes').lecturasIntegracionRouter);

@@ -1,8 +1,8 @@
 // Esquemas de celdas (data-model.md: Celda.codigo, Celda.tipo_vehiculo, Celda.piso, Celda.area,
 // Celda.estado, Celda.motivo_inhabilitacion). El código se valida después de normalizarlo (RF-CLD-10).
 const { z } = require('zod');
-const { camposPaginacion } = require('../../utils/paginacion');
-const { normalizarCodigo, CODIGO_VALIDO } = require('./celdas.reglas');
+const { camposPaginacion } = require('../paginacion');
+const { normalizarCodigo, CODIGO_VALIDO } = require('../../services/reglas/celdas.reglas');
 
 const entero = (etiqueta) =>
   z.coerce
