@@ -12,18 +12,18 @@
 
 **Depende de**: `001-roles-permisos` (login mínimo, sesiones por `jti`) y `002-gestion-usuarios` (usuarios, contraseña temporal, correo). **La usan**: todas las specs, porque completan el acceso al sistema.
 
-## Aclaraciones
+## Clarifications
 
-### Sesión 2026-11-27
+### Session 2026-11-27
 
 La usuaria indicó resolver cada pregunta según los documentos entregados. Cada respuesta cita su fuente.
 
-- P: ¿Qué código y mensaje recibe un documento bloqueado por intentos fallidos? → R: 429 «Demasiados intentos. Intente en 15 minutos.» (código `CUENTA_BLOQUEADA`). Mientras dure el bloqueo se rechaza incluso la contraseña correcta. Cuentan los fallos de los últimos 15 minutos después del último ingreso exitoso de ese documento, y también los fallos de documentos que no existen (así no se revela si existen). *Fuente:* criterio 3 de HU-12, RN-07 y RNF-SEG-05. El prompt del plan proponía 423, pero la HU tiene más precedencia.
-- P: ¿Qué puede hacer un usuario con contraseña temporal antes de cambiarla? → R: Solo cambiarla (`PUT /auth/contrasena`) o cerrar sesión. Cualquier otra operación responde 403 «Debe cambiar su contraseña antes de continuar» (`CAMBIO_CONTRASENA_REQUERIDO`), y la interfaz lo lleva a «Cambiar contraseña». Al cambiarla, el mismo token sigue sirviendo. *Fuente:* RF-ACC-04, criterio 4 de HU-12 y prompt §3.7.
-- P: ¿Qué reglas tiene una contraseña nueva? → R: De 8 a 64 caracteres, con al menos una letra y un número, y confirmación igual. Aplica a cambiar, autorregistrarse y restablecer. En el cambio se exige la contraseña actual y la nueva debe ser distinta. *Fuente:* «Datos» de HU-12 y HU-14.
-- P: ¿Con qué datos se pide la recuperación? → R: Tipo y número de documento (como en el inicio de sesión, porque el documento es único junto con su tipo). La respuesta siempre es 200 «Si el documento está registrado, recibirá un correo», exista o no, y aunque el usuario esté inactivo (a un usuario inactivo no se le envía correo). *Fuente:* criterio 1 de HU-15, RF-ACC-11 y RN-06.
-- P: ¿Qué pasa con las sesiones abiertas al restablecer la contraseña? → R: Se revocan todas, porque quien pide recuperar la cuenta puede sospechar que otro la usa. También se invalidan los enlaces anteriores sin usar. *Fuente:* RF-ACC-12, RF-ACC-13 y RNF-SEG-03 (sesión revocable).
-- P: ¿A dónde lleva el inicio de sesión mientras no existen las pantallas de Movimientos (spec 007) ni el panel del cliente (specs 004, 005 y 010)? → R: A la primera pantalla del menú que su rol puede abrir: Usuarios para el Operador y Mi perfil para el Cliente. Cada spec que construya esas pantallas actualiza el destino. *Fuente:* criterio 1 de HU-12, criterio 1 de HU-13 y constitución §VII (rebanadas verticales).
+- Q: ¿Qué código y mensaje recibe un documento bloqueado por intentos fallidos? → A: 429 «Demasiados intentos. Intente en 15 minutos.» (código `CUENTA_BLOQUEADA`). Mientras dure el bloqueo se rechaza incluso la contraseña correcta. Cuentan los fallos de los últimos 15 minutos después del último ingreso exitoso de ese documento, y también los fallos de documentos que no existen (así no se revela si existen). *Fuente:* criterio 3 de HU-12, RN-07 y RNF-SEG-05. El prompt del plan proponía 423, pero la HU tiene más precedencia.
+- Q: ¿Qué puede hacer un usuario con contraseña temporal antes de cambiarla? → A: Solo cambiarla (`PUT /auth/contrasena`) o cerrar sesión. Cualquier otra operación responde 403 «Debe cambiar su contraseña antes de continuar» (`CAMBIO_CONTRASENA_REQUERIDO`), y la interfaz lo lleva a «Cambiar contraseña». Al cambiarla, el mismo token sigue sirviendo. *Fuente:* RF-ACC-04, criterio 4 de HU-12 y prompt §3.7.
+- Q: ¿Qué reglas tiene una contraseña nueva? → A: De 8 a 64 caracteres, con al menos una letra y un número, y confirmación igual. Aplica a cambiar, autorregistrarse y restablecer. En el cambio se exige la contraseña actual y la nueva debe ser distinta. *Fuente:* «Datos» de HU-12 y HU-14.
+- Q: ¿Con qué datos se pide la recuperación? → A: Tipo y número de documento (como en el inicio de sesión, porque el documento es único junto con su tipo). La respuesta siempre es 200 «Si el documento está registrado, recibirá un correo», exista o no, y aunque el usuario esté inactivo (a un usuario inactivo no se le envía correo). *Fuente:* criterio 1 de HU-15, RF-ACC-11 y RN-06.
+- Q: ¿Qué pasa con las sesiones abiertas al restablecer la contraseña? → A: Se revocan todas, porque quien pide recuperar la cuenta puede sospechar que otro la usa. También se invalidan los enlaces anteriores sin usar. *Fuente:* RF-ACC-12, RF-ACC-13 y RNF-SEG-03 (sesión revocable).
+- Q: ¿A dónde lleva el inicio de sesión mientras no existen las pantallas de Movimientos (spec 007) ni el panel del cliente (specs 004, 005 y 010)? → A: A la primera pantalla del menú que su rol puede abrir: Usuarios para el Operador y Mi perfil para el Cliente. Cada spec que construya esas pantallas actualiza el destino. *Fuente:* criterio 1 de HU-12, criterio 1 de HU-13 y constitución §VII (rebanadas verticales).
 
 ## Escenarios de usuario y pruebas *(obligatorio)*
 

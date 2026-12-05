@@ -55,11 +55,11 @@ La liquidación de la spec 009 ya da $ 0 a las estadías cubiertas. En el fronte
 ```text
 backend/
 ├── database/{generar-seed.js, seed.sql}             # 5 planes
-├── src/server.js · src/tareas/programador.js        # vencimiento diario
-├── src/modules/
-│   ├── planes/      planes.{routes,controller,service,repository,validator}.js
-│   ├── membresias/  membresias.{routes,controller,service,repository,validator,reglas}.js
-│   └── facturas/    facturas.service.js (cobrar reutilizable), facturas.repository.js y factura.pdf.js (membresía)
+├── backend/src/index.js · backend/src/config/tareas.js y backend/src/services/tareas.service.js        # vencimiento diario
+├── src/{routes,controllers,services,models,utils}/   # capas (constitución v1.1.0)
+│   ├── routes/planes.routes.js · controllers/planes.controller.js · services/planes.service.js · models/plan-membresia.model.js · utils/validadores/planes.validador.js
+│   ├── routes/membresias.routes.js · controllers/membresias.controller.js · services/membresias.service.js · models/membresia.model.js · utils/validadores/membresias.validador.js · services/reglas/membresias.reglas.js
+│   └── facturas/    facturas.service.js (cobrar reutilizable), factura.model.js, pago.model.js y factura.pdf.js (membresía)
 ├── docs/postman/casos/010-membresias.js
 └── tests/{unit/membresias.reglas.test.js, integration/{planes,membresias}.test.js}
 

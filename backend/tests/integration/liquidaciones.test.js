@@ -1,7 +1,7 @@
 // Pruebas de integración de la liquidación (spec 009: HU-39). Estadías del 29 de noviembre de 2026 (domingo,
 // sin pico y placa) con las tarifas de la semilla: carro ocasional $ 4.000 + $ 1.000 / 15 min, tope $ 30.000,
 // gracia 10 min.
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { placaAleatoria } = require('../setup/infraestructura');
 const { crearSede, fijarReloj, DOMINGO_10AM } = require('../setup/sede');

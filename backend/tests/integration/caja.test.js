@@ -1,6 +1,6 @@
 // Pruebas de integración de la caja (spec 009: HU-44). Cada prueba usa un operador nuevo para que su turno
 // empiece vacío (los demás archivos cobran con el Operador de la semilla).
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { crearSede, fijarReloj } = require('../setup/sede');
 const { estadia, crearOperador } = require('../setup/cobro');

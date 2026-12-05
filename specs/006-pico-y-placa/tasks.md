@@ -12,12 +12,12 @@
 
 ## Fase 2: Fundacional
 
-- [X] T002 [P] `backend/src/modules/restricciones/restricciones.reglas.js` (`digitosATexto`, `textoADigitos`, `digitoEvaluado(placa, posicion)`, `vigenciasSeCruzan`, `restringe(restriccion, momento)`, `motivo(restriccion)`) + `backend/tests/unit/restricciones.reglas.test.js` (límites de franja, posiciones, vigencias)
+- [X] T002 [P] `backend/src/services/reglas/restricciones.reglas.js` (`digitosATexto`, `textoADigitos`, `digitoEvaluado(placa, posicion)`, `vigenciasSeCruzan`, `restringe(restriccion, momento)`, `motivo(restriccion)`) + `backend/tests/unit/restricciones.reglas.test.js` (límites de franja, posiciones, vigencias)
 
 ## Fase 3: US1 — Configurar la restricción (P1) — HU-29
 
 - [X] T003 [US1] `backend/tests/integration/restricciones.test.js` bloque HU-29 E1–E5
-- [X] T004 [US1] `backend/src/modules/restricciones/` validator (data-model.md RestriccionPlaca.dia_semana, RestriccionPlaca.tipo_vehiculo, RestriccionPlaca.digitos, RestriccionPlaca.posicion_digito, RestriccionPlaca.hora_inicio, RestriccionPlaca.hora_fin, RestriccionPlaca.vigente_desde, RestriccionPlaca.vigente_hasta, RestriccionPlaca.estado), repository, service `listar`, `crear`, `actualizar`, `eliminar` (superposición R-04 con `FOR UPDATE`, bitácora), controller y rutas; registro en `rutasProtegidas()`
+- [X] T004 [US1] `backend/src/{routes,controllers,services,models}/ (restricciones)` validator (data-model.md RestriccionPlaca.dia_semana, RestriccionPlaca.tipo_vehiculo, RestriccionPlaca.digitos, RestriccionPlaca.posicion_digito, RestriccionPlaca.hora_inicio, RestriccionPlaca.hora_fin, RestriccionPlaca.vigente_desde, RestriccionPlaca.vigente_hasta, RestriccionPlaca.estado), repository, service `listar`, `crear`, `actualizar`, `eliminar` (superposición R-04 con `FOR UPDATE`, bitácora), controller y rutas; registro en `rutasProtegidas()`
 
 ## Fase 4: US2 — Consultar la restricción vigente (P2) — HU-30
 

@@ -12,8 +12,8 @@
 
 ## Fase 2: Fundacional
 
-- [X] T002 [P] `backend/src/modules/festivos/festivos.reglas.js` (festivos nacionales y validación de la respuesta) + `backend/tests/unit/festivos.reglas.test.js`
-- [X] T003 [P] `backend/src/integrations/nager.js` (fetch con espera máxima y errores 502/503/504)
+- [X] T002 [P] `backend/src/services/reglas/festivos.reglas.js` (festivos nacionales y validación de la respuesta) + `backend/tests/unit/festivos.reglas.test.js`
+- [X] T003 [P] `backend/src/services/festivos-externos.service.js` (fetch con espera máxima y errores 502/503/504)
 
 ## Fase 3: US1 — Sincronizar (P1) — HU-67
 

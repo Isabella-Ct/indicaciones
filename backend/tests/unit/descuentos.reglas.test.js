@@ -1,5 +1,5 @@
 // Pruebas unitarias de las reglas de descuentos (spec 011: RF-DES-03, RN-25).
-const { corresponde, valorDe, elegir, situacion } = require('../../src/modules/descuentos/descuentos.reglas');
+const { corresponde, valorDe, elegir, situacion } = require('../../src/services/reglas/descuentos.reglas');
 
 const base = {
   idDescuento: 1,

@@ -2,7 +2,7 @@
 // completa con el reloj fijado, crear una membresía por SQL (atajo de las pruebas de la spec 009) y crear un
 // operador o un cliente propios para aislar sus datos.
 const bcrypt = require('bcrypt');
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, auth } = require('./helpers');
 const { placaAleatoria } = require('./infraestructura');
 const { fijarReloj } = require('./sede');

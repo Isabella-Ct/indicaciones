@@ -1,8 +1,8 @@
 // Pruebas de integración de la spec 003-gestion-acceso, una por escenario de aceptación (HU-xx Ey).
 const jwt = require('jsonwebtoken');
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, CREDENCIALES, sesionDe, tokenDe, auth } = require('../setup/helpers');
-const { bandejaMemoria, vaciarBandeja } = require('../../src/integrations/correo');
+const { bandejaMemoria, vaciarBandeja } = require('../../src/services/correo.service');
 
 beforeEach(() => vaciarBandeja());
 

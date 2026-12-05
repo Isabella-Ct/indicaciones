@@ -12,18 +12,18 @@
 
 **Depende de**: `001-roles-permisos` (permisos `parqueaderos.*` y `celdas.*`). **La usan**: `007-control-ingreso-salida` (puertas, asignación, ocupar y liberar celdas), `012-reservas` (celdas reservadas), `014-monitoreo-alertas` (ocupación), `015-reportes-indicadores`.
 
-## Aclaraciones
+## Clarifications
 
-### Sesión 2026-11-27
+### Session 2026-11-27
 
 La usuaria indicó resolver cada pregunta según los documentos entregados. Cada respuesta cita su fuente.
 
-- P: ¿Cómo se cumple HU-23 si los movimientos son de la spec 007? → R: Esta spec construye y prueba las operaciones de dominio **ocupar** (celda disponible o reservada del mismo tipo → ocupada con el vehículo) y **liberar** (ocupada → disponible, sin vehículo), que se ejecutan dentro de la transacción de quien las llama y bloquean la fila de la celda. La spec 007 las invoca desde `POST /movimientos` y `POST /movimientos/:id/salida` (B.1: «efecto de…»). La actualización de las pantallas en ≤ 10 s se hace por consulta periódica cada 10 s. *Fuente:* HU-23 (API «efecto de»), RF-CLD-19..21, SRS §3.4 y RNF-REN-03.
-- P: ¿Qué significa «dejando sus celdas fuera de servicio» al inactivar un parqueadero? → R: Sus celdas disponibles pasan a `inhabilitada` con el motivo «Parqueadero inactivo» y dejan de contar en la disponibilidad. Al reactivarlo, solo vuelven a `disponible` las celdas que tienen ese motivo; las inhabilitadas a mano siguen igual. *Fuente:* RF-CLD-05 y criterio 2 de HU-18.
-- P: ¿Qué cambios de estado manuales se permiten en una celda? → R: Solo inhabilitar (con motivo obligatorio) una celda `disponible`, y habilitar una `inhabilitada`. Pedir `ocupada`, `reservada` o `disponible` sobre una celda ocupada o reservada → 409, indicando que la ocupación se registra con una entrada. `DELETE /celdas/:id` es una inhabilitación lógica con el motivo «Retirada por el administrador». *Fuente:* RN-09, RF-CLD-14/15, criterio 4 de HU-21 y B.1 («inhabilitación lógica»).
-- P: ¿Quién ve la placa y la hora de entrada de una celda ocupada? → R: Quien tiene el permiso `movimientos.ver` (Operador y Administrador). El Cliente ve el código, el tipo y el estado, sin la placa ni la hora. *Fuente:* RF-CLD-18, criterio 3 de HU-22 y RNF-PRI-02.
-- P: ¿Qué cuenta como «total» en la disponibilidad pública? → R: Las celdas en servicio (todas menos las inhabilitadas) de los parqueaderos activos, por tipo; «disponibles» son las que están en estado `disponible`. Si las disponibles de un tipo son 0 → «Lleno». *Fuente:* RF-CLD-22/23 y criterios 1 y 2 de HU-24.
-- P: ¿Cómo se ofrecen las puertas «del tipo correspondiente» (RF-CLD-08)? → R: `GET /parqueaderos/:id/puertas?uso=entrada` devuelve las puertas activas de tipo `entrada` o `mixta`, y `uso=salida` las de tipo `salida` o `mixta`. Sin `uso` devuelve todas (para la configuración). *Fuente:* RF-CLD-08 y criterio 3 de HU-19.
+- Q: ¿Cómo se cumple HU-23 si los movimientos son de la spec 007? → A: Esta spec construye y prueba las operaciones de dominio **ocupar** (celda disponible o reservada del mismo tipo → ocupada con el vehículo) y **liberar** (ocupada → disponible, sin vehículo), que se ejecutan dentro de la transacción de quien las llama y bloquean la fila de la celda. La spec 007 las invoca desde `POST /movimientos` y `POST /movimientos/:id/salida` (B.1: «efecto de…»). La actualización de las pantallas en ≤ 10 s se hace por consulta periódica cada 10 s. *Fuente:* HU-23 (API «efecto de»), RF-CLD-19..21, SRS §3.4 y RNF-REN-03.
+- Q: ¿Qué significa «dejando sus celdas fuera de servicio» al inactivar un parqueadero? → A: Sus celdas disponibles pasan a `inhabilitada` con el motivo «Parqueadero inactivo» y dejan de contar en la disponibilidad. Al reactivarlo, solo vuelven a `disponible` las celdas que tienen ese motivo; las inhabilitadas a mano siguen igual. *Fuente:* RF-CLD-05 y criterio 2 de HU-18.
+- Q: ¿Qué cambios de estado manuales se permiten en una celda? → A: Solo inhabilitar (con motivo obligatorio) una celda `disponible`, y habilitar una `inhabilitada`. Pedir `ocupada`, `reservada` o `disponible` sobre una celda ocupada o reservada → 409, indicando que la ocupación se registra con una entrada. `DELETE /celdas/:id` es una inhabilitación lógica con el motivo «Retirada por el administrador». *Fuente:* RN-09, RF-CLD-14/15, criterio 4 de HU-21 y B.1 («inhabilitación lógica»).
+- Q: ¿Quién ve la placa y la hora de entrada de una celda ocupada? → A: Quien tiene el permiso `movimientos.ver` (Operador y Administrador). El Cliente ve el código, el tipo y el estado, sin la placa ni la hora. *Fuente:* RF-CLD-18, criterio 3 de HU-22 y RNF-PRI-02.
+- Q: ¿Qué cuenta como «total» en la disponibilidad pública? → A: Las celdas en servicio (todas menos las inhabilitadas) de los parqueaderos activos, por tipo; «disponibles» son las que están en estado `disponible`. Si las disponibles de un tipo son 0 → «Lleno». *Fuente:* RF-CLD-22/23 y criterios 1 y 2 de HU-24.
+- Q: ¿Cómo se ofrecen las puertas «del tipo correspondiente» (RF-CLD-08)? → A: `GET /parqueaderos/:id/puertas?uso=entrada` devuelve las puertas activas de tipo `entrada` o `mixta`, y `uso=salida` las de tipo `salida` o `mixta`. Sin `uso` devuelve todas (para la configuración). *Fuente:* RF-CLD-08 y criterio 3 de HU-19.
 
 ## Escenarios de usuario y pruebas *(obligatorio)*
 

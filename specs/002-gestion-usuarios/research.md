@@ -8,7 +8,7 @@ Precedencia: rúbrica → constitución → SRS v2.0 → HU → spec → `CLAUDE
 
 ## R-01 · Correo con nodemailer y transportes intercambiables
 
-- **Decisión**: se agrega `nodemailer` (permitido por la constitución §VII) detrás del adaptador `backend/src/integrations/correo.js`, con `enviarCorreo({ para, asunto, texto })`. El transporte sale de `CORREO_TRANSPORTE`:
+- **Decisión**: se agrega `nodemailer` (permitido por la constitución §VII) detrás del adaptador `backend/src/services/correo.service.js`, con `enviarCorreo({ para, asunto, texto })`. El transporte sale de `CORREO_TRANSPORTE`:
   - `smtp`: usa `SMTP_HOST`, `SMTP_PUERTO`, `SMTP_SEGURO`, `SMTP_USUARIO`, `SMTP_CLAVE` (constitución, tabla de configuración `SMTP_*`);
   - `archivo` (por defecto en desarrollo): guarda cada correo como `.eml` en `backend/correos/` (en `.gitignore`);
   - `memoria` (pruebas): guarda los correos en una bandeja que las pruebas leen.

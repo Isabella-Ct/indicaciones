@@ -13,12 +13,12 @@
 
 ## Fase 2: Fundacional
 
-- [X] T003 [P] `backend/src/modules/vehiculos/vehiculos.reglas.js` (`normalizarPlaca`, `placaValida(placa, tipo)`, `mensajeFormato(tipo)`, `modeloValido(anio, anioActual)`) + `anioActualBogota` en `utils/fechas.js` + `backend/tests/unit/vehiculos.reglas.test.js`
+- [X] T003 [P] `backend/src/services/reglas/vehiculos.reglas.js` (`normalizarPlaca`, `placaValida(placa, tipo)`, `mensajeFormato(tipo)`, `modeloValido(anio, anioActual)`) + `anioActualBogota` en `utils/fechas.js` + `backend/tests/unit/vehiculos.reglas.test.js`
 
 ## Fase 3: US1 — Registrar un vehículo (P1) — HU-25
 
 - [X] T004 [US1] `backend/tests/integration/vehiculos.test.js` bloque HU-25 E1–E5
-- [X] T005 [US1] `backend/src/modules/vehiculos/` validator (data-model.md Vehiculo.placa, Vehiculo.tipo, Vehiculo.color, Vehiculo.marca, Vehiculo.modelo, Vehiculo.id_propietario), repository (insertar, obtener con propietario y `dentro`), service `crear` (409 `PLACA_DUPLICADA`, propietario opcional con su periodo, bitácora), controller y `POST /vehiculos`; registro en `rutasProtegidas()`
+- [X] T005 [US1] `backend/src/{routes,controllers,services,models}/ (vehiculos)` validator (data-model.md Vehiculo.placa, Vehiculo.tipo, Vehiculo.color, Vehiculo.marca, Vehiculo.modelo, Vehiculo.id_propietario), repository (insertar, obtener con propietario y `dentro`), service `crear` (409 `PLACA_DUPLICADA`, propietario opcional con su periodo, bitácora), controller y `POST /vehiculos`; registro en `rutasProtegidas()`
 
 ## Fase 4: US2 — Asociar un vehículo a su propietario (P1) — HU-26
 

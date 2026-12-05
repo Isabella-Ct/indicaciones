@@ -1,6 +1,6 @@
 // Pruebas de integración de planes de membresía (spec 010: HU-45). Los nombres se generan únicos para que
 // la suite se pueda repetir sin reiniciar la base de datos.
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe, auth, unico } = require('../setup/helpers');
 const { crearVehiculo } = require('../setup/infraestructura');
 const { fijarReloj } = require('../setup/sede');

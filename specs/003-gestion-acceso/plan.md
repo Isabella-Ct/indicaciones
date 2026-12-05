@@ -58,16 +58,16 @@ backend/
 ├── .env.example                         # + URL_PUBLICA
 ├── src/
 │   ├── config/{env.js, constantes.js}   # URL_PUBLICA; LOGIN_MAX_FALLIDOS, LOGIN_VENTANA_MIN, TOKEN_RECUPERACION_MIN
-│   ├── middlewares/authenticate.js      # debe_cambiar_contrasena → 403; variante permitirCambioPendiente
+│   ├── middleware/auth.js      # debe_cambiar_contrasena → 403; variante permitirCambioPendiente
 │   └── modules/
 │       ├── auth/
 │       │   ├── auth.routes.js           # login, contrasena, registro, recuperar, restablecer, logout
 │       │   ├── auth.controller.js
 │       │   ├── auth.service.js          # RN-07, RN-08, RF-ACC-04/07..13
-│       │   ├── auth.repository.js       # intento_acceso, token_recuperacion, sesion
-│       │   ├── auth.validator.js        # contraseña nueva, registro, recuperar, restablecer
+│       │   ├── sesion.model.js, intento-acceso.model.js, token-recuperacion.model.js       # intento_acceso, token_recuperacion, sesion
+│       │   ├── auth.validador.js        # contraseña nueva, registro, recuperar, restablecer
 │       │   └── auth.reglas.js           # hashToken, generarToken, contraseñaCumple
-│       └── usuarios/usuarios.repository.js   # insertar acepta debeCambiarContrasena
+│       └── usuarios/usuario.model.js   # insertar acepta debeCambiarContrasena
 ├── docs/postman/casos/003-gestion-acceso.js
 └── tests/{unit/acceso.reglas.test.js, integration/acceso.test.js}
 
@@ -118,7 +118,7 @@ frontend/
 | RNF-SEG-02 | bcrypt; `sha256(token)`; la bitácora sin contraseña ni token | `auth.service`, `auth.reglas` |
 | RNF-SEG-03 | públicos: login, registro, recuperar, restablecer; logout y contraseña con token; revocación por `jti` | `auth.routes`, `authenticate` |
 | RNF-SEG-05 | 5 fallos / 15 min por documento → 429 durante 15 min | `auth.service.iniciarSesion` |
-| RNF-PRI-01 | autorización obligatoria con fecha y aviso de privacidad en `registro.html` | `auth.validator`, `registro.html` |
+| RNF-PRI-01 | autorización obligatoria con fecha y aviso de privacidad en `registro.html` | `auth.validador`, `registro.html` |
 | RNF-USA-03/04 | errores por campo; foco; «Mostrar contraseña» | páginas y molécula `contrasena` |
 | RNF-CAL-03 | Postman 003 (éxito y error) | `casos/003-gestion-acceso.js` |
 

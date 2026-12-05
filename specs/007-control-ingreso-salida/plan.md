@@ -58,9 +58,9 @@ backend/
 │   ├── migrations/002_ingresos_rechazados_y_ticket_extraviado.sql
 │   └── CAMBIOS.md
 ├── src/utils/reloj.js
-├── src/modules/
-│   ├── movimientos/ movimientos.{routes,controller,service,repository,validator,reglas}.js
-│   └── tickets/     tickets.{routes,controller,service,repository}.js
+├── src/{routes,controllers,services,models,utils}/   # capas (constitución v1.1.0)
+│   ├── routes/movimientos.routes.js · controllers/movimientos.controller.js · services/movimientos.service.js · models/movimiento.model.js · utils/validadores/movimientos.validador.js · services/reglas/movimientos.reglas.js
+│   └── routes/tickets.routes.js · controllers/tickets.controller.js · services/tickets.service.js · models/ticket.model.js
 ├── docs/postman/casos/007-control-ingreso-salida.js
 └── tests/{unit/movimientos.reglas.test.js, integration/movimientos.test.js, integration/tickets.test.js}
 

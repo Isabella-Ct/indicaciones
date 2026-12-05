@@ -8,7 +8,7 @@
 
 ## Fase 1: Preparación
 
-- [X] T001 `CLAVE_INTEGRACION_PLACAS` y `LECTURA_UMBRAL_CONFIANZA` en `backend/src/config/env.js` y `.env.example`; `backend/src/middlewares/integracion.js` (research R-02); nota en `CAMBIOS.md`
+- [X] T001 `CLAVE_INTEGRACION_PLACAS` y `LECTURA_UMBRAL_CONFIANZA` en `backend/src/config/env.js` y `.env.example`; `backend/src/middleware/apiKey.js` (research R-02); nota en `CAMBIOS.md`
 
 ## Fase 2: Fundacional
 

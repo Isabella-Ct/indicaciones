@@ -38,7 +38,7 @@ Precedencia: rúbrica → constitución → SRS v2.0 → HU → spec → `CLAUDE
 
 ## R-05 · Vencimiento diario (RF-MEM-08)
 
-- **Decisión**: `membresiasService.vencer(hoy)` hace `UPDATE … SET estado = 'vencida' WHERE estado = 'activa' AND fecha_fin < hoy` y escribe una bitácora por lote (`vencer`, con la cantidad). `src/tareas/programador.js` lo ejecuta al iniciar el servidor y cada día a las 00:05 de Bogotá con `setTimeout` encadenado; no se programa con `NODE_ENV=test`. `server.js` lo arranca.
+- **Decisión**: `membresiasService.vencer(hoy)` hace `UPDATE … SET estado = 'vencida' WHERE estado = 'activa' AND fecha_fin < hoy` y escribe una bitácora por lote (`vencer`, con la cantidad). `backend/src/config/tareas.js y backend/src/services/tareas.service.js` lo ejecuta al iniciar el servidor y cada día a las 00:05 de Bogotá con `setTimeout` encadenado; no se programa con `NODE_ENV=test`. `index.js` lo arranca.
 - **Alternativa descartada**: `node-cron` (dependencia fuera de la constitución; un `setTimeout` basta).
 
 ## R-06 · Consultas (RF-MEM-09, RF-MEM-10)

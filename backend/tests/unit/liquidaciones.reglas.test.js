@@ -1,5 +1,5 @@
 // Pruebas unitarias del cálculo de la liquidación (spec 009: RN-20, RN-21; casos límite de la constitución).
-const { calcular, aplicarDescuento, valorTramo, pesos } = require('../../src/modules/liquidaciones/liquidaciones.reglas');
+const { calcular, aplicarDescuento, valorTramo, pesos } = require('../../src/services/reglas/liquidaciones.reglas');
 
 // Carro ocasional de la semilla: primera hora $ 4.000, fracción de 15 min a $ 1.000, tope $ 30.000, gracia 10 min.
 const carro = { valorPrimeraHora: 4000, minutosFraccion: 15, valorFraccion: 1000, topeDiario: 30000, minutosGracia: 10 };

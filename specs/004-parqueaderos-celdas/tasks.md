@@ -22,7 +22,7 @@ description: "Lista de tareas de 004-parqueaderos-celdas"
 
 ## Fase 2: Fundacional
 
-- [X] T002 [P] `backend/src/modules/celdas/celdas.reglas.js` (`normalizarCodigo`, `codigosDelRango(prefijo, desde, hasta)` con relleno de ceros, `transicionManual(estadoActual, pedido)` según la tabla R-05) + `backend/tests/unit/celdas.reglas.test.js`
+- [X] T002 [P] `backend/src/services/reglas/celdas.reglas.js` (`normalizarCodigo`, `codigosDelRango(prefijo, desde, hasta)` con relleno de ceros, `transicionManual(estadoActual, pedido)` según la tabla R-05) + `backend/tests/unit/celdas.reglas.test.js`
 
 **Punto de control**: suites 001–003 en verde con la semilla nueva.
 
@@ -31,12 +31,12 @@ description: "Lista de tareas de 004-parqueaderos-celdas"
 ## Fase 3: Historia de usuario 1 — Registrar un parqueadero (Prioridad: P1) 🎯 MVP · HU-17
 
 - [X] T003 [US1] `backend/tests/integration/parqueaderos.test.js` bloque HU-17 E1–E5
-- [X] T004 [US1] `backend/src/modules/parqueaderos/` validator (data-model.md Parqueadero.nombre, Parqueadero.direccion, Parqueadero.pisos, Parqueadero.horario, Parqueadero.estado), repository (listar con conteo de celdas por tipo, obtener, resumen por piso y tipo, insertar), service (crear con bitácora y 409 `PARQUEADERO_DUPLICADO`, listar, obtener con puertas y resumen), controller y rutas `POST /`, `GET /`, `GET /:id`; registro en `rutasProtegidas()`
+- [X] T004 [US1] `backend/src/{routes,controllers,services,models}/ (parqueaderos)` validator (data-model.md Parqueadero.nombre, Parqueadero.direccion, Parqueadero.pisos, Parqueadero.horario, Parqueadero.estado), repository (listar con conteo de celdas por tipo, obtener, resumen por piso y tipo, insertar), service (crear con bitácora y 409 `PARQUEADERO_DUPLICADO`, listar, obtener con puertas y resumen), controller y rutas `POST /`, `GET /`, `GET /:id`; registro en `rutasProtegidas()`
 
 ## Fase 4: Historia de usuario 4 — Registrar celdas (Prioridad: P1) · HU-20
 
 - [X] T005 [US4] `backend/tests/integration/celdas.test.js` bloque HU-20 E1–E5
-- [X] T006 [US4] `backend/src/modules/celdas/` validator (data-model.md Celda.codigo, Celda.tipo_vehiculo, Celda.piso, Celda.area), repository, service `crear` (parqueadero activo, piso en 1..pisos → 422, duplicada → 409 `CELDA_DUPLICADA`) y `crearLote` (≤ 200, creadas y omitidas, transacción), rutas `POST /celdas` y `POST /celdas/lote`
+- [X] T006 [US4] `backend/src/{routes,controllers,services,models}/ (celdas)` validator (data-model.md Celda.codigo, Celda.tipo_vehiculo, Celda.piso, Celda.area), repository, service `crear` (parqueadero activo, piso en 1..pisos → 422, duplicada → 409 `CELDA_DUPLICADA`) y `crearLote` (≤ 200, creadas y omitidas, transacción), rutas `POST /celdas` y `POST /celdas/lote`
 
 ## Fase 5: Historia de usuario 6 — Ver el mapa (Prioridad: P1) · HU-22
 
@@ -51,7 +51,7 @@ description: "Lista de tareas de 004-parqueaderos-celdas"
 ## Fase 7: Historia de usuario 8 — Disponibilidad (Prioridad: P1) · HU-24
 
 - [X] T011 [US8] `backend/tests/integration/disponibilidad.test.js` HU-24 E1–E3 (incluye «Lleno» con las motos inhabilitadas temporalmente)
-- [X] T012 [US8] `backend/src/modules/disponibilidad/` (consulta agrupada R-09, filtro opcional `?parqueadero` con validación 422), montado público en `backend/src/app.js` con `Cache-Control: no-store`
+- [X] T012 [US8] `backend/src/{routes,controllers,services,models}/ (disponibilidad)` (consulta agrupada R-09, filtro opcional `?parqueadero` con validación 422), montado público en `backend/src/config/app.js` con `Cache-Control: no-store`
 
 **Punto de control**: historias P1 en verde.
 
