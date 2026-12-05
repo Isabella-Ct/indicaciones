@@ -1,6 +1,6 @@
 // Ayudas de prueba para parqueaderos, celdas y vehículos (specs 004 en adelante). Cada prueba crea su
 // propia infraestructura para no alterar los conteos de la semilla que usan otros archivos.
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, auth } = require('./helpers');
 const { VEHICULOS } = require('../../database/generar-seed');
 

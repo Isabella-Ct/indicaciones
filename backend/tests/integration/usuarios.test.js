@@ -1,8 +1,8 @@
 // Pruebas de integración de la spec 002-gestion-usuarios, una por escenario de aceptación (HU-xx Ey).
 const crypto = require('node:crypto');
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe, auth, CREDENCIALES } = require('../setup/helpers');
-const { bandejaMemoria, vaciarBandeja } = require('../../src/integrations/correo');
+const { bandejaMemoria, vaciarBandeja } = require('../../src/services/correo.service');
 
 const PNG = Buffer.from(
   '89504e470d0a1a0a0000000d4948445200000001000000010806000000' +

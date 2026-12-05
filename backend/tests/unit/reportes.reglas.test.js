@@ -1,5 +1,5 @@
 // Pruebas unitarias de las reglas de reportes (spec 015: RF-REP-09, RF-REP-10, RF-REP-14).
-const { rango, diasDelRango, periodo, tablaDeCalor, resumirIngresos, porcentaje, finDeMes } = require('../../src/modules/reportes/reportes.reglas');
+const { rango, diasDelRango, periodo, tablaDeCalor, resumirIngresos, porcentaje, finDeMes } = require('../../src/services/reglas/reportes.reglas');
 
 const bogota = (texto) => new Date(`${texto}-05:00`);
 

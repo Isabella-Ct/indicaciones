@@ -1,4 +1,4 @@
-const { enviarCorreo, bandejaMemoria, vaciarBandeja, usarTransporte } = require('../../src/integrations/correo');
+const { enviarCorreo, bandejaMemoria, vaciarBandeja, usarTransporte } = require('../../src/services/correo.service');
 
 describe('Adaptador de correo (spec 002 research R-01)', () => {
   afterEach(() => {

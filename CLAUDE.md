@@ -44,14 +44,14 @@ Documentación de referencia en `docs/`:
 ├── docs/                       # documentación (no modificar salvo pedido)
 ├── backend/
 │   ├── src/
-│   │   ├── app.js              # configura Express (middlewares, rutas, estáticos)
-│   │   ├── server.js           # arranca el servidor
-│   │   ├── config/             # env, db pool, constantes
-│   │   ├── middlewares/        # auth, requirePermiso, validate, errorHandler, upload
-│   │   ├── modules/            # un folder por módulo de negocio
-│   │   │   └── <modulo>/       # <modulo>.routes.js, .controller.js, .service.js, .repository.js, .schemas.js
-│   │   ├── utils/              # fechas (zona America/Bogota), placas, dinero, pdf, errores
-│   │   └── realtime/           # SSE de ocupación de celdas
+│   │   ├── index.js            # punto de entrada: servidor, tareas programadas y apagado ordenado
+│   │   ├── config/             # app.js, database.js (pool + withTransaction), env.js, tareas.js
+│   │   ├── routes/             # <recurso>.routes.js + index.js (/api/v1)
+│   │   ├── controllers/        # <recurso>.controller.js (sin SQL ni reglas; no importan models)
+│   │   ├── services/           # <recurso>.service.js (reglas de negocio) y reglas/<modulo>.reglas.js (funciones puras)
+│   │   ├── models/             # <entidad>.model.js: clase de la entidad + SQL (único lugar con SQL)
+│   │   ├── middleware/         # auth, authorize, apiKey, validate, upload, errorHandler, notFound
+│   │   └── utils/              # validadores/ (zod), errores, respuesta, paginación, fechas, constantes, pdf, csv
 │   ├── database/
 │   │   ├── schema.sql          # BD consolidada (fuente de verdad del modelo)
 │   │   ├── seed.sql            # datos iniciales y de prueba
@@ -77,11 +77,11 @@ Documentación de referencia en `docs/`:
         └── utils/              # formato COP, fechas, validación de placa, auth/rol
 ```
 
-Capas backend: **routes → controller → service → repository**. El controller no toca SQL; el repository no tiene lógica de negocio; las reglas de negocio viven en el service.
+Capas backend: **routes → controllers → services → models** (CommonJS). El controller no toca SQL ni importa models; el model es el único lugar con SQL y no tiene lógica de negocio; las reglas viven en el service. `src/` solo puede contener `index.js` y las carpetas `config/`, `routes/`, `controllers/`, `services/`, `models/`, `middleware/` y `utils/` (constitución v1.1.0, principio II).
 
 ## 4. Convenciones
 
-- Idioma: **español** en BD, endpoints, variables de dominio, UI y mensajes. Código en `camelCase`, BD en `snake_case`, archivos en `kebab-case` o `<modulo>.<capa>.js`.
+- Idioma: **español** en BD, endpoints, variables de dominio, UI y mensajes. Código en `camelCase`, BD en `snake_case`, archivos en `kebab-case` o `<recurso>.<capa>.js`.
 - API REST bajo `/api/v1/...`. Respuestas JSON: éxito `{ "data": ..., "meta"?: ... }`, error `{ "error": { "codigo": "...", "mensaje": "...", "detalles"?: [...] } }`. Códigos HTTP correctos (400, 401, 403, 404, 409, 422, 500).
 - Paginación en listados: `?pagina=1&limite=20`, filtros por query string.
 - Toda entrada se valida con `zod` en el backend (el frontend también valida, pero nunca se confía en él).

@@ -12,12 +12,12 @@
 
 ## Fase 2: Fundacional
 
-- [X] T002 [P] `backend/src/modules/tarifas/tarifas.reglas.js` (`vigenciasSeCruzan`, `situacion(tarifa, ahora)`, `tipoClienteDe(vehiculo)`, `cambiosNoPermitidosEnUsada(actual, nueva)`, `etiqueta(tipoVehiculo, tipoCliente)`) + `backend/tests/unit/tarifas.reglas.test.js`
+- [X] T002 [P] `backend/src/services/reglas/tarifas.reglas.js` (`vigenciasSeCruzan`, `situacion(tarifa, ahora)`, `tipoClienteDe(vehiculo)`, `cambiosNoPermitidosEnUsada(actual, nueva)`, `etiqueta(tipoVehiculo, tipoCliente)`) + `backend/tests/unit/tarifas.reglas.test.js`
 
 ## Fase 3: US1 — Configurar una tarifa (P1) — HU-36
 
 - [X] T003 [US1] `backend/tests/integration/tarifas.test.js` bloque HU-36 E1–E4 (reloj fijado)
-- [X] T004 [US1] `backend/src/modules/tarifas/` validator (data-model.md Tarifa.nombre, Tarifa.valor_primera_hora, Tarifa.minutos_fraccion, Tarifa.valor_fraccion, Tarifa.tope_diario, Tarifa.minutos_gracia, Tarifa.vigente_desde, Tarifa.vigente_hasta, Tarifa.tipo_cliente), repository, service `crear` (R-03 con `FOR UPDATE` y `cerrarAnterior`, bitácora), controller y `POST /tarifas`; registro en `rutasProtegidas()`
+- [X] T004 [US1] `backend/src/{routes,controllers,services,models}/ (tarifas)` validator (data-model.md Tarifa.nombre, Tarifa.valor_primera_hora, Tarifa.minutos_fraccion, Tarifa.valor_fraccion, Tarifa.tope_diario, Tarifa.minutos_gracia, Tarifa.vigente_desde, Tarifa.vigente_hasta, Tarifa.tipo_cliente), repository, service `crear` (R-03 con `FOR UPDATE` y `cerrarAnterior`, bitácora), controller y `POST /tarifas`; registro en `rutasProtegidas()`
 
 ## Fase 4: US2 — Actualizar o inactivar (P2) — HU-37
 
@@ -27,7 +27,7 @@
 ## Fase 5: US3 — Consultar las vigentes (P2) — HU-38
 
 - [X] T007 [US3] Bloque HU-38 E1–E3 en `tarifas.test.js`
-- [X] T008 [US3] Service `vigentes()` (R-06), `listar(filtros)` (con `usada` y `situacion`) y `vigenteEn({ tipoVehiculo, tipoCliente, fechaHora }, { conexion })` (R-07); `GET /tarifas` con el router público para `vigentes=true` en `app.js`
+- [X] T008 [US3] Service `vigentes()` (R-06), `listar(filtros)` (con `usada` y `situacion`) y `vigenteEn({ tipoVehiculo, tipoCliente, fechaHora }, { conexion })` (R-07); `GET /tarifas` con el router público para `vigentes=true` en `config/app.js`
 
 ## Fase 6: Interfaz (Atomic Design)
 

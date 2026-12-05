@@ -9,26 +9,26 @@
 ## Fase 1: Preparación
 
 - [X] T001 `backend/database/generar-seed.js` + `seed.sql`: 5 planes (research R-08); `npm run db:reset`; nota en `CAMBIOS.md` (sin cambios de esquema)
-- [X] T002 `facturas.service.cobrar(conexion, …)` reutilizable (validación del pago y factura + pago) usado por `pagar`; factura con `membresia` en `facturas.repository.js` y en `factura.pdf.js` (research R-03, R-07)
+- [X] T002 `facturas.service.cobrar(conexion, …)` reutilizable (validación del pago y factura + pago) usado por `pagar`; factura con `membresia` en `factura.model.js, pago.model.js` y en `factura.pdf.js` (research R-03, R-07)
 
 ## Fase 2: Fundacional
 
-- [X] T003 [P] `backend/src/modules/membresias/membresias.reglas.js` (`finDe`, `periodoRenovacion`, `diasRestantes`, `avisoRenovacion`) + `backend/tests/unit/membresias.reglas.test.js`
+- [X] T003 [P] `backend/src/services/reglas/membresias.reglas.js` (`finDe`, `periodoRenovacion`, `diasRestantes`, `avisoRenovacion`) + `backend/tests/unit/membresias.reglas.test.js`
 
 ## Fase 3: US1 — Planes (P1) — HU-45
 
 - [X] T004 [US1] `backend/tests/integration/planes.test.js` HU-45 E1–E4
-- [X] T005 [US1] `backend/src/modules/planes/` validator (data-model.md PlanMembresia.nombre, PlanMembresia.tipo_vehiculo, PlanMembresia.valor_mensual, PlanMembresia.dias_vigencia, PlanMembresia.beneficios, PlanMembresia.estado), repository, service, controller y rutas; registro en `rutasProtegidas()`
+- [X] T005 [US1] `backend/src/{routes,controllers,services,models}/ (planes)` validator (data-model.md PlanMembresia.nombre, PlanMembresia.tipo_vehiculo, PlanMembresia.valor_mensual, PlanMembresia.dias_vigencia, PlanMembresia.beneficios, PlanMembresia.estado), repository, service, controller y rutas; registro en `rutasProtegidas()`
 
 ## Fase 4: US2 — Suscribir (P1) — HU-46
 
 - [X] T006 [US2] `backend/tests/integration/membresias.test.js` bloque HU-46 E1–E5
-- [X] T007 [US2] `backend/src/modules/membresias/` validator, repository, service `suscribir` (R-03; data-model.md Membresia.fecha_inicio, Membresia.fecha_fin, Membresia.estado) y `listar`; `POST /membresias` y `GET /membresias`
+- [X] T007 [US2] `backend/src/{routes,controllers,services,models}/ (membresias)` validator, repository, service `suscribir` (R-03; data-model.md Membresia.fecha_inicio, Membresia.fecha_fin, Membresia.estado) y `listar`; `POST /membresias` y `GET /membresias`
 
 ## Fase 5: US3 — Renovar y cancelar (P2) — HU-47
 
 - [X] T008 [US3] Bloque HU-47 E1–E4 en `membresias.test.js` (incluye `vencer` y la liquidación en tarifa normal después de cancelar)
-- [X] T009 [US3] Service `renovar`, `cancelar` (R-04; data-model.md Membresia.motivo_cancelacion) y `vencer` (R-05); `src/tareas/programador.js` y arranque en `server.js`; rutas
+- [X] T009 [US3] Service `renovar`, `cancelar` (R-04; data-model.md Membresia.motivo_cancelacion) y `vencer` (R-05); `backend/src/config/tareas.js y backend/src/services/tareas.service.js` y arranque en `index.js`; rutas
 
 ## Fase 6: US4 — Mi membresía (P3) — HU-48
 

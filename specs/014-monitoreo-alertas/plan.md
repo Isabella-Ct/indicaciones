@@ -53,12 +53,12 @@ En el frontend: campanas en el encabezado, páginas Alertas y Notificaciones y l
 ```text
 backend/
 ├── src/config/env.js · .env.example                 # CLAVE_INTEGRACION_PLACAS, LECTURA_UMBRAL_CONFIANZA
-├── src/middlewares/integracion.js                   # X-Clave-Integracion
-├── src/tareas/programador.js                        # permanencias y reintentos cada minuto; aviso de membresías diario
-├── src/modules/
-│   ├── lecturas/        lecturas.{routes,controller,service,repository,validator}.js
-│   ├── alertas/         alertas.{routes,controller,service,repository,validator,reglas}.js
-│   ├── notificaciones/  notificaciones.{routes,controller,service,repository,validator,reglas}.js
+├── backend/src/middleware/apiKey.js                   # X-Clave-Integracion
+├── backend/src/config/tareas.js y backend/src/services/tareas.service.js                        # permanencias y reintentos cada minuto; aviso de membresías diario
+├── src/{routes,controllers,services,models,utils}/   # capas (constitución v1.1.0)
+│   ├── routes/lecturas.routes.js · controllers/lecturas.controller.js · services/lecturas.service.js · models/lectura-placa.model.js · utils/validadores/lecturas.validador.js
+│   ├── routes/alertas.routes.js · controllers/alertas.controller.js · services/alertas.service.js · models/alerta.model.js · utils/validadores/alertas.validador.js · services/reglas/alertas.reglas.js
+│   ├── routes/notificaciones.routes.js · controllers/notificaciones.controller.js · services/notificaciones.service.js · models/notificacion.model.js · utils/validadores/notificaciones.validador.js · services/reglas/notificaciones.reglas.js
 │   ├── movimientos/     entrada y salida con lectura; alertas de pico y placa y ocupación
 │   ├── reservas/        avisos con notificaciones.service
 │   ├── membresias/      avisarVencimientos; emitir la factura al suscribir y renovar
@@ -101,7 +101,7 @@ herramientas/armar-paginas.js (campanas) · paginas-014.js
 
 | RNF | Cómo | Dónde |
 |---|---|---|
-| RNF-SEG-03 | clave de integración con comparación en tiempo constante | `middlewares/integracion.js` |
+| RNF-SEG-03 | clave de integración con comparación en tiempo constante | `middleware/apiKey.js` |
 | RNF-SEG-04 | `authorize('lecturas.*' / 'alertas.*' / 'notificaciones.*')` | rutas |
 | RNF-SEG-07 | bitácora del descarte y de los fallos de correo | `lecturas.service`, `notificaciones.service` |
 | RNF-CAL-03 | Postman 014 | `casos/014-monitoreo-alertas.js` |

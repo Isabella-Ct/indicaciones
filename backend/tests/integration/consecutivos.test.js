@@ -1,5 +1,5 @@
-const { withTransaction } = require('../../src/config/db');
-const { siguienteConsecutivo } = require('../../src/utils/consecutivos');
+const { withTransaction } = require('../../src/config/database');
+const { siguienteConsecutivo } = require('../../src/models/consecutivo.model');
 
 describe('Consecutivos sin huecos (RN-22)', () => {
   test('dos llamadas seguidas dan números consecutivos con prefijo y 6 dígitos', async () => {

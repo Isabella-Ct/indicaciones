@@ -107,33 +107,32 @@ backend/
 │   ├── parqueadero.postman_collection.json   # carpeta «001 Roles y permisos»
 │   └── local.postman_environment.json
 ├── src/
-│   ├── app.js                  # helmet, cors, json(100kb), /api/v1, estáticos, 404, errorHandler
-│   ├── server.js               # listen + cierre ordenado del pool
-│   ├── config/{env.js, db.js}  # env validado con zod; pool + withTransaction
-│   ├── middlewares/
-│   │   ├── authenticate.js     # Bearer + jti vigente + usuario activo → req.usuario
+│   ├── index.js                # listen, tareas programadas y cierre ordenado del pool
+│   ├── config/
+│   │   ├── app.js              # helmet, cors, json(100kb), /api/v1, estáticos, 404, errorHandler
+│   │   ├── database.js         # pool mysql2 + withTransaction
+│   │   ├── env.js              # variables validadas con zod
+│   │   └── tareas.js           # programación de tareas (la lógica vive en services/)
+│   ├── routes/                 # index.js (agrupa /api/v1), salud.routes.js, auth.routes.js, roles.routes.js (/roles y /permisos)
+│   ├── controllers/            # salud, auth y roles
+│   ├── services/               # auth.service.js, roles.service.js (RN-01, RN-03, RN-04, RF-ROL-05/11/13 + bitácora), salud.service.js
+│   │   └── reglas/             # roles.reglas.js (funciones puras: normalizarNombre, faltanProtegidos, agruparPorModulo), auth.reglas.js
+│   ├── models/                 # rol.model.js, permiso.model.js, usuario.model.js, sesion.model.js, intento-acceso.model.js,
+│   │                           # token-recuperacion.model.js, bitacora.model.js, consecutivo.model.js, salud.model.js
+│   ├── middleware/
+│   │   ├── auth.js             # Bearer + jti vigente + usuario activo → req.usuario
 │   │   ├── authorize.js        # authorize('roles.ver') → 403
 │   │   ├── validate.js         # zod → req.validado | 422
 │   │   ├── rate-limit.js       # login por IP
-│   │   └── error-handler.js    # AppError → {ok:false,error}; 404 API JSON
-│   ├── utils/
-│   │   ├── respuesta.js        # ok(res, data, meta, status), creado(), sinContenido()
-│   │   ├── errores.js          # AppError + fábricas (validacion, conflicto, noEncontrado…)
-│   │   ├── paginacion.js       # page/limit/q → LIMIT/OFFSET + meta
-│   │   ├── fechas.js           # ahora() Bogotá, ISO -05:00 (se reutiliza de v1)
-│   │   ├── bitacora.js         # registrarBitacora(conexion, …)
-│   │   ├── consecutivos.js     # siguienteConsecutivo(conexion, clave)
-│   │   └── sql.js              # escapeLike, mapeo snake ↔ camel
-│   └── modules/
-│       ├── salud/{salud.routes.js, salud.controller.js}
-│       ├── auth/{auth.routes.js, auth.controller.js, auth.service.js, auth.repository.js, auth.validator.js}
-│       └── roles/
-│           ├── roles.routes.js         # /roles y /permisos
-│           ├── roles.controller.js
-│           ├── roles.service.js        # RN-01, RN-03, RN-04, RF-ROL-05/11/13 + bitácora
-│           ├── roles.repository.js
-│           ├── roles.validator.js
-│           └── roles.reglas.js         # funciones puras: normalizarNombre, faltanProtegidos, agruparPorModulo
+│   │   ├── errorHandler.js     # AppError → {ok:false,error}
+│   │   └── notFound.js         # 404 API JSON / página del frontend
+│   └── utils/
+│       ├── respuesta.js        # ok(res, data, meta, status), creado(), sinContenido()
+│       ├── errores.js          # AppError + fábricas (validacion, conflicto, noEncontrado…)
+│       ├── paginacion.js       # page/limit/q → LIMIT/OFFSET + meta
+│       ├── fechas.js           # ahora() Bogotá, ISO -05:00 (se reutiliza de v1)
+│       ├── sql.js              # escapeLike, mapeo snake ↔ camel
+│       └── validadores/        # roles.validador.js, auth.validador.js (zod)
 └── tests/
     ├── setup/{global-setup.js, global-teardown.js, helpers.js}   # login(rol) → token
     ├── unit/{roles.reglas.test.js, respuesta.test.js, paginacion.test.js, consecutivos.test.js}
@@ -163,14 +162,14 @@ frontend/
 └── assets/{icons.svg, logo.svg}
 ```
 
-**Decisión de estructura**: aplicación web monolítica con `backend/` y `frontend/`. Los módulos v1 que no son de esta spec y sus pantallas se **retiran** de `src/modules/`, `tests/` y `frontend/` (R-01). Quedan en el tag `v0.9.0-legado` y en el historial de git, para que cada spec 002–015 los consulte al reconstruirse. Se reutilizan de v1: `fechas`, `placas`, `pdf`, `csv`, `dinero`, `generar-seed.js`, `reset.js` y el CSS de PARKO.
+**Decisión de estructura**: aplicación web monolítica con `backend/` y `frontend/`. Los módulos v1 que no son de esta spec y sus pantallas se **retiran** de `backend/src/{routes,controllers,services,models}/`, `tests/` y `frontend/` (R-01). Quedan en el tag `v0.9.0-legado` y en el historial de git, para que cada spec 002–015 los consulte al reconstruirse. Se reutilizan de v1: `fechas`, `placas`, `pdf`, `csv`, `dinero`, `generar-seed.js`, `reset.js` y el CSS de PARKO.
 
 ## Fases
 
 | Fase | Contenido | Entregable verificable |
 |---|---|---|
 | **1 · Preparación (Setup)** | Tag `v0.9.0-legado`; retiro de los módulos, pruebas y pantallas v1; `package.json` (Node 20, scripts, dependencias limpias); `.nvmrc`; `.env.example`; ESLint y Prettier | `npm run lint` sin errores sobre el esqueleto |
-| **2 · Fundacional** (bloquea las historias) | `schema.sql` 6.1 completo + `CAMBIOS.md`; `seed.sql`; `config/env` y `db` (pool, `withTransaction`); `respuesta`, `errores`, `paginacion`, `bitacora`, `consecutivos`; middlewares; `app.js`/`server.js`; `/health`; login mínimo con `sesion`; `globalSetup` de Jest; colección Postman base; frontend: `css/`, `js/api/http.js`, componentes, `login.html` y el armazón con navbar | `npm run db:reset`, `GET /health` 200, login 200/401/422, una ruta protegida responde 401/403, pruebas unitarias en verde |
+| **2 · Fundacional** (bloquea las historias) | `schema.sql` 6.1 completo + `CAMBIOS.md`; `seed.sql`; `config/env` y `db` (pool, `withTransaction`); `respuesta`, `errores`, `paginacion`, `bitacora`, `consecutivos`; middlewares; `config/app.js`/`index.js`; `/health`; login mínimo con `sesion`; `globalSetup` de Jest; colección Postman base; frontend: `css/`, `js/api/http.js`, componentes, `login.html` y el armazón con navbar | `npm run db:reset`, `GET /health` 200, login 200/401/422, una ruta protegida responde 401/403, pruebas unitarias en verde |
 | **3 · US1 (P1, MVP)** HU-01 | Seed de roles base y permisos; `GET /roles`; reglas de rol base en servicio y repositorio | Pruebas HU-01 E1–E5 |
 | **4 · US2 (P2)** HU-02 | `POST /roles` + bitácora | HU-02 E1–E4 |
 | **5 · US3 (P2)** HU-03 | Búsqueda, filtro, paginación; `GET /roles/:id` | HU-03 E1–E5 |
@@ -197,14 +196,14 @@ frontend/
 
 | RNF | Cómo | Dónde |
 |---|---|---|
-| RNF-SEG-02 | bcrypt costo `BCRYPT_COSTO` (10); el repositorio nunca devuelve `contrasena_hash`; la bitácora no guarda contraseñas | `auth.service`, `*.repository`, `utils/bitacora` |
-| RNF-SEG-03 | `authenticate` en todo `/api/v1` salvo `/auth/login` y `/health`; `exp` de 8 h; verificación de `jti` | `middlewares/authenticate.js`, `app.js` |
-| RNF-SEG-04 | `authorize('modulo.accion')` en cada ruta; 403 `SIN_PERMISO` | `middlewares/authorize.js`, `roles.routes.js` |
-| RNF-SEG-05 | 001: rate limit por IP en el login. El bloqueo por documento (RN-07) se completa en la spec 003. | `middlewares/rate-limit.js` |
-| RNF-SEG-06 | zod en params, query y body; `mysql2` con `?`; `escapeLike` | `validate.js`, `*.repository.js`, `utils/sql.js` |
+| RNF-SEG-02 | bcrypt costo `BCRYPT_COSTO` (10); el repositorio nunca devuelve `contrasena_hash`; la bitácora no guarda contraseñas | `auth.service`, `*.model`, `utils/bitacora` |
+| RNF-SEG-03 | `authenticate` en todo `/api/v1` salvo `/auth/login` y `/health`; `exp` de 8 h; verificación de `jti` | `middleware/auth.js`, `config/app.js` |
+| RNF-SEG-04 | `authorize('modulo.accion')` en cada ruta; 403 `SIN_PERMISO` | `middleware/authorize.js`, `roles.routes.js` |
+| RNF-SEG-05 | 001: rate limit por IP en el login. El bloqueo por documento (RN-07) se completa en la spec 003. | `middleware/rate-limit.js` |
+| RNF-SEG-06 | zod en params, query y body; `mysql2` con `?`; `escapeLike` | `validate.js`, `*.model.js`, `utils/sql.js` |
 | RNF-SEG-07 | `registrarBitacora` en la transacción de crear, editar y cambiar estado de un rol | `roles.service.js` |
-| RNF-PRI-02 | el detalle de un rol solo lo ven quienes tienen `roles.ver`; datos mínimos de usuario (FR-019) | `roles.repository.obtenerUsuarios` |
-| RNF-REN-02 | `COUNT` con `GROUP BY` en una consulta; índices `idx_rol_estado`, `idx_usuario_rol_estado`, `uq_rol_nombre` | `roles.repository.listar` |
+| RNF-PRI-02 | el detalle de un rol solo lo ven quienes tienen `roles.ver`; datos mínimos de usuario (FR-019) | `rol.model.obtenerUsuarios` |
+| RNF-REN-02 | `COUNT` con `GROUP BY` en una consulta; índices `idx_rol_estado`, `idx_usuario_rol_estado`, `uq_rol_nombre` | `rol.model.listar` |
 | RNF-USA-03/04 | `details` por campo → error junto al campo; foco visible; `<dialog>`; `aria-live` en los toasts | `frontend/js/components/moleculas/{campo,aviso}.js`, `organismos/modal.js` |
 | RNF-USA-01 | tabla con scroll interno; breakpoints de 1180 y 760 px | `css/componentes.css` |
 | RNF-CAL-03 | carpeta Postman 001 con éxito y error por endpoint; `npm run test:api` | `backend/docs/postman/` |

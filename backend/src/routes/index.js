@@ -1,0 +1,69 @@
+// Agrupa todas las rutas bajo /api/v1 (se monta desde config/app.js).
+const express = require('express');
+const { authenticate } = require('../middleware/auth');
+const saludRoutes = require('./salud.routes');
+const authRoutes = require('./auth.routes');
+
+/**
+ * Rutas protegidas: cada módulo exporta { ruta, router }. Todas pasan por authenticate
+ * (RNF-SEG-03) y cada endpoint declara su permiso con authorize (RNF-SEG-04).
+ * Se cargan de forma diferida para que cada spec agregue la suya aquí.
+ */
+function rutasProtegidas() {
+  const { rolesRouter, permisosRouter } = require('./roles.routes');
+  return [
+    // spec 001-roles-permisos
+    { ruta: '/roles', router: rolesRouter },
+    { ruta: '/permisos', router: permisosRouter },
+    // spec 002-gestion-usuarios
+    { ruta: '/usuarios', router: require('./usuarios.routes') },
+    // spec 004-parqueaderos-celdas
+    { ruta: '/parqueaderos', router: require('./parqueaderos.routes').parqueaderosRouter },
+    { ruta: '/puertas', router: require('./parqueaderos.routes').puertasRouter },
+    { ruta: '/celdas', router: require('./celdas.routes') },
+    // spec 005-vehiculos
+    { ruta: '/vehiculos', router: require('./vehiculos.routes') },
+    // spec 006-pico-y-placa
+    { ruta: '/restricciones-placa', router: require('./restricciones.routes') },
+    // spec 007-control-ingreso-salida
+    { ruta: '/movimientos', router: require('./movimientos.routes') },
+    { ruta: '/tickets', router: require('./tickets.routes') },
+    // spec 008-tarifas (GET ?vigentes=true es público: ver arriba)
+    { ruta: '/tarifas', router: require('./tarifas.routes').tarifasRouter },
+    // spec 009-facturacion-pagos
+    { ruta: '/pagos', router: require('./facturas.routes').pagosRouter },
+    { ruta: '/facturas', router: require('./facturas.routes').facturasRouter },
+    { ruta: '/caja', router: require('./caja.routes') },
+    // spec 010-membresias
+    { ruta: '/planes-membresia', router: require('./planes.routes') },
+    { ruta: '/membresias', router: require('./membresias.routes') },
+    // spec 011-descuentos
+    { ruta: '/descuentos', router: require('./descuentos.routes') },
+    // spec 012-reservas
+    { ruta: '/reservas', router: require('./reservas.routes') },
+    // spec 013-incidencias
+    { ruta: '/incidencias', router: require('./incidencias.routes') },
+    // spec 014-monitoreo-alertas (POST /lecturas-placa usa la clave de integración: ver arriba)
+    { ruta: '/lecturas-placa', router: require('./lecturas.routes').lecturasRouter },
+    { ruta: '/alertas', router: require('./alertas.routes') },
+    { ruta: '/notificaciones', router: require('./notificaciones.routes') },
+    // spec 015-reportes-indicadores
+    { ruta: '/reportes', router: require('./reportes.routes').reportesRouter },
+    { ruta: '/indicadores', router: require('./reportes.routes').indicadoresRouter },
+    // spec 016-festivos-pico-placa (API externa Nager.Date)
+    { ruta: '/festivos', router: require('./festivos.routes') },
+  ];
+}
+
+const api = express.Router();
+// Públicas (RNF-SEG-03)
+api.use('/health', saludRoutes);
+api.use('/auth', authRoutes);
+api.use('/disponibilidad', require('./disponibilidad.routes'));
+api.use('/tarifas', require('./tarifas.routes').tarifasPublicasRouter);
+// Servicio de reconocimiento de placas: clave de integración, no sesión (spec 014, RF-MON-01).
+api.use('/lecturas-placa', require('./lecturas.routes').lecturasIntegracionRouter);
+// Protegidas
+for (const { ruta, router } of rutasProtegidas()) api.use(ruta, authenticate, router);
+
+module.exports = api;

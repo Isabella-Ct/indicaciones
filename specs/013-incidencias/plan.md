@@ -51,9 +51,9 @@ En el frontend: Incidencias (listado y nueva) e Incidencias › Detalle. Sin cam
 
 ```text
 backend/
-├── src/middlewares/subir-foto.js             # subirImagen({ campo, tamanoMaximo }) + subirFoto
+├── backend/src/middleware/upload.js             # subirImagen({ campo, tamanoMaximo }) + subirFoto
 ├── src/utils/archivos.js                     # carpetas usuarios | incidencias
-├── src/modules/incidencias/  incidencias.{routes,controller,service,repository,validator,reglas}.js
+├── backend/src/{routes,controllers,services,models}/ (incidencias)  incidencias.{routes,controller,service,model,validador,reglas}.js
 ├── docs/postman/casos/013-incidencias.js (+ archivos/evidencia.png)
 └── tests/{unit/incidencias.reglas.test.js, integration/incidencias.test.js}
 

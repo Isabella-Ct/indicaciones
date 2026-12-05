@@ -54,9 +54,9 @@ En el frontend: Reservas (personal), Mis reservas con «Reservar» (Cliente) y e
 ```text
 backend/
 ├── .env.example · src/config/env.js                       # RESERVA_ANTICIPACION_DIAS, RESERVA_MINUTOS_ESPERA
-├── src/tareas/programador.js                              # control de reservas cada minuto
-├── src/modules/
-│   ├── reservas/     reservas.{routes,controller,service,repository,validator,reglas}.js
+├── backend/src/config/tareas.js y backend/src/services/tareas.service.js                              # control de reservas cada minuto
+├── src/{routes,controllers,services,models,utils}/   # capas (constitución v1.1.0)
+│   ├── routes/reservas.routes.js · controllers/reservas.controller.js · services/reservas.service.js · models/reserva.model.js · utils/validadores/reservas.validador.js · services/reglas/reservas.reglas.js
 │   ├── celdas/       celdas.routes.js (GET /disponibles)
 │   ├── usuarios/     usuarios.routes.js (GET /me/reservas)
 │   └── movimientos/  movimientos.service.js (entrada con reserva)

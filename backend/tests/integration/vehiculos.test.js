@@ -1,6 +1,6 @@
 // Pruebas de integración de vehículos (spec 005: HU-25, HU-26, HU-27, HU-28).
 // Usuarios de la semilla: 4 Andrea (cliente de las pruebas), 5 Carlos, 6 Valentina, 7 Mateo (inactivo).
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { crearParqueadero, crearCeldas, placaAleatoria, abrirMovimiento } = require('../setup/infraestructura');
 

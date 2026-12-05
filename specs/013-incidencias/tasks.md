@@ -8,16 +8,16 @@
 
 ## Fase 1: Preparación
 
-- [X] T001 `subirImagen({ campo, tamanoMaximo })` en `backend/src/middlewares/subir-foto.js` (sin cambiar `subirFoto`) y carpetas `usuarios | incidencias` en `backend/src/utils/archivos.js` (research R-03); las pruebas de la spec 002 siguen en verde; nota en `CAMBIOS.md`
+- [X] T001 `subirImagen({ campo, tamanoMaximo })` en `backend/src/middleware/upload.js` (sin cambiar `subirFoto`) y carpetas `usuarios | incidencias` en `backend/src/utils/archivos.js` (research R-03); las pruebas de la spec 002 siguen en verde; nota en `CAMBIOS.md`
 
 ## Fase 2: Fundacional
 
-- [X] T002 [P] `backend/src/modules/incidencias/incidencias.reglas.js` + `backend/tests/unit/incidencias.reglas.test.js`
+- [X] T002 [P] `backend/src/services/reglas/incidencias.reglas.js` + `backend/tests/unit/incidencias.reglas.test.js`
 
 ## Fase 3: US1 — Registrar (P1) — HU-56
 
 - [X] T003 [US1] `backend/tests/integration/incidencias.test.js` bloque HU-56 E1–E5
-- [X] T004 [US1] `backend/src/modules/incidencias/` validator (data-model.md Incidencia.tipo, Incidencia.fecha_hora_evento, Incidencia.descripcion, Incidencia.id_celda, Incidencia.evidencia_url), repository, service `registrar` (R-02), controller y rutas; registro en `rutasProtegidas()`
+- [X] T004 [US1] `backend/src/{routes,controllers,services,models}/ (incidencias)` validator (data-model.md Incidencia.tipo, Incidencia.fecha_hora_evento, Incidencia.descripcion, Incidencia.id_celda, Incidencia.evidencia_url), repository, service `registrar` (R-02), controller y rutas; registro en `rutasProtegidas()`
 
 ## Fase 4: US2 — Consultar (P2) — HU-57
 

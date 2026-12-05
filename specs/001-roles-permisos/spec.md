@@ -12,16 +12,16 @@
 
 **Depende de**: ninguna spec (es la base del control de acceso). **La usan**: todas las demás specs, porque cada operación exige un permiso de este catálogo.
 
-## Aclaraciones
+## Clarifications
 
-### Sesión 2026-11-26
+### Session 2026-11-26
 
 La usuaria indicó resolver cada pregunta según los documentos entregados. Cada respuesta cita su fuente.
 
-- P: ¿El Administrador puede cambiar la descripción y los permisos de los roles base, o los roles base quedan fijos? → R: Puede editar la descripción y los permisos. El nombre y el estado quedan fijos, y el rol Administrador conserva siempre sus permisos de gestión. *Fuente:* RF-ROL-03 solo prohíbe eliminar, inactivar y renombrar; el criterio 4 de HU-04 supone que los permisos del rol Administrador se pueden editar.
-- P: ¿Qué permisos protege RF-ROL-11 en el rol Administrador? → R: Todos los de los módulos `roles` y `usuarios`: `roles.ver`, `roles.crear`, `roles.editar`, `roles.cambiar_estado`, `usuarios.ver`, `usuarios.crear`, `usuarios.editar` y `usuarios.cambiar_estado`. *Fuente:* RF-ROL-11 («permisos de gestión de roles y usuarios») y el criterio 4 de HU-04.
-- P: ¿Qué permisos tienen en la semilla el Operador y el Cliente? → R: El **Operador** puede registrar y consultar clientes y vehículos; registrar entradas, salidas, pagos, tickets y su cuadre de caja; gestionar reservas e incidencias; y consultar celdas, disponibilidad, tarifas, restricciones de pico y placa, planes y descuentos. No tiene permisos de configuración (roles, parqueaderos, tarifas, descuentos, planes, restricciones) ni de reportes. El **Cliente** puede consultar la disponibilidad, sus vehículos, reservas, membresías, facturas y notificaciones; crear y cancelar sus reservas; y actualizar sus datos. *Fuente:* SRS §2.3 (clases de usuario), RF-ROL-02, criterio 2 de HU-01 y RN-02.
-- P: ¿Con qué código se rechaza un rol sin permisos o un campo inválido? → R: 422 (validación) para campos inválidos y para la falta de permisos; 409 para nombre duplicado, cambios sobre roles base y roles con usuarios activos. *Fuente:* constitución §II (409 conflicto o regla de negocio, 422 validación de campos) y criterios de HU-02 y HU-04.
+- Q: ¿El Administrador puede cambiar la descripción y los permisos de los roles base, o los roles base quedan fijos? → A: Puede editar la descripción y los permisos. El nombre y el estado quedan fijos, y el rol Administrador conserva siempre sus permisos de gestión. *Fuente:* RF-ROL-03 solo prohíbe eliminar, inactivar y renombrar; el criterio 4 de HU-04 supone que los permisos del rol Administrador se pueden editar.
+- Q: ¿Qué permisos protege RF-ROL-11 en el rol Administrador? → A: Todos los de los módulos `roles` y `usuarios`: `roles.ver`, `roles.crear`, `roles.editar`, `roles.cambiar_estado`, `usuarios.ver`, `usuarios.crear`, `usuarios.editar` y `usuarios.cambiar_estado`. *Fuente:* RF-ROL-11 («permisos de gestión de roles y usuarios») y el criterio 4 de HU-04.
+- Q: ¿Qué permisos tienen en la semilla el Operador y el Cliente? → A: El **Operador** puede registrar y consultar clientes y vehículos; registrar entradas, salidas, pagos, tickets y su cuadre de caja; gestionar reservas e incidencias; y consultar celdas, disponibilidad, tarifas, restricciones de pico y placa, planes y descuentos. No tiene permisos de configuración (roles, parqueaderos, tarifas, descuentos, planes, restricciones) ni de reportes. El **Cliente** puede consultar la disponibilidad, sus vehículos, reservas, membresías, facturas y notificaciones; crear y cancelar sus reservas; y actualizar sus datos. *Fuente:* SRS §2.3 (clases de usuario), RF-ROL-02, criterio 2 de HU-01 y RN-02.
+- Q: ¿Con qué código se rechaza un rol sin permisos o un campo inválido? → A: 422 (validación) para campos inválidos y para la falta de permisos; 409 para nombre duplicado, cambios sobre roles base y roles con usuarios activos. *Fuente:* constitución §II (409 conflicto o regla de negocio, 422 validación de campos) y criterios de HU-02 y HU-04.
 
 ## Escenarios de usuario y pruebas *(obligatorio)*
 

@@ -1,5 +1,5 @@
 // Pruebas de integración del pago (spec 009: HU-40). Cada pago crea su factura numerada en la misma transacción.
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { placaAleatoria } = require('../setup/infraestructura');
 const { crearSede, fijarReloj, DOMINGO_10AM } = require('../setup/sede');

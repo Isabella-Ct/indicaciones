@@ -1,6 +1,6 @@
 // Pruebas de integración de entradas y salidas (spec 007: HU-31, HU-33, HU-34, HU-35). Cada bloque usa
 // su propia sede y fija el reloj del servidor (RN-16), así no depende del día real ni del pico y placa.
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { placaAleatoria } = require('../setup/infraestructura');
 const { crearSede, fijarReloj, DOMINGO_10AM, LUNES_8AM } = require('../setup/sede');

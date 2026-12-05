@@ -1,7 +1,7 @@
 const express = require('express');
 const request = require('supertest');
-const { subirFoto, tipoPorFirma } = require('../../src/middlewares/subir-foto');
-const { errorHandler } = require('../../src/middlewares/error-handler');
+const { subirFoto, tipoPorFirma } = require('../../src/middleware/upload');
+const { errorHandler } = require('../../src/middleware/errorHandler');
 
 // PNG mínimo válido (1×1) y JPG con firma FF D8 FF.
 const PNG = Buffer.from(

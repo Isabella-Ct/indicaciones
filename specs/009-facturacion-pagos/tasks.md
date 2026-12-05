@@ -8,21 +8,21 @@
 
 ## Fase 1: Preparación
 
-- [X] T001 `backend/src/integrations/correo.js`: `adjuntos` en `enviarCorreo` (nodemailer `attachments`; el transporte en memoria guarda sus nombres); nota en `CAMBIOS.md` (sin cambios de esquema)
+- [X] T001 `backend/src/services/correo.service.js`: `adjuntos` en `enviarCorreo` (nodemailer `attachments`; el transporte en memoria guarda sus nombres); nota en `CAMBIOS.md` (sin cambios de esquema)
 
 ## Fase 2: Fundacional
 
-- [X] T002 [P] `backend/src/modules/liquidaciones/liquidaciones.reglas.js` (`calcular`, `valorTramo`, `explicacion`; research R-02) + `backend/tests/unit/liquidaciones.reglas.test.js` (gracia, 60 min, fracción exacta e iniciada, tope, varios días, sin tope, membresía)
+- [X] T002 [P] `backend/src/services/reglas/liquidaciones.reglas.js` (`calcular`, `valorTramo`, `explicacion`; research R-02) + `backend/tests/unit/liquidaciones.reglas.test.js` (gracia, 60 min, fracción exacta e iniciada, tope, varios días, sin tope, membresía)
 
 ## Fase 3: US1 — Liquidar (P1) — HU-39
 
 - [X] T003 [US1] `backend/tests/integration/liquidaciones.test.js` HU-39 E1–E6 (membresía insertada por SQL; tarifa de moto inactivada y restaurada dentro de la prueba)
-- [X] T004 [US1] `backend/src/modules/liquidaciones/` repository (liquidación por movimiento, insertar, membresía vigente, alerta sin tarifa), service `liquidar` (R-03; data-model.md Liquidacion.minutos_cobrados, Liquidacion.valor_bruto, Liquidacion.cubierto_por_membresia, Liquidacion.valor_total), controller y `GET /movimientos/:id/liquidacion` en `movimientos.routes.js`; la salida de `movimientos.service` devuelve la liquidación
+- [X] T004 [US1] `backend/src/{routes,controllers,services,models}/ (liquidaciones)` repository (liquidación por movimiento, insertar, membresía vigente, alerta sin tarifa), service `liquidar` (R-03; data-model.md Liquidacion.minutos_cobrados, Liquidacion.valor_bruto, Liquidacion.cubierto_por_membresia, Liquidacion.valor_total), controller y `GET /movimientos/:id/liquidacion` en `movimientos.routes.js`; la salida de `movimientos.service` devuelve la liquidación
 
 ## Fase 4: US2 — Pago (P1) — HU-40
 
 - [X] T005 [US2] `backend/tests/integration/pagos.test.js` HU-40 E1–E5
-- [X] T006 [US2] `backend/src/modules/facturas/` validator (data-model.md Pago.metodo, Pago.valor_recibido, Pago.referencia, Factura.tercero_documento, Factura.tercero_nombre), repository y service `pagar` (R-04 con `FOR UPDATE` y consecutivo); `POST /pagos` (router `pagosRouter`); registro en `rutasProtegidas()`
+- [X] T006 [US2] `backend/src/{routes,controllers,services,models}/ (facturas)` validator (data-model.md Pago.metodo, Pago.valor_recibido, Pago.referencia, Factura.tercero_documento, Factura.tercero_nombre), repository y service `pagar` (R-04 con `FOR UPDATE` y consecutivo); `POST /pagos` (router `pagosRouter`); registro en `rutasProtegidas()`
 
 ## Fase 5: US3 — Comprobante (P1) — HU-41
 
@@ -42,7 +42,7 @@
 ## Fase 8: US6 — Caja (P2) — HU-44
 
 - [X] T013 [US6] `backend/tests/integration/caja.test.js` HU-44 E1–E4 (operador propio de la prueba para aislar su turno)
-- [X] T014 [US6] `backend/src/modules/caja/` (R-09; data-model.md CierreCaja.total_sistema_por_metodo, CierreCaja.efectivo_contado, CierreCaja.diferencia, Pago.id_cierre): `GET /caja/turno-actual`, `POST /caja/cierres`, `GET /caja/cierres`
+- [X] T014 [US6] `backend/src/{routes,controllers,services,models}/ (caja)` (R-09; data-model.md CierreCaja.total_sistema_por_metodo, CierreCaja.efectivo_contado, CierreCaja.diferencia, Pago.id_cierre): `GET /caja/turno-actual`, `POST /caja/cierres`, `GET /caja/cierres`
 
 ## Fase 9: Interfaz (Atomic Design)
 

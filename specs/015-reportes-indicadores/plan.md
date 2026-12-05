@@ -52,7 +52,7 @@ Todos se exportan a CSV y PDF. En el frontend: Reportes (tres pestañas) y el Ta
 
 ```text
 backend/
-├── src/modules/reportes/  reportes.{routes,controller,service,repository,validator,reglas,pdf}.js
+├── backend/src/{routes,controllers,services,models}/ (reportes)  reportes.{routes,controller,service,model,validador,reglas,pdf}.js
 ├── docs/postman/casos/015-reportes-indicadores.js
 └── tests/{unit/reportes.reglas.test.js, integration/{reportes,indicadores}.test.js}
 
@@ -94,7 +94,7 @@ herramientas/paginas-015.js
 | RNF | Cómo | Dónde |
 |---|---|---|
 | RNF-SEG-04 | `authorize('reportes.ver' / 'indicadores.ver')` y `reportes.exportar` para archivos | rutas |
-| RNF-PRI-02 | columnas explícitas sin autenticación | `reportes.repository` |
+| RNF-PRI-02 | columnas explícitas sin autenticación | `reporte.model` |
 | RNF-CAL-03 | Postman 015 | `casos/015-reportes-indicadores.js` |
 
 ## Permisos del módulo

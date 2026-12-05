@@ -1,4 +1,4 @@
-const { generarTokenRecuperacion, hashToken, contrasenaCumple } = require('../../src/modules/auth/auth.reglas');
+const { generarTokenRecuperacion, hashToken, contrasenaCumple } = require('../../src/services/reglas/auth.reglas');
 
 describe('Reglas puras de acceso (spec 003 R-03, R-04)', () => {
   test('RN-08 el token de recuperación tiene 64 caracteres hexadecimales y no se repite', () => {

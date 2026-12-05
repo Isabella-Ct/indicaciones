@@ -1,5 +1,5 @@
 // Pruebas de las reglas puras de festivos (spec 016, research R-01, R-04).
-const { nacionales, accionAlSincronizar } = require('../../src/modules/festivos/festivos.reglas');
+const { nacionales, accionAlSincronizar } = require('../../src/services/reglas/festivos.reglas');
 
 const item = (cambios = {}) => ({ date: '2027-01-01', localName: 'Año Nuevo', name: "New Year's Day", countryCode: 'CO', global: true, counties: null, types: ['Public'], ...cambios });
 

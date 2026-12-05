@@ -12,7 +12,7 @@
 
 ## Fase 2: Fundacional
 
-- [X] T002 [P] `backend/src/modules/reportes/reportes.reglas.js` (rangos, periodos, tabla de calor, resumen de ingresos) + `backend/tests/unit/reportes.reglas.test.js`
+- [X] T002 [P] `backend/src/services/reglas/reportes.reglas.js` (rangos, periodos, tabla de calor, resumen de ingresos) + `backend/tests/unit/reportes.reglas.test.js`
 - [X] T003 [P] `reportes.pdf.js` (tabla A4 horizontal) y la exportación común CSV/PDF en el controlador; middleware que exige `reportes.exportar` con `formato`
 
 ## Fase 3: US1 — Operativos (P1) — HU-63

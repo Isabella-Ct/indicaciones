@@ -36,8 +36,8 @@ Precedencia: rúbrica → constitución → SRS v2.0 → HU → spec → `CLAUDE
 
 ## R-05 · Autorregistro (RF-ACC-07/08/09)
 
-- **Decisión**: `POST /auth/registro`, público y con el límite por IP. Reutiliza los campos y las normalizaciones de `usuarios.validator` (spec 002) más `contrasena` y `confirmacion`; el esquema es estricto, así que no acepta `idRol` (422). El rol es siempre el base Cliente, `debe_cambiar_contrasena = FALSE` (la contraseña la eligió el titular) y `acepta_tratamiento_datos = TRUE` con `fecha_autorizacion = NOW()`. Si el documento está duplicado → 409 `CUENTA_EXISTENTE` «Ya existe una cuenta con este documento. Use Recuperar contraseña.»; si el correo está duplicado → 409 `CORREO_DUPLICADO`. Responde 201 con el usuario (sin token): la interfaz lo envía al inicio de sesión. La bitácora registra `accion = 'autorregistro'` con `id_usuario` = el usuario nuevo.
-- **Reutilización**: `usuarios.repository.insertar` acepta `debeCambiarContrasena` (antes era siempre TRUE).
+- **Decisión**: `POST /auth/registro`, público y con el límite por IP. Reutiliza los campos y las normalizaciones de `usuarios.validador` (spec 002) más `contrasena` y `confirmacion`; el esquema es estricto, así que no acepta `idRol` (422). El rol es siempre el base Cliente, `debe_cambiar_contrasena = FALSE` (la contraseña la eligió el titular) y `acepta_tratamiento_datos = TRUE` con `fecha_autorizacion = NOW()`. Si el documento está duplicado → 409 `CUENTA_EXISTENTE` «Ya existe una cuenta con este documento. Use Recuperar contraseña.»; si el correo está duplicado → 409 `CORREO_DUPLICADO`. Responde 201 con el usuario (sin token): la interfaz lo envía al inicio de sesión. La bitácora registra `accion = 'autorregistro'` con `id_usuario` = el usuario nuevo.
+- **Reutilización**: `usuario.model.insertar` acepta `debeCambiarContrasena` (antes era siempre TRUE).
 
 ## R-06 · Cierre de sesión (RF-ACC-13)
 

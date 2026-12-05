@@ -52,7 +52,7 @@ En el frontend: Configuración › Pico y placa con la tabla semanal, y el aviso
 ```text
 backend/
 ├── database/{generar-seed.js, seed.sql}             # 10 restricciones
-├── src/modules/restricciones/ restricciones.{routes,controller,service,repository,validator,reglas}.js
+├── backend/src/{routes,controllers,services,models}/ (restricciones) restricciones.{routes,controller,service,model,validador,reglas}.js
 ├── docs/postman/casos/006-pico-y-placa.js
 └── tests/{unit/restricciones.reglas.test.js, integration/restricciones.test.js}
 

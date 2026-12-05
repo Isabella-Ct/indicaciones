@@ -12,12 +12,12 @@
 
 ## Fase 2: Fundacional
 
-- [X] T002 [P] `backend/src/modules/reservas/reservas.reglas.js` (`franja`, `seCruzan`, `validarInicio`, `enFranja`, `vencida`) + `backend/tests/unit/reservas.reglas.test.js`
+- [X] T002 [P] `backend/src/services/reglas/reservas.reglas.js` (`franja`, `seCruzan`, `validarInicio`, `enFranja`, `vencida`) + `backend/tests/unit/reservas.reglas.test.js`
 
 ## Fase 3: US1 — Reservar (P1) — HU-52
 
 - [X] T003 [US1] `backend/tests/integration/reservas.test.js` bloque HU-52 E1–E5
-- [X] T004 [US1] `backend/src/modules/reservas/` validator (data-model.md Reserva.id_vehiculo, Reserva.id_celda, Reserva.fecha_hora_inicio, Reserva.minutos_espera, Reserva.estado), repository, service `reservar` (R-03) y `disponibles` (R-04), controller y rutas; `GET /celdas/disponibles` antes de `/:id` en `celdas.routes.js`; registro en `rutasProtegidas()`
+- [X] T004 [US1] `backend/src/{routes,controllers,services,models}/ (reservas)` validator (data-model.md Reserva.id_vehiculo, Reserva.id_celda, Reserva.fecha_hora_inicio, Reserva.minutos_espera, Reserva.estado), repository, service `reservar` (R-03) y `disponibles` (R-04), controller y rutas; `GET /celdas/disponibles` antes de `/:id` en `celdas.routes.js`; registro en `rutasProtegidas()`
 
 ## Fase 4: US2 — Cancelar (P1) — HU-53
 
@@ -32,7 +32,7 @@
 ## Fase 6: US4 — Cumplir o vencer (P2) — HU-55
 
 - [X] T009 [US4] Bloque HU-55 E1–E3 en `reservas.test.js` (incluye la reasignación cuando la celda está ocupada)
-- [X] T010 [US4] `paraEntrada` y `cumplir` en `reservas.service` y su uso en `movimientos.service.registrarEntrada` (R-08; data-model.md Reserva.id_movimiento); `controlar` (R-07) y `src/tareas/programador.js`
+- [X] T010 [US4] `paraEntrada` y `cumplir` en `reservas.service` y su uso en `movimientos.service.registrarEntrada` (R-08; data-model.md Reserva.id_movimiento); `controlar` (R-07) y `backend/src/config/tareas.js y backend/src/services/tareas.service.js`
 
 ## Fase 7: Interfaz (Atomic Design)
 

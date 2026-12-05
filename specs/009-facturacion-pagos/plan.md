@@ -54,11 +54,11 @@ En el frontend: cobro en la caseta, Facturación, Comprobante, Caja y Mis factur
 
 ```text
 backend/
-├── src/integrations/correo.js                       # + adjuntos
-├── src/modules/
-│   ├── liquidaciones/ liquidaciones.{controller,service,repository,reglas}.js  (ruta en movimientos.routes.js)
-│   ├── facturas/      facturas.{routes,controller,service,repository,validator}.js + factura.pdf.js  (pagos y facturas)
-│   ├── caja/          caja.{routes,controller,service,repository,validator}.js
+├── backend/src/services/correo.service.js                       # + adjuntos
+├── src/{routes,controllers,services,models,utils}/   # capas (constitución v1.1.0)
+│   ├── controllers/liquidaciones.controller.js · services/liquidaciones.service.js · models/liquidacion.model.js · services/reglas/liquidaciones.reglas.js  (ruta en movimientos.routes.js)
+│   ├── routes/facturas.routes.js · controllers/facturas.controller.js · services/facturas.service.js · models/factura.model.js · models/pago.model.js · utils/validadores/facturas.validador.js + factura.pdf.js  (pagos y facturas)
+│   ├── routes/caja.routes.js · controllers/caja.controller.js · services/caja.service.js · models/pago.model.js · models/cierre-caja.model.js · utils/validadores/caja.validador.js
 │   └── movimientos/movimientos.service.js           # la salida devuelve la liquidación
 ├── docs/postman/casos/009-facturacion-pagos.js
 └── tests/{unit/liquidaciones.reglas.test.js, integration/{liquidaciones,pagos,facturas,caja}.test.js}
@@ -81,7 +81,7 @@ herramientas/paginas-009.js
 
 | Fase | Contenido |
 |---|---|
-| 1 · Preparación | adjuntos en `integrations/correo.js`; nota en `CAMBIOS.md` |
+| 1 · Preparación | adjuntos en `services/correo.service.js`; nota en `CAMBIOS.md` |
 | 2 · Fundacional | `liquidaciones.reglas.js` (`calcular`, explicación) + pruebas unitarias (gracia, fracción exacta e iniciada, tope, varios días, membresía) |
 | 3 · US1 (P1) HU-39 | GET /movimientos/:id/liquidacion; la salida la incluye; alerta sin tarifa |
 | 4 · US2 (P1) HU-40 | POST /pagos (factura numerada en la misma transacción) |
