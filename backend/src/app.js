@@ -117,8 +117,11 @@ function crearApp() {
   app.use('/api', noEncontrado);
 
   // ---------- Frontend estático ----------
+  // Las páginas (src/pages) quedan en la raíz del sitio; los componentes y estilos se sirven bajo /src y /assets.
+  // frontend/docs, README y CAMBIOS no se publican.
   app.use(express.static(CARPETA_PAGINAS, { index: 'index.html', extensions: ['html'] }));
-  app.use(express.static(CARPETA_FRONTEND, { index: false }));
+  app.use('/src', express.static(path.join(CARPETA_FRONTEND, 'src'), { index: false }));
+  app.use('/assets', express.static(path.join(CARPETA_FRONTEND, 'assets'), { index: false }));
 
   app.use(noEncontrado);
   app.use(errorHandler);

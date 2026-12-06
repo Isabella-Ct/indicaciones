@@ -117,7 +117,7 @@ Los usuarios que registra el administrador u operador reciben por correo una **c
 | `npm run test:cobertura` | Pruebas con cobertura (services ≥ 80 %) |
 | `npm run test:api` | Colección Postman con Newman (servidor en marcha y BD recién sembrada) |
 | `npm run postman:generar` | Regenera la colección desde `docs/postman/casos/*.js` |
-| `npm run lint` / `npm run format` | ESLint y Prettier (backend y `frontend/js`) |
+| `npm run lint` / `npm run format` | ESLint y Prettier (backend y `frontend/src`, con las reglas de Atomic Design) |
 | `npm run db:reset` | Borra y recrea la BD de `DB_NAME` (bloqueado en producción) |
 
 ## API v1
@@ -283,6 +283,7 @@ El contrato completo de cada spec está en `specs/NNN-*/contracts/openapi.yaml`.
 
 - **Jest + Supertest** (`backend/tests/`): unitarias de funciones puras e integración por escenario de aceptación, nombradas `HU-xx Ey …`.
 - **Postman + Newman** (`backend/docs/postman/`): una carpeta por spec, con caso de éxito y de error por endpoint (RNF-CAL-03).
+- **Interfaz** ([`frontend/docs/pruebas-ui.md`](frontend/docs/pruebas-ui.md)): cada pantalla con su rol y 13 escenarios de error, en escritorio y a 375 px, con capturas.
 
 ```bash
 cd backend
@@ -303,13 +304,14 @@ backend/
   database/                  # schema.sql, seed.sql, CAMBIOS.md, reset.js
   docs/postman/              # colección y entorno de Newman (generada desde casos/*.js)
   tests/{unit, integration, setup}
-frontend/
-  index.html, login.html, <pantalla>.html
-  css/                       # tokens, base, átomos, moléculas, organismos, plantillas (PARKO)
-  js/{config, api, services, utils}
-  js/components/{atomos, moleculas, organismos, plantillas}   # Atomic Design: sin llamadas a la API
-  js/views/                  # nivel PÁGINA: una vista por pantalla, llama a services/
-  assets/                    # íconos (sprite SVG) y favicon
+frontend/                    # ver frontend/README.md
+  src/{atoms, molecules, organisms, templates}/<nombre>/   # Atomic Design: <nombre>.html (vitrina) · .css · .js
+  src/pages/                 # nivel PÁGINA: <pagina>.html + <pagina>.js (único nivel que llama a services/)
+  src/{services, utils}/, src/config.js, src/vitrina.html
+  assets/                    # css (tokens, base, estilos), sprite de íconos, favicon, img
+  docs/                      # pruebas de interfaz (pruebas-ui.md + capturas)
+  README.md, CAMBIOS.md
+herramientas/                # generadores y verificadores del frontend (tiempo de desarrollo)
 ```
 
 Capas del backend: `routes → controller → service → repository`. El SQL vive solo en los repositorios y las reglas de negocio en los servicios.
@@ -337,5 +339,9 @@ Facturación electrónica DIAN, pasarela de pagos, motor OCR de placas y control
 
 ## Herramientas de desarrollo
 
-- `node herramientas/armar-paginas.js "$(pwd)/frontend"`: vuelve a escribir las páginas internas con el marco común (encabezado, navbar, pie, diálogos). Cada spec agrega su `paginas-NNN.js`.
-- `node herramientas/verificar-front.js "$(pwd)/frontend"`: comprueba que los imports y exports de `frontend/js` existan y que cada vista use ids presentes en su página.
+Corren en Node, desde la raíz del repo; el navegador recibe solo los `.html` estáticos que producen. Detalle en [`frontend/README.md`](frontend/README.md#cómo-se-generan-las-páginas-y-las-vitrinas).
+
+- `node herramientas/armar-paginas.js "$(pwd)/frontend"`: vuelve a escribir `frontend/src/pages/*.html` con el marco común (encabezado, navbar, pie, diálogos). Cada spec agrega su `paginas-NNN.js`.
+- `node herramientas/armar-vitrinas.js "$(pwd)/frontend"`: escribe la vitrina de cada componente y el índice `frontend/src/vitrina.html`.
+- `node herramientas/verificar-front.js "$(pwd)/frontend"`: comprueba imports y exports, ids de cada página, recursos y la estructura de los componentes.
+- `node herramientas/recorrido-ui.js http://localhost:3000 frontend/docs/pruebas-ui` y `node herramientas/informe-pruebas-ui.js`: recorrido de la interfaz en Edge y su informe.

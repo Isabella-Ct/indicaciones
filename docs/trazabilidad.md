@@ -3,7 +3,7 @@
 Cada requerimiento de [`requerimientos.md`](requerimientos.md) (30 originales + 12 derivados del alcance v2) → endpoints de la API ([`api.md`](api.md)) → pantallas → pruebas automáticas que lo verifican → estado.
 
 - Las rutas son relativas a `/api/v1`; las pantallas, a `frontend/`.
-- Las pruebas están en `backend/tests/` (`archivo › grupo`). Todas corren con `npm test` (**234 pruebas, 14 suites**; ver la lista de verificación manual en [`verificacion-manual.md`](verificacion-manual.md)).
+- Las pruebas están en `backend/tests/` (`archivo › grupo`). Todas corren con `npm test` (**234 pruebas, 14 suites**; ver las pruebas de interfaz en [`frontend/docs/pruebas-ui.md`](../frontend/docs/pruebas-ui.md)).
 - Estado: ✅ cumplido y probado · ⚠️ cumplido con una decisión del cliente o una limitación documentada · ❌ no cumplido. **No queda ningún requerimiento en ❌.**
 
 ## A. Requerimientos originales (30)
@@ -98,7 +98,7 @@ Todos en `app/reportes.html` (pestañas REP-01…11, filtros, exportar CSV, impr
 | Pantallas protegidas por permiso | `montarApp` muestra "Sin acceso" y no carga datos | Recorrido automático en Edge con los 3 roles |
 | Atomic Design, sin `innerHTML`, sin colores fuera de tokens | `frontend/js/components`, `styles/tokens.css` | Revisión automática de imports por nivel; ESLint bloquea `innerHTML` |
 | Accesibilidad (labels, foco naranja, `aria-modal`, Esc devuelve el foco, tablist) | Componentes `modal`, `level-tabs`, `field`, `toast` | Lighthouse 100 en las pantallas medidas; prueba automática de Esc/foco |
-| Retos 1–8 de `docs/diseno-parko/script.js` | `app/celdas.html` | Los 8 pasan en la app real (ver `verificacion-manual.md`) |
+| Retos 1–8 de `docs/diseno-parko/script.js` | `app/celdas.html` | Los 8 pasan en la app real (ver `frontend/docs/pruebas-ui.md`) |
 
 ## Fuera de alcance (decisión del cliente)
 

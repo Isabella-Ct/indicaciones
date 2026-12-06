@@ -8,7 +8,7 @@
 // Además ejecuta escenarios de error (credenciales inválidas, formulario vacío, 401, 403, 404) y guarda capturas JPEG.
 //
 // Uso (servidor en marcha y BD sembrada; conviene correr antes Newman para tener facturas, incidencias y tickets):
-//   node herramientas/recorrido-ui.js http://localhost:3000 docs/pruebas-ui            → capturas + resultados.json
+//   node herramientas/recorrido-ui.js http://localhost:3000 frontend/docs/pruebas-ui   → capturas + resultados.json
 //   node herramientas/recorrido-ui.js http://localhost:3000 <carpeta> --estilos       → solo estilos calculados
 //                                                                                        (para comparar dos versiones)
 const { spawn } = require('node:child_process');
@@ -16,7 +16,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const [, , BASE = 'http://localhost:3000', SALIDA = 'docs/pruebas-ui', ...banderas] = process.argv;
+const [, , BASE = 'http://localhost:3000', SALIDA = 'frontend/docs/pruebas-ui', ...banderas] = process.argv;
 const SOLO_ESTILOS = banderas.includes('--estilos');
 const EDGE = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find((p) =>
   fs.existsSync(p)
@@ -106,7 +106,7 @@ async function main() {
   const ids = {
     factura: await primero('/facturas?limit=1', 'idFactura'),
     incidencia: await primero('/incidencias?limit=1', 'idIncidencia'),
-    ticket: (await api('/movimientos?limit=1', { token: admin })).data?.[0]?.ticket?.codigo,
+    ticket: (await api('/movimientos?estado=cerrado&limit=1', { token: admin })).data?.[0]?.ticket?.codigo,
   };
 
   const PAGINAS = {
@@ -242,6 +242,13 @@ async function main() {
         desborde: document.documentElement.scrollWidth > window.innerWidth + 1,
         textoRaro: ['undefined', 'NaN', '[object Object]'].filter((t) => texto.includes(t)),
         titulo: document.title,
+        encabezado: (document.querySelector('main h1, h1, main .molecule-empty-state strong')?.textContent ?? '').trim(),
+        // Mensajes visibles: errores de campo, alertas (error o información) y avisos.
+        mensajes: [...document.querySelectorAll('.molecule-field-error, .molecule-alert p, .molecule-toast')]
+          .filter((e) => e.offsetParent !== null && e.textContent.trim())
+          .map((e) => e.textContent.trim().replace(/\\s+/g, ' '))
+          .filter((t, i, a) => a.indexOf(t) === i)
+          .slice(0, 4),
       };
     })()`);
   // Estilos calculados por combinación de clases (no dependen de los textos ni del número de filas).
@@ -296,7 +303,9 @@ async function main() {
         await quieta();
       }
       const r = await revisar();
-      const ok = r.ruta.replace(/\.html$/, '') === esperada.replace(/\.html$/, '') && !excepciones.length && !r.desborde;
+      // Si el escenario actúa sobre la página (enviar un formulario), debe quedar a la vista al menos un mensaje de error.
+      const conMensaje = !accion || r.mensajes.length > 0;
+      const ok = r.ruta.replace(/\.html$/, '') === esperada.replace(/\.html$/, '') && !excepciones.length && !r.desborde && conMensaje;
       resultados.push({ tipo: 'error', escenario: nombre, rol, ancho: ancho.nombre, ok, ...r, excepciones, erroresApi });
       await capturar(`error-${nombre}-${ancho.nombre}`);
       process.stdout.write(ok ? '.' : 'x');
