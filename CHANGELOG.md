@@ -2,6 +2,27 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado semántico. La versión anterior (PARKO v1, trazabilidad `REQ-`) está en el tag `v0.9.0-legado`.
 
+## [1.0.1] — 2026-12-06
+
+Ajuste a las rúbricas de entrega: backend por capas y frontend con la estructura Atomic Design de la rúbrica. La API (`/api/v1`, sobre `{ ok, data, meta, error }`) y el esquema de base de datos (`2.3.0`) no cambian.
+
+### Cambiado
+
+- **Backend por capas** (`refactor/estructura-capas`): de `src/modules/<modulo>/` a `routes → controllers → services → models`, con punto de entrada `src/index.js` y candados de ESLint entre capas (constitución v1.1.0). Escenarios de error E01–E10 por módulo (660 pruebas).
+- **Frontend** con la estructura de la rúbrica: `frontend/src/{atoms,molecules,organisms,templates}/<nombre>/` (vitrina `.html`, `.css` y `.js`), `src/pages`, `src/services/api.js` y `src/config.js`; vitrina de componentes en `/src/vitrina.html`. Detalle en [`frontend/CAMBIOS.md`](frontend/CAMBIOS.md).
+- Express publica solo las páginas, `/src` y `/assets` del frontend.
+
+### Agregado
+
+- Pruebas de interfaz en [`frontend/docs/pruebas-ui.md`](frontend/docs/pruebas-ui.md): 48 pantallas por rol y 13 escenarios de error, en escritorio y a 375 px, con capturas.
+- `frontend/README.md`, `frontend/CAMBIOS.md` y `frontend/.env.example`.
+- Franja de peligro animada (efecto *barber-pole*).
+
+### Corregido
+
+- El catálogo de Permisos se desbordaba a lo ancho en escritorio.
+- Cerradas las tareas de prueba en navegador de las specs 001–003 (T054, T037, T024).
+
 ## [1.0.0] — 2026-11-28
 
 Primera versión del Sistema de Gestión de Parqueadero (Parking Lot ABC), rehecho con Spec-Driven Development (GitHub spec-kit) según el SRS v2.0 y las historias de usuario. Cada spec se desarrolló en su rama y se integró a `develop` por PR (#1–#16).
@@ -38,4 +59,5 @@ Primera versión del Sistema de Gestión de Parqueadero (Parking Lot ABC), rehec
 
 - Facturación electrónica DIAN, pasarela de pagos, motor OCR de placas y control de hardware (SRS §1.4).
 
+[1.0.1]: https://github.com/Isabella-Ct/indicaciones/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Isabella-Ct/indicaciones/releases/tag/v1.0.0

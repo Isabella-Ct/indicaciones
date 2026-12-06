@@ -325,7 +325,7 @@ Capas del backend: `routes → controllers → services → models`. El SQL vive
 1. Rama `NNN-modulo` creada desde `develop`.
 2. `/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-analyze` → `/speckit-implement`, con un commit por paso.
 3. PR `NNN-modulo` → `develop`, revisado.
-4. Al final: `release/1.0.0` → `main` y el tag `v1.0.0` (hecho el 2026-11-28; ver `CHANGELOG.md`), y `main` de vuelta a `develop`.
+4. Al final: `release/X.Y.Z` → `main`, el tag `vX.Y.Z` y `main` de vuelta a `develop`. Hechos: `v1.0.0` (2026-11-28) y `v1.0.1` (2026-12-06); ver `CHANGELOG.md`.
 
 Formato de los commits: `feat(<modulo>): <descripción> [HU-xx][RF-XXX-yy]`.
 
