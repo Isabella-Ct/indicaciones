@@ -126,7 +126,7 @@ description: "Lista de tareas de 002-gestion-usuarios"
 - [X] T034 Carpeta Postman `backend/docs/postman/casos/002-gestion-usuarios.js` (con `archivos/foto.png` y soporte de `formdata` en `generar-coleccion.js`); `npm run test:api` en verde dos veces seguidas
 - [X] T035 [P] `README.md`: endpoints de usuarios, variables de correo, carpeta `backend/correos/`, pantallas
 - [X] T036 SC-004: medir `GET /usuarios?q=` con 50 000 usuarios (p95 ≤ 1 s) y documentarlo en `quickstart.md`
-- [ ] T037 Cobertura de `usuarios.service.js` ≥ 80 %, `npm run lint` sin errores, `node --check` del frontend, verificación de imports e ids, revisión de que no queden textos en inglés y prueba manual en escritorio y a 375 px — **Hecho:** cobertura de usuarios.service 96 %, lint, `node --check`, imports e ids verificados y revisión de textos en inglés. **Pendiente:** prueba manual en navegador (escritorio y 375 px).
+- [X] T037 Cobertura de `usuarios.service.js` ≥ 80 %, `npm run lint` sin errores, `node --check` del frontend, verificación de imports e ids, revisión de que no queden textos en inglés y prueba manual en escritorio y a 375 px — **Hecho:** cobertura de usuarios.service 96 %, lint, `node --check`, imports e ids verificados y revisión de textos en inglés. **Hecho (2026-12-05):** prueba en navegador (Microsoft Edge) en escritorio y a 375 px, con casos de éxito y de error, hecha con el recorrido `herramientas/recorrido-ui.js`; resultados y capturas en [frontend/docs/pruebas-ui.md](../../frontend/docs/pruebas-ui.md).
 - [X] T038 Verificar que cada escenario HU-07..HU-11 tenga su prueba `HU-xx Ey` y su caso Postman, y marcar `[X]`
 
 ---

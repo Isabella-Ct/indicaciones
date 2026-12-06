@@ -1,0 +1,42 @@
+/* Organismo · availability — cupos en vivo (portada pública, disponibilidad y mapa): encabezado con la hora de la
+   última consulta y las tarjetas kpi de carros y motos. Lo importa ../index.css. */
+
+.organism-availability {
+  display: grid;
+  gap: 12px;
+}
+
+.organism-availability-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.organism-availability-time {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+.organism-availability-cards {
+  margin-bottom: 0;
+}
+
+/* En la portada las dos tarjetas quedan lado a lado también en tableta */
+@media (max-width: 1180px) {
+  .organism-availability-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .organism-availability-cards .molecule-kpi--main {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .organism-availability-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

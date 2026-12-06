@@ -1,0 +1,56 @@
+/* Molécula · field — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Molécula · field (maqueta: .field, .field--full, .req). La rejilla del formulario está en organisms/form. */
+
+.molecule-field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.molecule-field--full {
+  grid-column: 1 / -1;
+}
+
+.molecule-field > label,
+.molecule-field > .molecule-field-label {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.molecule-field-required {
+  color: var(--red);
+}
+
+/* Agregados: ayuda y error del campo */
+
+.molecule-field-hint {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+.molecule-field-error {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.molecule-field-error:empty {
+  display: none;
+}
+
+/* Complementos usados por las páginas */
+/* Etiqueta de un grupo de controles que no es <label> (tiles, foto, marca/modelo/color) */
+
+.molecule-field-label {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

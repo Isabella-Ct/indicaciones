@@ -1,0 +1,18 @@
+/* Molécula · pagination — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Molécula · pagination (nuevo) */
+
+.molecule-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-top: 14px;
+}
+
+.molecule-pagination-status {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}

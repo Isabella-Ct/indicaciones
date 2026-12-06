@@ -20,7 +20,7 @@ module.exports = ({ pagina, tablaVacia, icono }) => {
   pagina({
     archivo: 'tarifas.html',
     titulo: 'Tarifas',
-    vista: 'tarifas.view.js',
+    vista: 'tarifas.js',
     activo: 'tarifas',
     contenido: `        <div class="molecule-page-head">
           <div>

@@ -1,0 +1,7 @@
+/* Molécula · digit-picker — casillas de dígitos 0–9 en una fila (formulario de pico y placa). Lo importa ../index.css. */
+
+.molecule-digit-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}

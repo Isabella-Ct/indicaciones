@@ -1,0 +1,55 @@
+/* Molécula · search-box — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Molécula · search-box (nuevo) — misma etiqueta que .field > label */
+
+.molecule-search-box {
+  display: grid;
+  gap: 6px;
+}
+
+.molecule-search-box-label {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Barra de filtros sobre una tabla (search-box, selects, botones) */
+
+.molecule-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: end;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.molecule-filters .molecule-field > label {
+  font-size: 0.875rem;
+}
+
+/* Búsqueda compacta en el page-head (salida por placa o ticket) */
+
+.molecule-exit-search {
+  display: flex;
+  gap: 2px;
+}
+
+.molecule-exit-search .atom-input {
+  width: 180px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .molecule-exit-search {
+    width: 100%;
+  }
+
+  .molecule-exit-search .atom-input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}

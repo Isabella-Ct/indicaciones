@@ -1,0 +1,81 @@
+/* Organismo · pricing-table — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Organismo · pricing-table (nuevo): tarifas vigentes en tarjetas planas */
+
+.organism-pricing-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  border: 2px solid var(--asphalt);
+  background: var(--asphalt);
+}
+
+.organism-pricing-table-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 20px;
+  background: var(--panel);
+}
+
+.organism-pricing-table-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.organism-pricing-table-title .atom-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.organism-pricing-table-main {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.organism-pricing-table-main strong {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.organism-pricing-table-list {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+  list-style: square;
+}
+
+.organism-pricing-table-plans {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 2px solid var(--asphalt);
+  background: var(--yellow);
+}
+
+.organism-pricing-table-plans p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.organism-pricing-table-plans strong {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+@media (max-width: 760px) {
+  .organism-pricing-table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

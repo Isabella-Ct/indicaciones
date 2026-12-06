@@ -1,0 +1,17 @@
+/* Organismos · importa el CSS de cada componente del nivel en el orden de la cascada original. */
+@import url('./availability/availability.css');
+@import url('./data-table/data-table.css');
+@import url('./footer/footer.css');
+@import url('./header/header.css');
+@import url('./heatmap/heatmap.css');
+@import url('./kpis/kpis.css');
+@import url('./modal/modal.css');
+@import url('./navbar/navbar.css');
+@import url('./notification-bell/notification-bell.css');
+@import url('./parking-map/parking-map.css');
+@import url('./pricing-table/pricing-table.css');
+@import url('./space-detail/space-detail.css');
+@import url('./ticket/ticket.css');
+@import url('./permission-picker/permission-picker.css');
+@import url('./week-table/week-table.css');
+@import url('./form/form.css');

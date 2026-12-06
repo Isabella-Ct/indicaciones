@@ -61,7 +61,7 @@ module.exports = ({ pagina, tablaVacia, icono }) => {
   pagina({
     archivo: 'parqueaderos.html',
     titulo: 'Parqueaderos',
-    vista: 'parqueaderos.view.js',
+    vista: 'parqueaderos.js',
     activo: 'parqueaderos',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -143,7 +143,7 @@ ${tablaVacia(
   pagina({
     archivo: 'parqueadero-detalle.html',
     titulo: 'Detalle del parqueadero',
-    vista: 'parqueadero-detalle.view.js',
+    vista: 'parqueadero-detalle.js',
     activo: 'parqueaderos',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -256,7 +256,7 @@ ${tablaVacia(
   pagina({
     archivo: 'celdas.html',
     titulo: 'Celdas',
-    vista: 'celdas.view.js',
+    vista: 'celdas.js',
     activo: 'celdas',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -447,7 +447,7 @@ ${dialogo({
   pagina({
     archivo: 'disponibilidad.html',
     titulo: 'Disponibilidad',
-    vista: 'disponibilidad.view.js',
+    vista: 'disponibilidad.js',
     activo: 'disponibilidad',
     contenido: `        <div class="molecule-page-head">
           <div>

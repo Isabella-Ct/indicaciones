@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARKO · Vitrina · Organismo formulario-pago</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <link rel="stylesheet" href="/assets/css/vitrina.css" />
+  </head>
+  <!-- Vitrina del componente: su marcado aislado, sin datos de la API ni JavaScript de página. -->
+  <body class="vitrina">
+    <header class="vitrina-cabecera">
+      <p class="atom-label-caps">Organismo · <code>.organism-formulario-pago</code></p>
+      <h1>formulario-pago</h1>
+      <p>Organismo · organism-form--grid: datos del pago (spec 010; reglas de la spec 009, RF-FAC-06, RF-FAC-07) para la suscripción, la renovación y el panel del cliente: método, valor recibido con el cambio en vivo (efectivo) y referencia (tarjeta, transferencia o QR). El marcado está en la página con ids `&lt;prefijo&gt;-metodo`, `&lt;prefijo&gt;-recibido`, `&lt;prefijo&gt;-recibido-campo`, `&lt;prefijo&gt;-cambio`, `&lt;prefijo&gt;-referencia` y `&lt;prefijo&gt;-referencia-campo`. No llama a la API: la página envía lo que devuelve `leer()`.</p>
+      <p class="vitrina-datos">Archivos: <code>formulario-pago.js</code> · Ejemplo tomado de <code>membresias.html</code></p>
+      <p class="vitrina-datos">Usado en: <a href="/membresias.html">membresias</a>, <a href="/mi-membresia.html">mi-membresia</a></p>
+      <p class="vitrina-datos"><a href="/src/vitrina.html">← Volver a la vitrina</a></p>
+    </header>
+    <div class="vitrina-muestra">
+<form class="organism-form--grid" id="form-suscripcion" novalidate>
+          <div class="molecule-alert molecule-alert--error molecule-field--full hidden" id="suscripcion-alerta" aria-live="assertive">
+            <svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-alert"></use></svg><p></p>
+          </div>
+          <div class="molecule-field">
+            <label for="suscripcion-placa">Placa<span class="molecule-field-required" aria-hidden="true"> *</span></label>
+            <input class="atom-input atom-input--plate" id="suscripcion-placa" type="text" maxlength="8" autocomplete="off" required aria-describedby="suscripcion-placa-error" />
+            <p class="molecule-field-error" id="suscripcion-placa-error" aria-live="polite"></p>
+          </div>
+          <div class="molecule-field">
+            <span class="molecule-field-label" aria-hidden="true">&nbsp;</span>
+            <button class="atom-button atom-button--ghost" type="button" id="suscripcion-buscar"><span>Buscar vehículo</span></button>
+          </div>
+          <dl class="molecule-data-list molecule-field--full hidden" id="suscripcion-vehiculo" aria-live="polite">
+            <div><dt>Propietario</dt><dd class="js-propietario"></dd></div>
+            <div><dt>Tipo</dt><dd class="js-tipo"></dd></div>
+          </dl>
+          <div class="molecule-field">
+            <label for="suscripcion-plan">Plan<span class="molecule-field-required" aria-hidden="true"> *</span></label>
+            <select class="atom-select" id="suscripcion-plan" required aria-describedby="suscripcion-plan-error">
+              
+            </select>
+            <p class="molecule-field-error" id="suscripcion-plan-error" aria-live="polite"></p>
+          </div>
+          <div class="molecule-field">
+            <span class="molecule-field-label">Valor a pagar</span>
+            <strong class="molecule-charge-value" id="suscripcion-valor">—</strong>
+          </div>
+          <div class="molecule-field">
+            <label for="suscripcion-metodo">Método de pago<span class="molecule-field-required" aria-hidden="true"> *</span></label>
+            <select class="atom-select" id="suscripcion-metodo" required aria-describedby="suscripcion-metodo-error">
+              <option value="efectivo">Efectivo</option>
+              <option value="tarjeta">Tarjeta</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="qr">QR</option>
+            </select>
+            <p class="molecule-field-error" id="suscripcion-metodo-error" aria-live="polite"></p>
+          </div>
+          <div class="molecule-field" id="suscripcion-recibido-campo">
+            <label for="suscripcion-recibido">Valor recibido ($)<span class="molecule-field-required" aria-hidden="true"> *</span></label>
+            <input class="atom-input" id="suscripcion-recibido" type="number" min="0" step="any" inputmode="decimal" aria-describedby="suscripcion-cambio suscripcion-recibido-error" />
+            <p class="molecule-field-hint" id="suscripcion-cambio" aria-live="polite"></p>
+            <p class="molecule-field-error" id="suscripcion-recibido-error" aria-live="polite"></p>
+          </div>
+          <div class="molecule-field hidden" id="suscripcion-referencia-campo">
+            <label for="suscripcion-referencia">Referencia o autorización<span class="molecule-field-required" aria-hidden="true"> *</span></label>
+            <input class="atom-input" id="suscripcion-referencia" type="text" maxlength="40" autocomplete="off" aria-describedby="suscripcion-referencia-error" />
+            <p class="molecule-field-error" id="suscripcion-referencia-error" aria-live="polite"></p>
+          </div>
+        </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+/* Átomo · select — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Átomo · select — estilos base compartidos en atoms/input/input.css (.input, .select, .textarea) */
+
+.atom-select {
+  cursor: pointer;
+}

@@ -1,10 +1,11 @@
-// Herramienta de desarrollo: escribe las páginas internas (marco común PARKO) en frontend/. Cada spec
-// agrega su archivo paginas-NNN.js. Las páginas generadas son HTML estático que se versiona.
+// Herramienta de desarrollo: escribe las páginas internas (marco común PARKO) en frontend/src/pages/. Cada spec
+// agrega su archivo paginas-NNN.js. Corre en Node mientras se desarrolla: el resultado son archivos .html estáticos que
+// se versionan; el navegador nunca construye HTML (rúbrica del frontend: «archivos .html estáticos»).
 // Uso (desde la raíz del repo): node herramientas/armar-paginas.js "$(pwd)/frontend"
 const fs = require('node:fs');
 const path = require('node:path');
 
-const destino = process.argv[2];
+const destino = require('node:path').join(process.argv[2], 'src', 'pages');
 const icono = (id) =>
   `<svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#${id}"></use></svg>`;
 
@@ -57,9 +58,9 @@ function pagina({ archivo, titulo, vista, activo, contenido, extra = '' }) {
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="/css/estilos.css" />
-    <script type="module" src="/js/views/${vista}"></script>
-    <script type="module" src="/js/views/campanas.view.js"></script>
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <script type="module" src="/src/pages/${vista}"></script>
+    <script type="module" src="/src/pages/comun/campanas.js"></script>
   </head>
   <body>
     <div class="template-app-layout hidden" id="app">
@@ -248,7 +249,7 @@ ${columnas.map((c) => `                    <th scope="col"${c.derecha ? ' class=
 pagina({
   archivo: 'roles.html',
   titulo: 'Roles',
-  vista: 'roles.view.js',
+  vista: 'roles.js',
   activo: 'roles',
   contenido: `        <div class="molecule-page-head">
           <div>
@@ -367,7 +368,7 @@ ${tablaVacia(
 pagina({
   archivo: 'rol-detalle.html',
   titulo: 'Detalle del rol',
-  vista: 'rol-detalle.view.js',
+  vista: 'rol-detalle.js',
   activo: 'roles',
   contenido: `        <div class="molecule-page-head">
           <div>
@@ -442,7 +443,7 @@ ${tablaVacia(
 pagina({
   archivo: 'permisos.html',
   titulo: 'Permisos',
-  vista: 'permisos.view.js',
+  vista: 'permisos.js',
   activo: 'permisos',
   contenido: `        <div class="molecule-page-head">
           <div>
@@ -455,7 +456,7 @@ pagina({
           <div class="molecule-panel-head"><h2 id="catalogo-titulo">Catálogo por módulo</h2></div>
           <div class="molecule-panel-body">
             <p class="molecule-field-hint" id="catalogo-cargando" aria-live="polite">Cargando…</p>
-            <div class="organism-permission-picker-grid" id="catalogo"></div>
+            <div class="organism-permission-picker-grid organism-permission-picker-grid--catalogo" id="catalogo"></div>
           </div>
         </section>
 

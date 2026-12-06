@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARKO · Vitrina de componentes</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <link rel="stylesheet" href="/assets/css/vitrina.css" />
+  </head>
+  <body class="vitrina">
+    <header class="vitrina-cabecera">
+      <p class="atom-label-caps">PARKO · Atomic Design</p>
+      <h1>Vitrina de componentes</h1>
+      <p>Cada componente vive en <code>src/&lt;nivel&gt;/&lt;nombre&gt;/</code> con su HTML (esta vitrina, con un ejemplo real de
+        las páginas), su CSS y, si tiene comportamiento, su JS. Los niveles solo usan niveles inferiores; las páginas
+        (<code>src/pages/</code>) componen una plantilla con organismos y son las únicas que llaman a los servicios.</p>
+    </header>
+    <div class="template-app-layout-stack">
+      <section class="molecule-panel" aria-labelledby="titulo-atoms">
+        <div class="molecule-panel-head"><h2 id="titulo-atoms">Átomos · src/atoms/ (15)</h2></div>
+        <div class="molecule-panel-body">
+          <table class="organism-log-table">
+            <thead><tr><th scope="col">Componente</th><th scope="col">Archivos</th><th scope="col" class="organism-log-table-right">Páginas que lo usan</th></tr></thead>
+            <tbody>
+          <tr>
+            <td><a href="/src/atoms/avatar/avatar.html"><strong>avatar</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">35</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/brand-mark/brand-mark.html"><strong>brand-mark</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">43</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/button/button.html"><strong>button</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">43</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/hazard-strip/hazard-strip.html"><strong>hazard-strip</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">43</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/icon/icon.html"><strong>icon</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">43</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/icon-button/icon-button.html"><strong>icon-button</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">35</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/input/input.html"><strong>input</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">29</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/label-caps/label-caps.html"><strong>label-caps</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">13</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/link/link.html"><strong>link</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">6</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/meter/meter.html"><strong>meter</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">6</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/plate/plate.html"><strong>plate</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">19</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/select/select.html"><strong>select</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">26</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/spinner/spinner.html"><strong>spinner</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">24</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/status-chip/status-chip.html"><strong>status-chip</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">29</td>
+          </tr>
+          <tr>
+            <td><a href="/src/atoms/textarea/textarea.html"><strong>textarea</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">9</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="molecule-panel" aria-labelledby="titulo-molecules">
+        <div class="molecule-panel-head"><h2 id="titulo-molecules">Moléculas · src/molecules/ (26)</h2></div>
+        <div class="molecule-panel-body">
+          <table class="organism-log-table">
+            <thead><tr><th scope="col">Componente</th><th scope="col">Archivos</th><th scope="col" class="organism-log-table-right">Páginas que lo usan</th></tr></thead>
+            <tbody>
+          <tr>
+            <td><a href="/src/molecules/alert/alert.html"><strong>alert</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">30</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/brand/brand.html"><strong>brand</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">43</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/charge/charge.html"><strong>charge</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">3</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/check/check.html"><strong>check</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">9</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/contrasena/contrasena.html"><strong>contrasena</strong></a></td>
+            <td class="mono">js · html</td>
+            <td class="organism-log-table-right mono">3</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/data-list/data-list.html"><strong>data-list</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">11</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/digit-picker/digit-picker.html"><strong>digit-picker</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">1</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/empty-state/empty-state.html"><strong>empty-state</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">38</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/evidence-image/evidence-image.html"><strong>evidence-image</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">2</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/field/field.html"><strong>field</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">36</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/kpi/kpi.html"><strong>kpi</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">7</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/level-tabs/level-tabs.html"><strong>level-tabs</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">2</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/map-legend/map-legend.html"><strong>map-legend</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">1</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/page-head/page-head.html"><strong>page-head</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">35</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/pagination/pagination.html"><strong>pagination</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">25</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/panel/panel.html"><strong>panel</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">38</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/photo-input/photo-input.html"><strong>photo-input</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">3</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/pico-placa/pico-placa.html"><strong>pico-placa</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">5</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/precio/precio.html"><strong>precio</strong></a></td>
+            <td class="mono">js · html</td>
+            <td class="organism-log-table-right mono">5</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/search-box/search-box.html"><strong>search-box</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">10</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/shift/shift.html"><strong>shift</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">35</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/space/space.html"><strong>space</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">2</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/tiles/tiles.html"><strong>tiles</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">4</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/toast/toast.html"><strong>toast</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">35</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/user-menu/user-menu.html"><strong>user-menu</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">35</td>
+          </tr>
+          <tr>
+            <td><a href="/src/molecules/vigencia/vigencia.html"><strong>vigencia</strong></a></td>
+            <td class="mono">js · html</td>
+            <td class="organism-log-table-right mono">2</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="molecule-panel" aria-labelledby="titulo-organisms">
+        <div class="molecule-panel-head"><h2 id="titulo-organisms">Organismos · src/organisms/ (20)</h2></div>
+        <div class="molecule-panel-body">
+          <table class="organism-log-table">
+            <thead><tr><th scope="col">Componente</th><th scope="col">Archivos</th><th scope="col" class="organism-log-table-right">Páginas que lo usan</th></tr></thead>
+            <tbody>
+          <tr>
+            <td><a href="/src/organisms/availability/availability.html"><strong>availability</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">4</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/comprobante/comprobante.html"><strong>comprobante</strong></a></td>
+            <td class="mono">js · html</td>
+            <td class="organism-log-table-right mono">1</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/data-table/data-table.html"><strong>data-table</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">27</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/footer/footer.html"><strong>footer</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">39</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/form/form.html"><strong>form</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">23</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/formulario-pago/formulario-pago.html"><strong>formulario-pago</strong></a></td>
+            <td class="mono">js · html</td>
+            <td class="organism-log-table-right mono">2</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/formulario-vehiculo/formulario-vehiculo.html"><strong>formulario-vehiculo</strong></a></td>
+            <td class="mono">js · html</td>
+            <td class="organism-log-table-right mono">3</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/header/header.html"><strong>header</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">39</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/heatmap/heatmap.html"><strong>heatmap</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">1</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/kpis/kpis.html"><strong>kpis</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">6</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/modal/modal.html"><strong>modal</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">35</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/navbar/navbar.html"><strong>navbar</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">35</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/notification-bell/notification-bell.html"><strong>notification-bell</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">35</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/parking-map/parking-map.html"><strong>parking-map</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">2</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/permission-picker/permission-picker.html"><strong>permission-picker</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">3</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/pricing-table/pricing-table.html"><strong>pricing-table</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">2</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/space-detail/space-detail.html"><strong>space-detail</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">1</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/tabla-reporte/tabla-reporte.html"><strong>tabla-reporte</strong></a></td>
+            <td class="mono">js · html</td>
+            <td class="organism-log-table-right mono">1</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/ticket/ticket.html"><strong>ticket</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">3</td>
+          </tr>
+          <tr>
+            <td><a href="/src/organisms/week-table/week-table.html"><strong>week-table</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">1</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="molecule-panel" aria-labelledby="titulo-templates">
+        <div class="molecule-panel-head"><h2 id="titulo-templates">Plantillas · src/templates/ (4)</h2></div>
+        <div class="molecule-panel-body">
+          <table class="organism-log-table">
+            <thead><tr><th scope="col">Componente</th><th scope="col">Archivos</th><th scope="col" class="organism-log-table-right">Páginas que lo usan</th></tr></thead>
+            <tbody>
+          <tr>
+            <td><a href="/src/templates/app-layout/app-layout.html"><strong>app-layout</strong></a></td>
+            <td class="mono">css · js · html</td>
+            <td class="organism-log-table-right mono">39</td>
+          </tr>
+          <tr>
+            <td><a href="/src/templates/auth-layout/auth-layout.html"><strong>auth-layout</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">4</td>
+          </tr>
+          <tr>
+            <td><a href="/src/templates/public-layout/public-layout.html"><strong>public-layout</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">4</td>
+          </tr>
+          <tr>
+            <td><a href="/src/templates/ticket-sheet/ticket-sheet.html"><strong>ticket-sheet</strong></a></td>
+            <td class="mono">css · html</td>
+            <td class="organism-log-table-right mono">2</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+/* Organismo · parking-map — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Organismo · parking-map (maqueta, sección 5: .level, .level-title, .lot, .row, .lane) */
+
+.organism-parking-map-level {
+  padding: 18px;
+}
+
+.organism-parking-map-level-title {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.organism-parking-map-level-title span {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.organism-parking-map-lot {
+  padding: 14px;
+  background: var(--asphalt-2);
+}
+
+.organism-parking-map-lot + .organism-parking-map-level-title {
+  margin-top: 22px;
+}
+
+.organism-parking-map-row {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 12), minmax(0, 1fr));
+}
+
+.organism-parking-map-lane {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  margin: 6px 0;
+  padding: 0 12px;
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.organism-parking-map-lane::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--yellow) 0 22px, transparent 22px 40px);
+  transform: translateY(-50%);
+  opacity: 0.6;
+}
+
+.organism-parking-map-lane span {
+  position: relative;
+  padding: 0 8px;
+  background: var(--asphalt-2);
+}
+
+/* Responsive (maqueta, sección 10): en móvil el lote hace scroll horizontal */
+
+@media (max-width: 760px) {
+  .organism-parking-map-lot {
+    overflow-x: auto;
+  }
+
+  .organism-parking-map-row {
+    min-width: 640px;
+  }
+
+  .organism-parking-map-lane {
+    min-width: 640px;
+  }
+}
+
+/* Complementos usados por las páginas */
+/* Título del nivel: el nombre conserva la letra del título; el conteo va en mono */
+
+.organism-parking-map-level-title .organism-parking-map-level-name {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.organism-parking-map-row:empty {
+  display: none;
+}

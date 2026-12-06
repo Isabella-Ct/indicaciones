@@ -24,7 +24,7 @@ module.exports = ({ pagina, tablaVacia, icono }) => {
   pagina({
     archivo: 'incidencias.html',
     titulo: 'Incidencias',
-    vista: 'incidencias.view.js',
+    vista: 'incidencias.js',
     activo: 'incidencias',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -159,7 +159,7 @@ ${tablaVacia(
   pagina({
     archivo: 'incidencia.html',
     titulo: 'Detalle de la incidencia',
-    vista: 'incidencia.view.js',
+    vista: 'incidencia.js',
     activo: 'incidencias',
     contenido: `        <div class="molecule-page-head">
           <div>

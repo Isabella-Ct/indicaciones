@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARKO · Vitrina · Organismo availability</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <link rel="stylesheet" href="/assets/css/vitrina.css" />
+  </head>
+  <!-- Vitrina del componente: su marcado aislado, sin datos de la API ni JavaScript de página. -->
+  <body class="vitrina">
+    <header class="vitrina-cabecera">
+      <p class="atom-label-caps">Organismo · <code>.organism-availability</code></p>
+      <h1>availability</h1>
+      <p>Organismo · availability — cupos en vivo (portada pública, disponibilidad y mapa): encabezado con la hora de la última consulta y las tarjetas kpi de carros y motos. Lo importa ../index.css.</p>
+      <p class="vitrina-datos">Archivos: <code>availability.css</code> · Ejemplo tomado de <code>index.html</code></p>
+      <p class="vitrina-datos">Usado en: <a href="/celdas.html">celdas</a>, <a href="/disponibilidad.html">disponibilidad</a>, <a href="/index.html">index</a>, <a href="/movimientos.html">movimientos</a></p>
+      <p class="vitrina-datos"><a href="/src/vitrina.html">← Volver a la vitrina</a></p>
+    </header>
+    <div class="vitrina-muestra">
+<section class="molecule-panel organism-availability" aria-labelledby="disponibilidad-titulo">
+            <div class="molecule-panel-head organism-availability-head">
+              <h2 id="disponibilidad-titulo">Disponibilidad en tiempo real</h2>
+              <p class="organism-availability-time" id="disponibilidad-hora" aria-live="polite">Consultando…</p>
+            </div>
+            <div class="molecule-panel-body">
+              <div class="molecule-alert molecule-alert--error hidden" id="disponibilidad-error" aria-live="assertive">
+                <svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-alert"></use></svg>
+                <p></p>
+              </div>
+              <div class="template-app-layout-stack" id="disponibilidad-sedes"></div>
+            </div>
+          </section>
+    </div>
+  </body>
+</html>
