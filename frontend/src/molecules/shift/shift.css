@@ -1,0 +1,30 @@
+/* Molécula · shift — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Molécula · shift (maqueta: .shift) */
+
+.molecule-shift {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-on-dark-2);
+}
+
+.molecule-shift strong {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--yellow);
+}
+
+@media (max-width: 760px) {
+  .molecule-shift {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-left: 0;
+  }
+
+  .molecule-shift strong {
+    font-size: 1.0625rem;
+  }
+}

@@ -1,0 +1,60 @@
+/* Plantilla · auth-layout — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Plantilla · auth-layout (nuevo): panel centrado sobre el concreto. */
+
+.template-auth-layout {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.template-auth-layout-panel {
+  width: min(460px, 100%);
+}
+
+.template-auth-layout-head {
+  padding: 14px 18px;
+}
+
+.template-auth-layout-body {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+}
+
+.template-auth-layout-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.template-auth-layout-subtitle {
+  margin-top: -10px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.template-auth-layout-foot {
+  width: min(460px, 100%);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.organism-login-form {
+  display: grid;
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .template-auth-layout-body {
+    padding: 18px 16px;
+  }
+}

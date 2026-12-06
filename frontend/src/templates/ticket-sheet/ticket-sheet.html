@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARKO · Vitrina · Plantilla ticket-sheet</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <link rel="stylesheet" href="/assets/css/vitrina.css" />
+  </head>
+  <!-- Vitrina del componente: su marcado aislado, sin datos de la API ni JavaScript de página. -->
+  <body class="vitrina">
+    <header class="vitrina-cabecera">
+      <p class="atom-label-caps">Plantilla · <code>.template-ticket-sheet</code></p>
+      <h1>ticket-sheet</h1>
+      <p>Plantilla · hoja del ticket (spec 007, RF-MOV-07): en pantalla, centrada; al imprimir, una página de 80 mm solo con el ticket (página con nombre, para no afectar la impresión de otras pantallas).</p>
+      <p class="vitrina-datos">Archivos: <code>ticket-sheet.css</code></p>
+      <p class="vitrina-datos">Usado en: <a href="/factura.html">factura</a>, <a href="/ticket.html">ticket</a></p>
+      <p class="vitrina-datos"><a href="/src/vitrina.html">← Volver a la vitrina</a></p>
+    </header>
+    <div class="vitrina-muestra vitrina-muestra--plantilla">
+
+    <div class="template-app-layout" id="app">
+      <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+      <!-- organism-header -->
+      <header class="organism-header">
+        <div class="organism-header-inner">
+          <a class="molecule-brand molecule-brand--link" href="/">
+            <span class="atom-brand-mark" aria-hidden="true">P</span>
+            <div>PARKO<small>Parking Lot ABC</small></div>
+          </a>
+          <div class="molecule-shift">
+            <div>Fecha<strong id="marco-fecha">—</strong></div>
+            <div>Hora<strong id="marco-hora">—</strong></div>
+          </div>
+          <!-- organism-notification-bell (spec 014): alertas del Administrador y notificaciones de cada usuario -->
+          <div class="organism-notification-bell" id="campana-alertas">
+            <button class="organism-notification-bell-button" id="campana-alertas-boton" type="button" aria-expanded="false" aria-controls="campana-alertas-panel" aria-label="Alertas">
+              <svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-alert"></use></svg>
+              <span class="organism-notification-bell-count hidden js-contador" aria-hidden="true"></span>
+            </button>
+            <div class="organism-notification-bell-panel" id="campana-alertas-panel" role="region" aria-label="Alertas">
+              <div class="organism-notification-bell-head"><span>Alertas</span></div>
+              <ul class="organism-notification-bell-list js-lista"></ul>
+              <p class="organism-notification-bell-empty hidden js-vacio">Nada por leer.</p>
+              <a class="organism-notification-bell-all" href="/alertas.html">Ver todas</a>
+            </div>
+          </div>
+          <div class="organism-notification-bell" id="campana-notificaciones">
+            <button class="organism-notification-bell-button" id="campana-notificaciones-boton" type="button" aria-expanded="false" aria-controls="campana-notificaciones-panel" aria-label="Notificaciones">
+              <svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-bell"></use></svg>
+              <span class="organism-notification-bell-count hidden js-contador" aria-hidden="true"></span>
+            </button>
+            <div class="organism-notification-bell-panel" id="campana-notificaciones-panel" role="region" aria-label="Notificaciones">
+              <div class="organism-notification-bell-head"><span>Notificaciones</span></div>
+              <ul class="organism-notification-bell-list js-lista"></ul>
+              <p class="organism-notification-bell-empty hidden js-vacio">Nada por leer.</p>
+              <a class="organism-notification-bell-all" href="/notificaciones.html">Ver todas</a>
+            </div>
+          </div>
+          <div class="molecule-user-menu" id="menu-usuario">
+            <button
+              class="molecule-user-menu-button"
+              id="menu-usuario-boton"
+              type="button"
+              aria-expanded="false"
+              aria-controls="menu-usuario-lista"
+              aria-haspopup="true"
+            >
+              <span class="atom-avatar" aria-hidden="true"><span id="menu-usuario-iniciales"></span></span>
+              <span class="molecule-user-menu-name"
+                ><span id="menu-usuario-nombre"></span><small id="menu-usuario-rol"></small
+              ></span>
+              <svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-chevron-down"></use></svg>
+            </button>
+            <ul class="molecule-user-menu-list" id="menu-usuario-lista">
+              <li>
+                <a class="molecule-user-menu-item" href="/mi-perfil.html"><svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-user"></use></svg>Mi perfil</a>
+              </li>
+              <li>
+                <a class="molecule-user-menu-item" href="/cambiar-contrasena.html"><svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-key"></use></svg>Cambiar contraseña</a>
+              </li>
+              <li>
+                <button class="molecule-user-menu-item" id="menu-usuario-salir" type="button">
+                  <svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-logout"></use></svg>Cerrar sesión
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- organism-navbar (navbar.js oculta los ítems sin permiso) -->
+      <nav class="organism-navbar" id="navbar" aria-label="Principal">
+        <div class="organism-navbar-inner">
+          <div class="organism-navbar-bar">
+            <span class="organism-navbar-current">Ticket</span>
+            <button
+              class="atom-icon-button"
+              id="navbar-alternar"
+              type="button"
+              aria-label="Abrir menú de navegación"
+              title="Menú"
+              aria-expanded="false"
+              aria-controls="navbar-lista"
+            >
+              <svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-menu"></use></svg>
+            </button>
+          </div>
+          <ul class="organism-navbar-list" id="navbar-lista">
+            <li >
+              <a class="organism-navbar-item" data-id="tablero" href="/tablero.html">Tablero</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item is-active" data-id="movimientos" href="/movimientos.html" aria-current="page">Movimientos</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="facturas" href="/facturas.html">Facturación</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="caja" href="/caja.html">Caja</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="celdas" href="/celdas.html">Celdas</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="disponibilidad" href="/disponibilidad.html">Disponibilidad</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="vehiculos" href="/vehiculos.html">Vehículos</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="mis-vehiculos" href="/mis-vehiculos.html">Mis vehículos</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="mis-facturas" href="/mis-facturas.html">Mis facturas</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="membresias" href="/membresias.html">Membresías</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="mi-membresia" href="/mi-membresia.html">Mi membresía</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="reservas" href="/reservas.html">Reservas</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="mis-reservas" href="/mis-reservas.html">Mis reservas</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="incidencias" href="/incidencias.html">Incidencias</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="usuarios" href="/usuarios.html">Usuarios</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="parqueaderos" href="/parqueaderos.html">Parqueaderos</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="pico-placa" href="/pico-placa.html">Pico y placa</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="festivos" href="/festivos.html">Festivos</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="tarifas" href="/tarifas.html">Tarifas</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="planes" href="/planes.html">Planes</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="descuentos" href="/descuentos.html">Descuentos</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="roles" href="/roles.html">Roles</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="permisos" href="/permisos.html">Permisos</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="reportes" href="/reportes.html">Reportes</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="alertas" href="/alertas.html">Alertas</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="notificaciones" href="/notificaciones.html">Notificaciones</a>
+            </li>
+            <li >
+              <a class="organism-navbar-item" data-id="mi-perfil" href="/mi-perfil.html">Mi perfil</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="atom-hazard-strip" aria-hidden="true"></div>
+
+      <div class="template-app-layout-page" id="sin-permiso">
+        <div class="molecule-empty-state">
+          <strong>No tiene permiso para ver esta pantalla</strong>
+          <p>Use el menú para ir a las secciones de su perfil.</p>
+        </div>
+      </div>
+
+      <main class="template-app-layout-page" id="contenido" tabindex="-1">
+        <div class="molecule-page-head">
+          <div>
+            <h1>Título de la página</h1>
+            <p>// Ruta › descripción de la pantalla</p>
+          </div>
+        </div>
+        <section class="molecule-panel">
+          <div class="molecule-panel-head"><h2>Organismo</h2></div>
+          <div class="molecule-panel-body">
+            <p class="vitrina-hueco">Aquí la página pone sus organismos: tabla de datos, formulario, mapa de celdas…</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- organism-footer -->
+      <footer class="organism-footer">
+        <div class="organism-footer-inner">
+          <p class="organism-footer-brand">PARKO</p>
+          <p>© <span id="pie-anio"></span> PARKO · Sistema de Gestión de Parqueadero · Parking Lot ABC</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Elemento de las campanas del encabezado (spec 014; lo copia organismos/campana.js) -->
+    
+
+    <!-- Diálogo de confirmación (constitución §V: 
+
+    <div class="molecule-toast-region" id="avisos" aria-live="polite"></div>
+
+    
+  
+    </div>
+  </body>
+</html>

@@ -12,7 +12,7 @@ module.exports = ({ pagina, icono }) => {
   pagina({
     archivo: 'pico-placa.html',
     titulo: 'Pico y placa',
-    vista: 'pico-placa.view.js',
+    vista: 'pico-placa.js',
     activo: 'pico-placa',
     contenido: `        <div class="molecule-page-head">
           <div>

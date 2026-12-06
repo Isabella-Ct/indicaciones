@@ -1,0 +1,29 @@
+/* Molécula · brand — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Molécula · brand (maqueta: .brand, .brand small) */
+
+.molecule-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.molecule-brand small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink-on-dark);
+}
+
+/* Agregado: la marca como enlace al inicio */
+
+.molecule-brand--link {
+  color: inherit;
+  text-decoration: none;
+}

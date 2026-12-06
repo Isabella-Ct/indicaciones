@@ -22,7 +22,7 @@ module.exports = ({ pagina, icono }) => {
   pagina({
     archivo: 'reportes.html',
     titulo: 'Reportes',
-    vista: 'reportes.view.js',
+    vista: 'reportes.js',
     activo: 'reportes',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -112,7 +112,7 @@ module.exports = ({ pagina, icono }) => {
   pagina({
     archivo: 'tablero.html',
     titulo: 'Tablero',
-    vista: 'tablero.view.js',
+    vista: 'tablero.js',
     activo: 'tablero',
     contenido: `        <div class="molecule-page-head">
           <div>

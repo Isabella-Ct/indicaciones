@@ -1,0 +1,43 @@
+/* Molécula · panel — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Molécula · panel (maqueta: .panel, .panel-head, .panel-body) */
+
+.molecule-panel {
+  background: var(--panel);
+  border: 2px solid var(--asphalt);
+}
+
+.molecule-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--asphalt);
+  color: var(--line);
+}
+
+.molecule-panel-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.molecule-panel-body {
+  padding: 18px;
+}
+
+/* Agregados */
+
+.molecule-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.molecule-panel-body--flush {
+  padding: 0;
+}

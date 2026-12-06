@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARKO · Vitrina · Molécula photo-input</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <link rel="stylesheet" href="/assets/css/vitrina.css" />
+  </head>
+  <!-- Vitrina del componente: su marcado aislado, sin datos de la API ni JavaScript de página. -->
+  <body class="vitrina">
+    <header class="vitrina-cabecera">
+      <p class="atom-label-caps">Molécula · <code>.molecule-photo-input</code></p>
+      <h1>photo-input</h1>
+      <p>Molécula · molecule-photo-input: elegir, previsualizar y quitar la foto (RNF-PRI-03). Valida en el navegador JPG/PNG ≤ 2 MB (el servidor vuelve a validar la firma del archivo). Marcado esperado dentro de la raíz: input[type=file], .molecule-photo-input-preview con &lt;img&gt; y .js-iniciales, y la casilla opcional .js-quitar dentro de .js-quitar-etiqueta.</p>
+      <p class="vitrina-datos">Archivos: <code>photo-input.css</code> · <code>photo-input.js</code> · Ejemplo tomado de <code>incidencias.html</code></p>
+      <p class="vitrina-datos">Usado en: <a href="/incidencias.html">incidencias</a>, <a href="/mi-perfil.html">mi-perfil</a>, <a href="/usuarios.html">usuarios</a></p>
+      <p class="vitrina-datos"><a href="/src/vitrina.html">← Volver a la vitrina</a></p>
+    </header>
+    <div class="vitrina-muestra">
+<div class="molecule-field molecule-field--full molecule-photo-input" id="incidencia-evidencia-campo">
+            <span class="molecule-field-label">Evidencia (opcional)</span>
+            <div class="molecule-photo-input-row">
+              <div class="molecule-photo-input-preview" aria-hidden="true">
+                <img class="hidden" alt="" />
+                <span class="js-vacio">—</span>
+              </div>
+              <div class="molecule-photo-input-actions">
+                <input class="visually-hidden" id="incidencia-evidencia" type="file" accept="image/jpeg,image/png" aria-describedby="incidencia-evidencia-hint incidencia-evidencia-error" />
+                <label class="atom-button atom-button--ghost atom-button--sm" for="incidencia-evidencia">Elegir foto</label>
+                <p class="molecule-field-hint" id="incidencia-evidencia-hint">JPG o PNG, máximo 5 MB.</p>
+              </div>
+            </div>
+            <p class="molecule-field-error" id="incidencia-evidencia-error" aria-live="polite"></p>
+          </div>
+    </div>
+  </body>
+</html>

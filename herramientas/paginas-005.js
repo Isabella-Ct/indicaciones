@@ -35,7 +35,7 @@ module.exports = ({ pagina, tablaVacia, icono }) => {
   pagina({
     archivo: 'vehiculos.html',
     titulo: 'Vehículos',
-    vista: 'vehiculos.view.js',
+    vista: 'vehiculos.js',
     activo: 'vehiculos',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -127,7 +127,7 @@ ${tablaVacia(
   pagina({
     archivo: 'vehiculo-detalle.html',
     titulo: 'Detalle del vehículo',
-    vista: 'vehiculo-detalle.view.js',
+    vista: 'vehiculo-detalle.js',
     activo: 'vehiculos',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -259,7 +259,7 @@ ${dialogo({
   pagina({
     archivo: 'mis-vehiculos.html',
     titulo: 'Mis vehículos',
-    vista: 'mis-vehiculos.view.js',
+    vista: 'mis-vehiculos.js',
     activo: 'mis-vehiculos',
     contenido: `        <div class="molecule-page-head">
           <div>

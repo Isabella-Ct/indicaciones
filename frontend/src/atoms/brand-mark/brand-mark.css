@@ -1,0 +1,13 @@
+/* Átomo · brand-mark — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Átomo · brand-mark (maqueta: .brand-mark) */
+
+.atom-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--yellow);
+  color: var(--asphalt);
+  font-size: 1.75rem;
+}

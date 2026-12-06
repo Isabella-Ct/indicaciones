@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARKO · Vitrina · Molécula tiles</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <link rel="stylesheet" href="/assets/css/vitrina.css" />
+  </head>
+  <!-- Vitrina del componente: su marcado aislado, sin datos de la API ni JavaScript de página. -->
+  <body class="vitrina">
+    <header class="vitrina-cabecera">
+      <p class="atom-label-caps">Molécula · <code>.molecule-tiles</code></p>
+      <h1>tiles</h1>
+      <p>Molécula · molecule-tiles: mosaicos Carro / Moto hechos con radios nativos dentro de un fieldset (el navegador ya da el grupo y las flechas del teclado). Aquí solo se lee, se pone el valor y se avisa el cambio; la página decide qué hacer (p. ej. cambiar la pista del formato de la placa).</p>
+      <p class="vitrina-datos">Archivos: <code>tiles.css</code> · <code>tiles.js</code> · Ejemplo tomado de <code>movimientos.html</code></p>
+      <p class="vitrina-datos">Usado en: <a href="/movimientos.html">movimientos</a>, <a href="/usuario-detalle.html">usuario-detalle</a>, <a href="/vehiculo-detalle.html">vehiculo-detalle</a>, <a href="/vehiculos.html">vehiculos</a></p>
+      <p class="vitrina-datos"><a href="/src/vitrina.html">← Volver a la vitrina</a></p>
+    </header>
+    <div class="vitrina-muestra">
+<div class="molecule-tiles molecule-tiles--2">
+                    <label class="molecule-tile"><input type="radio" name="entrada-tipo" id="entrada-tipo-carro" value="carro" checked aria-describedby="entrada-tipo-carro-error" /><span><svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-car"></use></svg>Carro</span></label>
+                    <label class="molecule-tile"><input type="radio" name="entrada-tipo" value="moto" /><span><svg class="atom-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#i-moto"></use></svg>Moto</span></label>
+                  </div>
+    </div>
+  </body>
+</html>

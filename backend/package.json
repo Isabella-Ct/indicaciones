@@ -10,7 +10,7 @@
     "test": "jest --runInBand",
     "test:cobertura": "jest --runInBand --coverage",
     "test:api": "newman run docs/postman/parqueadero.postman_collection.json -e docs/postman/local.postman_environment.json",
-    "lint": "cd .. && eslint --config backend/eslint.config.js backend frontend/js",
+    "lint": "cd .. && eslint --config backend/eslint.config.js backend frontend/src",
     "format": "cd .. && prettier --write backend frontend",
     "db:reset": "node database/reset.js",
     "db:seed:generar": "node database/generar-seed.js",

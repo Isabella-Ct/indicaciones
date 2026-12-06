@@ -63,4 +63,4 @@ El **Parqueadero ABC** (Carrera 43 # 47-53, Medellín; carros y motos; 24 horas)
 
 ## Documentación de entrega
 
-`README.md` (instalación) · `docs/manual-usuario.md` · `docs/api.md` · `docs/modelo-datos.md` · `docs/trazabilidad.md` · `docs/verificacion-manual.md` · `docs/capturas/`
+`README.md` (instalación) · `docs/manual-usuario.md` · `docs/api.md` · `docs/modelo-datos.md` · `docs/trazabilidad.md` · `frontend/docs/pruebas-ui.md` · `frontend/docs/pruebas-ui/capturas/`

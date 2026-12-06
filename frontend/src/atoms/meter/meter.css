@@ -1,0 +1,29 @@
+/* Átomo · meter — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Átomo · meter (maqueta: .meter, .meter--orange) */
+
+.atom-meter {
+  --fill: var(--asphalt);
+  height: 12px;
+  margin-top: 10px;
+  background: var(--track);
+}
+
+.atom-meter > span {
+  display: block;
+  width: calc(var(--v) * 1%);
+  max-width: 100%;
+  height: 100%;
+  background: var(--fill);
+}
+
+.atom-meter--orange {
+  --fill: var(--orange);
+}
+
+/* Complementos usados por las páginas */
+/* La barra del medidor lee --v; sin valor queda en 0 */
+
+.atom-meter > span {
+  width: calc(var(--v, 0) * 1%);
+}

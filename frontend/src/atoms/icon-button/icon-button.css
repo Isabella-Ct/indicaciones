@@ -1,0 +1,18 @@
+/* Átomo · icon-button — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Átomo · icon-button (maqueta: .icon-button) */
+
+.atom-icon-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: var(--asphalt-2);
+  color: var(--line);
+  flex: none;
+}
+
+.atom-icon-button:hover {
+  background: var(--orange);
+}

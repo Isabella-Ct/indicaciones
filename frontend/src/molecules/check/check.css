@@ -1,0 +1,16 @@
+/* Molécula · check — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Molécula · check (maqueta: .check) */
+
+.molecule-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.molecule-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--asphalt);
+}

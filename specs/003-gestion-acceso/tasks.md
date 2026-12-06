@@ -85,7 +85,7 @@ description: "Lista de tareas de 003-gestion-acceso"
 
 - [X] T022 Carpeta Postman `backend/docs/postman/casos/003-gestion-acceso.js`; el caso de error de `000-fundacion.js` pasa a un documento aleatorio (evita bloquear al administrador tras 5 corridas); `npm run test:api` en verde dos veces seguidas
 - [X] T023 [P] `README.md`: endpoints de acceso, `URL_PUBLICA`, bloqueo y recuperación
-- [ ] T024 Cobertura de `auth.service.js` ≥ 80 %, `npm run lint`, `node --check`, verificación de imports e ids, revisión de que no queden textos en inglés y prueba manual en escritorio y a 375 px — **Hecho:** cobertura de auth.service 98,8 %, lint, `node --check`, imports e ids verificados y revisión de textos en inglés. **Pendiente:** prueba manual en navegador (escritorio y 375 px).
+- [X] T024 Cobertura de `auth.service.js` ≥ 80 %, `npm run lint`, `node --check`, verificación de imports e ids, revisión de que no queden textos en inglés y prueba manual en escritorio y a 375 px — **Hecho:** cobertura de auth.service 98,8 %, lint, `node --check`, imports e ids verificados y revisión de textos en inglés. **Hecho (2026-12-05):** prueba en navegador (Microsoft Edge) en escritorio y a 375 px, con casos de éxito y de error, hecha con el recorrido `herramientas/recorrido-ui.js`; resultados y capturas en [frontend/docs/pruebas-ui.md](../../frontend/docs/pruebas-ui.md).
 - [X] T025 Verificar que cada escenario HU-12..HU-16 tenga su prueba y su caso Postman, y marcar `[X]`
 
 ## Dependencias y orden de ejecución

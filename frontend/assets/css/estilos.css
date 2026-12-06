@@ -1,0 +1,12 @@
+/* ==========================================================================
+   Hoja principal de todas las páginas · sistema de diseño PARKO
+   (docs/diseno-parko/; clases con prefijo de nivel atom-, molecule-, organism-, template-).
+   Orden: tokens → base → átomos → moléculas → organismos → plantillas. Cada nivel importa el CSS de sus
+   componentes (src/<nivel>/<componente>/<componente>.css).
+   ========================================================================== */
+@import url('./tokens.css');
+@import url('./base.css');
+@import url('../../src/atoms/index.css');
+@import url('../../src/molecules/index.css');
+@import url('../../src/organisms/index.css');
+@import url('../../src/templates/index.css');

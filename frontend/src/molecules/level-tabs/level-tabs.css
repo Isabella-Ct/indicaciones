@@ -1,0 +1,47 @@
+/* Molécula · level-tabs — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Molécula · level-tabs (maqueta, sección 5: .level-tabs, .level-tab, .is-active) */
+
+.molecule-level-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.molecule-level-tab {
+  padding: 8px 16px;
+  border: 0;
+  background: var(--asphalt-3);
+  color: var(--line);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.molecule-level-tab.is-active {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* Variante vertical (menú lateral de reportes): mismas pestañas apiladas */
+
+/* En móvil las pestañas pasan a otra línea en vez de desbordar la página */
+
+@media (max-width: 760px) {
+  .molecule-level-tabs {
+    flex-wrap: wrap;
+  }
+}
+
+.molecule-level-tabs--vertical {
+  flex-direction: column;
+  padding: 2px;
+  background: var(--asphalt-2);
+}
+
+.molecule-level-tabs--vertical .molecule-level-tab {
+  display: block;
+  width: 100%;
+  text-align: left;
+}

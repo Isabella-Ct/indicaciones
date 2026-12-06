@@ -1,0 +1,60 @@
+/* Vitrina de componentes (src/vitrina.html y src/<nivel>/<nombre>/<nombre>.html): marco neutro para revisar cada
+   componente aislado. Solo usa tokens del sistema PARKO. */
+.vitrina {
+  padding: 24px;
+}
+
+.vitrina-cabecera {
+  display: grid;
+  gap: 8px;
+  max-width: 960px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 4px solid var(--asphalt);
+}
+
+.vitrina-cabecera h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  text-transform: uppercase;
+}
+
+.vitrina-datos {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.vitrina-muestra {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 24px;
+  border: 2px dashed var(--line);
+  background: var(--panel);
+  overflow-x: auto;
+}
+
+.vitrina-muestra > * {
+  max-width: 100%;
+}
+
+/* Las plantillas se muestran a todo el ancho, como una página sin datos. */
+.vitrina-muestra--plantilla {
+  display: block;
+  padding: 0;
+  background: var(--concrete);
+}
+
+.vitrina-hueco {
+  padding: 24px;
+  border: 2px dashed var(--line);
+  font-family: var(--font-mono);
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .vitrina {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,121 @@
+/* Organismo · modal — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Organismo · modal (maqueta: .modal-overlay, .modal, .modal-head, .modal-body, .modal-foot) */
+
+.organism-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--overlay);
+}
+
+.organism-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(940px, 100%);
+  max-height: calc(100vh - 48px);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.organism-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  background: var(--asphalt);
+  color: var(--line);
+}
+
+.organism-modal-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.organism-modal-head p {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-on-dark);
+}
+
+.organism-modal-head .atom-icon-button {
+  margin-left: auto;
+}
+
+/* En la maqueta el cuerpo es una rejilla formulario + ticket (270 px).
+   El modal genérico usa una sola columna; .modal-body--split recupera la rejilla. */
+
+.organism-modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px;
+  overflow-y: auto;
+}
+
+.organism-modal-body--split {
+  grid-template-columns: minmax(0, 1fr) 270px;
+}
+
+.organism-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 22px;
+  border-top: 2px solid var(--asphalt);
+}
+
+/* Agregados */
+
+.organism-modal--sm {
+  width: min(520px, 100%);
+}
+
+body.has-modal {
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .organism-modal-body,
+  .organism-modal-body--split {
+    grid-template-columns: 1fr;
+  }
+
+  .organism-modal-overlay {
+    padding: 10px;
+  }
+
+  .organism-modal-foot {
+    flex-wrap: wrap;
+  }
+}
+
+/* Complementos usados por las páginas */
+/* --------------------------------------------------------------------------
+   organism-modal sobre <dialog> nativo (constitución §V: confirmaciones con <dialog>)
+   -------------------------------------------------------------------------- */
+
+dialog.organism-modal {
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  max-width: min(940px, calc(100vw - 32px));
+}
+
+dialog.organism-modal--sm {
+  width: min(520px, calc(100vw - 32px));
+}
+
+dialog.organism-modal:not([open]) {
+  display: none;
+}
+
+dialog.organism-modal::backdrop {
+  background: var(--overlay);
+}

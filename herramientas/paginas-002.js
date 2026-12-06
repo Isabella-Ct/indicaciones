@@ -42,7 +42,7 @@ module.exports = ({ pagina, tablaVacia, icono }) => {
   pagina({
     archivo: 'usuarios.html',
     titulo: 'Usuarios',
-    vista: 'usuarios.view.js',
+    vista: 'usuarios.js',
     activo: 'usuarios',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -164,7 +164,7 @@ ${tablaVacia(
   pagina({
     archivo: 'usuario-detalle.html',
     titulo: 'Detalle del usuario',
-    vista: 'usuario-detalle.view.js',
+    vista: 'usuario-detalle.js',
     activo: 'usuarios',
     contenido: `        <div class="molecule-page-head">
           <div class="organism-data-table-cell-person">
@@ -273,7 +273,7 @@ ${tablaVacia(
   pagina({
     archivo: 'mi-perfil.html',
     titulo: 'Mi perfil',
-    vista: 'mi-perfil.view.js',
+    vista: 'mi-perfil.js',
     activo: 'mi-perfil',
     contenido: `        <div class="molecule-page-head">
           <div>

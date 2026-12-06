@@ -1,0 +1,9 @@
+/* Átomo · textarea — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Átomo · textarea — estilos base compartidos en atoms/input/input.css */
+
+.atom-textarea {
+  min-height: 80px;
+  padding: 10px 14px;
+  resize: vertical;
+}

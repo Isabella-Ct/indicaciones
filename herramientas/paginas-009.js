@@ -32,7 +32,7 @@ module.exports = ({ pagina, tablaVacia, icono }) => {
   pagina({
     archivo: 'facturas.html',
     titulo: 'Facturación',
-    vista: 'facturas.view.js',
+    vista: 'facturas.js',
     activo: 'facturas',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -116,7 +116,7 @@ ${tablaVacia(
   pagina({
     archivo: 'factura.html',
     titulo: 'Comprobante',
-    vista: 'factura.view.js',
+    vista: 'factura.js',
     activo: 'facturas',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -204,7 +204,7 @@ ${dialogo({
   pagina({
     archivo: 'caja.html',
     titulo: 'Caja',
-    vista: 'caja.view.js',
+    vista: 'caja.js',
     activo: 'caja',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -302,7 +302,7 @@ ${tablaVacia(
   pagina({
     archivo: 'mis-facturas.html',
     titulo: 'Mis facturas',
-    vista: 'mis-facturas.view.js',
+    vista: 'mis-facturas.js',
     activo: 'mis-facturas',
     contenido: `        <div class="molecule-page-head">
           <div>
