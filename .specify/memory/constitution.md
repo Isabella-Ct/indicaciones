@@ -1,8 +1,10 @@
 <!--
 Sync Impact Report
-- Versión: 1.0.0 (ratificación inicial)
-- Principios: I–VII definidos
-- Plantillas a revisar: .specify/templates/plan-template.md (Constitution Check), spec-template.md, tasks-template.md
+- Versión: 1.0.0 → 1.1.0 (MINOR, enmienda 2026-12-01)
+- Principio modificado: II. Monolito modular con API REST por capas. La estructura de `backend/src/` pasa a ser no negociable: `index.js`, `config/`, `routes/`, `controllers/`, `services/` (con `reglas/`), `models/`, `middleware/` y `utils/`. La capa `repositories` se reemplaza por `models` (clase de la entidad + SQL).
+- Restricciones tecnológicas: el backend es CommonJS (formato único; antes «ES Modules o CommonJS»). Estructura sugerida del repositorio actualizada.
+- Plantillas actualizadas: .specify/templates/plan-template.md y tasks-template.md (rutas `backend/src/...`).
+- Sin cambio de comportamiento de la API ni del esquema de BD.
 - Pendientes: ninguno
 -->
 
@@ -22,7 +24,16 @@ Esta constitución fija los principios no negociables con los que se especifica,
 ### II. Monolito modular con API REST por capas
 
 - El sistema es **una sola aplicación Node.js + Express** (monolito) que expone una API REST bajo `/api/v1` y sirve el frontend estático. Un solo despliegue, una sola base de datos MySQL.
-- Organización por módulo de dominio (uno por spec) y por capas: `routes → controllers → services → repositories`. Los controladores no contienen SQL ni reglas de negocio; los servicios contienen las reglas (`RN-`); los repositorios contienen solo SQL.
+- Organización por capas: `routes → controllers → services → models`. Los controladores no contienen SQL ni reglas de negocio; los servicios contienen las reglas (`RN-`); los models son el único lugar con SQL.
+- **Estructura obligatoria de `backend/src/` (no negociable, sin excepciones).** Solo puede contener `index.js` y estas carpetas de primer nivel; cualquier otra (`modules/`, `shared/`, `db/`, `jobs/`, `integrations/`, `middlewares/`) está prohibida:
+  - `index.js`: punto de entrada; levanta el servidor, las tareas programadas y el apagado ordenado.
+  - `config/`: `app.js` (Express, middleware global, rutas, estáticos), `database.js` (pool mysql2 y `withTransaction()`), `env.js` (variables validadas con zod), `tareas.js` (programación de tareas; la lógica vive en `services/`).
+  - `routes/`: `<recurso>.routes.js` e `index.js` que agrupa todo bajo `/api/v1`. Solo importan `controllers/` y `middleware/`.
+  - `controllers/`: `<recurso>.controller.js`; reciben la petición, llaman al service y responden. Nunca importan `models/` ni `config/database`.
+  - `services/`: `<recurso>.service.js`; lógica de negocio, arman la entidad y ejecutan el CRUD a través de los models. `services/reglas/<modulo>.reglas.js` contiene las funciones puras (liquidación, pico y placa, solapamientos).
+  - `models/`: `<entidad>.model.js`; clase de la entidad (`fromRow`, `toRow`, `toJSON` sin datos sensibles) y acceso a datos con SQL parametrizado, sin `SELECT *` y con parámetro de conexión opcional para transacciones. No importan `services/`, `controllers/` ni `routes/`.
+  - `middleware/`: auth, authorize, apiKey, validate, upload, errorHandler, notFound, etc.
+  - `utils/`: validadores (`utils/validadores/`, zod), errores, respuesta, paginación, fechas, constantes, generadores de PDF y CSV. No importan ninguna capa y no contienen SQL.
 - Diseño REST: recursos en plural y kebab-case (`/api/v1/<recursos>`, `/api/v1/<recursos>/:id`), verbos HTTP con su semántica (GET consulta, POST crea → 201, PUT/PATCH actualiza → 200, DELETE elimina → 204). Las acciones de estado usan `PATCH /<recursos>/:id/estado`.
 - Respuesta uniforme `{ "ok": true|false, "data": …, "meta": { "page", "limit", "total" }, "error": { "code", "message", "details" } }`. Códigos: 400 petición mal formada, 401 sin token o token inválido, 403 sin permiso, 404 no existe, 409 conflicto (duplicado, estado inválido, regla de negocio), 422 validación de campos, 500 error interno (sin trazas al cliente).
 - Listados siempre paginados: `?page` (desde 1) y `?limit` (por defecto 10, máximo 100), búsqueda `?q` y filtros explícitos de la spec.
@@ -66,7 +77,7 @@ Esta constitución fija los principios no negociables con los que se especifica,
 
 | Capa | Decisión |
 |---|---|
-| Backend | Node.js 20 LTS + Express, arquitectura por capas, ES Modules o CommonJS de forma consistente |
+| Backend | Node.js 20 LTS + Express, arquitectura por capas (`routes → controllers → services → models`), CommonJS |
 | Base de datos | MySQL 8.x, script `database/schema.sql` + `database/seed.sql`, cambios documentados en `database/CAMBIOS.md` |
 | Frontend | HTML5, CSS3, JavaScript vanilla (ES2020, módulos ES), servido como estático por Express en producción |
 | Autenticación | JWT + bcrypt, permisos por rol |
@@ -81,8 +92,8 @@ Estructura sugerida del repositorio:
 ├── .specify/memory/constitution.md
 ├── specs/NNN-modulo/{spec.md, plan.md, tasks.md}
 ├── backend/
-│   ├── src/{app.js, server.js, config/, middlewares/, utils/}
-│   ├── src/modules/<modulo>/{<modulo>.routes.js, .controller.js, .service.js, .repository.js, .validator.js}
+│   ├── src/index.js
+│   ├── src/{config/, routes/, controllers/, services/ (+ reglas/), models/, middleware/, utils/}
 │   ├── database/{schema.sql, seed.sql, CAMBIOS.md}
 │   └── docs/postman/
 ├── frontend/{index.html, css/, js/, assets/}
@@ -133,4 +144,4 @@ Reglas transversales del dominio:
 - Las enmiendas se hacen por Pull Request que actualice este archivo, el *Sync Impact Report* y la versión: MAYOR si se elimina o redefine un principio, MENOR si se agrega uno, PARCHE para aclaraciones.
 - `/speckit.analyze` y la revisión de código verifican el cumplimiento en cada spec.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-21 | **Last Amended**: 2026-11-21
+**Version**: 1.1.0 | **Ratified**: 2026-11-21 | **Last Amended**: 2026-12-01

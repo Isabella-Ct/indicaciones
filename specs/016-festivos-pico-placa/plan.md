@@ -38,7 +38,7 @@ En el frontend: Configuración › Pico y placa › Festivos y el aviso «Festiv
 | Principio | Cumplimiento en 016 | Estado |
 |---|---|---|
 | I. La especificación manda | historias y endpoints marcados `[Propuesta]` (el SRS no los trae); fuentes citadas | ✅ |
-| II. Monolito por capas y REST | 1 módulo con capas + `integrations/nager.js`; sobre `{ok}`; 502/503/504 para la API externa | ✅ |
+| II. Monolito por capas y REST | 1 módulo con capas + `services/festivos-externos.service.js`; sobre `{ok}`; 502/503/504 para la API externa | ✅ |
 | III. Seguridad y privacidad | permisos de pico y placa; no se envían datos del usuario a la API externa; la respuesta se valida antes de guardarla | ✅ |
 | IV. Integridad de datos | la API se consulta fuera de la transacción y se guarda en una; los fallos no cambian nada; bitácora | ✅ |
 | V. Frontend vanilla y accesible (Atomic Design) | página con componentes existentes; la molécula del aviso de hoy agrega el caso festivo | ✅ |
@@ -53,10 +53,10 @@ En el frontend: Configuración › Pico y placa › Festivos y el aviso «Festiv
 backend/
 ├── database/{schema.sql, seed.sql, generar-seed.js, CAMBIOS.md, migrations/003_festivos.sql}   # 2.3.0
 ├── src/config/env.js · .env.example                    # NAGER_URL, NAGER_TIEMPO_ESPERA_MS
-├── src/integrations/nager.js                           # cliente de la API externa
-├── src/tareas/programador.js                           # asegurar el año en curso (y el siguiente en diciembre)
-├── src/modules/
-│   ├── festivos/      festivos.{routes,controller,service,repository,validator,reglas}.js
+├── backend/src/services/festivos-externos.service.js                           # cliente de la API externa
+├── backend/src/config/tareas.js y backend/src/services/tareas.service.js                           # asegurar el año en curso (y el siguiente en diciembre)
+├── src/{routes,controllers,services,models,utils}/   # capas (constitución v1.1.0)
+│   ├── routes/festivos.routes.js · controllers/festivos.controller.js · services/festivos.service.js · models/festivo.model.js · utils/validadores/festivos.validador.js · services/reglas/festivos.reglas.js
 │   ├── restricciones/ restricciones.service.js (evaluar y hoy con festivos)
 │   └── reportes/      reportes.service.js (restringidos en festivo)
 ├── docs/postman/casos/016-festivos-pico-placa.js
@@ -76,7 +76,7 @@ herramientas/paginas-016.js · partes-pico-placa.js
 | Fase | Contenido |
 |---|---|
 | 1 · Preparación | esquema 2.3.0, migración 003, semilla, parámetros; `CAMBIOS.md` |
-| 2 · Fundacional | `festivos.reglas.js` (filtro y validación de la respuesta) + `integrations/nager.js` + pruebas |
+| 2 · Fundacional | `festivos.reglas.js` (filtro y validación de la respuesta) + `services/festivos-externos.service.js` + pruebas |
 | 3 · US1 (P1) HU-67 | POST /festivos/sincronizacion y `asegurarAnio` en el programador |
 | 4 · US2 (P1) HU-68 | pico y placa con festivos (evaluar, hoy, restringidos) |
 | 5 · US3 (P2) HU-69 | GET /festivos, POST /festivos, PATCH /festivos/:id/estado |

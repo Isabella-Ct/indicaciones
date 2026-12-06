@@ -5,7 +5,7 @@
 // - carro C: sábado 10/10 14:00–15:00 ($ 4.000, efectivo), factura anulada;
 // - carro D: domingo 11/10, entrada anulada;
 // - membresía «Mensual carro» del 10/10 ($ 180.000, tarjeta); incidencia del 10/10; rechazo por pico y placa del lunes 5/10.
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { placaAleatoria, crearVehiculo } = require('../setup/infraestructura');
 const { crearSede, fijarReloj } = require('../setup/sede');

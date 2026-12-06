@@ -1,5 +1,5 @@
 // Pruebas unitarias de las reglas de membresías (spec 010: RF-MEM-05, RF-MEM-06, RF-MEM-09).
-const { finDe, periodoRenovacion, diasRestantes, avisoRenovacion, fechaColombiana } = require('../../src/modules/membresias/membresias.reglas');
+const { finDe, periodoRenovacion, diasRestantes, avisoRenovacion, fechaColombiana } = require('../../src/services/reglas/membresias.reglas');
 
 test('30 días desde el 16/11 terminan el 15/12; desde el 16/12, el 14/01 (HU-47 E1)', () => {
   expect(finDe('2026-11-16', 30)).toBe('2026-12-15');

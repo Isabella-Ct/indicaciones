@@ -3,8 +3,8 @@ const {
   esRenombre,
   faltanProtegidos,
   agruparPorModulo,
-} = require('../../src/modules/roles/roles.reglas');
-const { PERMISOS_PROTEGIDOS_ADMIN } = require('../../src/config/constantes');
+} = require('../../src/services/reglas/roles.reglas');
+const { PERMISOS_PROTEGIDOS_ADMIN } = require('../../src/utils/constantes');
 
 describe('Reglas puras de roles (spec 001)', () => {
   test('RF-ROL-05 normalizarNombre recorta y pasa a minúsculas', () => {

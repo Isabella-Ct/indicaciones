@@ -1,5 +1,5 @@
 // Pruebas unitarias de las reglas de vehículos (spec 005: RF-VEH-02, RN-11, modelo 6.1).
-const { normalizarPlaca, placaValida, mensajeFormato, modeloValido } = require('../../src/modules/vehiculos/vehiculos.reglas');
+const { normalizarPlaca, placaValida, mensajeFormato, modeloValido } = require('../../src/services/reglas/vehiculos.reglas');
 const { anioActualBogota } = require('../../src/utils/fechas');
 
 describe('normalizarPlaca', () => {

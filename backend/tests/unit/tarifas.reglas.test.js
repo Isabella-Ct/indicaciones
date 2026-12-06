@@ -6,7 +6,7 @@ const {
   tipoClienteDe,
   cambiosNoPermitidosEnUsada,
   etiqueta,
-} = require('../../src/modules/tarifas/tarifas.reglas');
+} = require('../../src/services/reglas/tarifas.reglas');
 
 const d = (iso) => new Date(`${iso}-05:00`);
 const v = (desde, hasta = null) => ({ vigenteDesde: d(desde), vigenteHasta: hasta ? d(hasta) : null });

@@ -1,4 +1,4 @@
-const r = require('../../src/modules/usuarios/usuarios.reglas');
+const r = require('../../src/services/reglas/usuarios.reglas');
 
 describe('Reglas puras de usuarios (spec 002 R-02, R-07, R-09)', () => {
   test('normalizarDocumento quita espacios, puntos y guiones; PAS en mayúsculas', () => {

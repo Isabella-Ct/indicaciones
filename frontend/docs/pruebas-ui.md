@@ -1,6 +1,6 @@
 # PARKO · Pruebas de interfaz (frontend)
 
-Recorrido de **cada pantalla con su rol**, en **escritorio (1366 px)** y **móvil (375 px)**, más los **escenarios de error**. Última ejecución: **2026-12-05**, sobre la semilla de `npm run db:reset` y los datos que deja `npm run test:api` (Newman).
+Recorrido de **cada pantalla con su rol**, en **escritorio (1366 px)** y **móvil (375 px)**, más los **escenarios de error**. Última ejecución: **2026-12-06**, sobre la semilla de `npm run db:reset` y los datos que deja `npm run test:api` (Newman).
 
 **Resultado:** 122 revisiones, 0 fallas (48 pantallas × 2 anchos y 13 escenarios de error × 2 anchos).
 

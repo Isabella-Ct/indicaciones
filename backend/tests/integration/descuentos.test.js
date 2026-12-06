@@ -3,7 +3,7 @@
 // descuentos con nombre único y vigencia de un solo día, y los inactiva al terminar (research R-09), para no
 // cambiar las liquidaciones de otras suites.
 const PDFDocument = require('pdfkit');
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe, auth, unico } = require('../setup/helpers');
 const { placaAleatoria } = require('../setup/infraestructura');
 const { crearSede, fijarReloj, DOMINGO_10AM } = require('../setup/sede');

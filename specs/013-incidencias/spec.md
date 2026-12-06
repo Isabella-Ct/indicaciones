@@ -12,19 +12,19 @@
 
 **Depende de**: `005-vehiculos` (vehículo afectado), `004-parqueaderos-celdas` (celda opcional), `007-control-ingreso-salida` (celda actual del vehículo). **La usan**: `014-monitoreo-alertas` (bandeja de alertas), `015-reportes-indicadores`.
 
-## Aclaraciones
+## Clarifications
 
-### Sesión 2026-11-27
+### Session 2026-11-27
 
 La usuaria indicó resolver cada pregunta según los documentos entregados. Cada respuesta cita su fuente.
 
-- P: ¿Qué pasa si la placa no está registrada? → R: Se registra como vehículo ocasional (sin propietario), igual que en una entrada; en ese caso el tipo de vehículo es obligatorio (422 si falta). *Fuente:* datos de HU-56 («placa registrada u ocasional»), RF-MOV-05.
-- P: ¿La celda es obligatoria? → R: Es opcional; si no se indica y el vehículo está dentro, se usa la celda que ocupa. *Fuente:* modelo 6.1 (`id_celda` opcional).
-- P: ¿Qué valida el registro? → R: Tipo (rayón, choque, atropellamiento, golpe contra muro) y placa obligatorios; fecha y hora del evento no futura según el reloj del servidor; descripción de 10 a 500 caracteres; evidencia opcional JPG o PNG de hasta 5 MB, comprobada por su contenido. *Fuente:* RF-INC-01, RF-INC-03, criterios 2–4 de HU-56, RNF-PRI-03.
-- P: ¿Cómo es el código? → R: Consecutivo sin huecos `INC-000001`, tomado en la misma transacción del registro. *Fuente:* RF-INC-02, criterio 1 de HU-56 (INC-000031), consecutivo `incidencia` de la semilla.
-- P: ¿Cómo se alerta al Administrador? → R: Con una alerta de tipo «incidencia» (código, tipo y placa) que la bandeja de la spec 014 muestra con su enlace. *Fuente:* RF-INC-04, RF-MON-04, RF-MON-05.
-- P: ¿Quién da seguimiento y cierra? → R: El Administrador (`incidencias.editar`). El Operador registra y consulta. La primera nota pasa la incidencia a «en seguimiento»; se puede cerrar desde «abierta» o «en seguimiento» con una solución de 10 a 500 caracteres (422 sin ella); una cerrada no admite notas ni otro cierre (409). Las incidencias no se eliminan. *Fuente:* actor de HU-58, RF-INC-07, RF-INC-08, RN-28, semilla de permisos.
-- P: ¿Cómo se ve la evidencia? → R: Se guarda fuera de la carpeta pública con un nombre aleatorio y se descarga con `GET /incidencias/:id/evidencia` `[Propuesta]` (solo con `incidencias.ver`). *Fuente:* RF-INC-06, RNF-PRI-03, decisión de la spec 002 para las fotos.
+- Q: ¿Qué pasa si la placa no está registrada? → A: Se registra como vehículo ocasional (sin propietario), igual que en una entrada; en ese caso el tipo de vehículo es obligatorio (422 si falta). *Fuente:* datos de HU-56 («placa registrada u ocasional»), RF-MOV-05.
+- Q: ¿La celda es obligatoria? → A: Es opcional; si no se indica y el vehículo está dentro, se usa la celda que ocupa. *Fuente:* modelo 6.1 (`id_celda` opcional).
+- Q: ¿Qué valida el registro? → A: Tipo (rayón, choque, atropellamiento, golpe contra muro) y placa obligatorios; fecha y hora del evento no futura según el reloj del servidor; descripción de 10 a 500 caracteres; evidencia opcional JPG o PNG de hasta 5 MB, comprobada por su contenido. *Fuente:* RF-INC-01, RF-INC-03, criterios 2–4 de HU-56, RNF-PRI-03.
+- Q: ¿Cómo es el código? → A: Consecutivo sin huecos `INC-000001`, tomado en la misma transacción del registro. *Fuente:* RF-INC-02, criterio 1 de HU-56 (INC-000031), consecutivo `incidencia` de la semilla.
+- Q: ¿Cómo se alerta al Administrador? → A: Con una alerta de tipo «incidencia» (código, tipo y placa) que la bandeja de la spec 014 muestra con su enlace. *Fuente:* RF-INC-04, RF-MON-04, RF-MON-05.
+- Q: ¿Quién da seguimiento y cierra? → A: El Administrador (`incidencias.editar`). El Operador registra y consulta. La primera nota pasa la incidencia a «en seguimiento»; se puede cerrar desde «abierta» o «en seguimiento» con una solución de 10 a 500 caracteres (422 sin ella); una cerrada no admite notas ni otro cierre (409). Las incidencias no se eliminan. *Fuente:* actor de HU-58, RF-INC-07, RF-INC-08, RN-28, semilla de permisos.
+- Q: ¿Cómo se ve la evidencia? → A: Se guarda fuera de la carpeta pública con un nombre aleatorio y se descarga con `GET /incidencias/:id/evidencia` `[Propuesta]` (solo con `incidencias.ver`). *Fuente:* RF-INC-06, RNF-PRI-03, decisión de la spec 002 para las fotos.
 
 ## Escenarios de usuario y pruebas *(obligatorio)*
 

@@ -1,4 +1,5 @@
-const { errorHandler, noEncontrado } = require('../../src/middlewares/error-handler');
+const { errorHandler } = require('../../src/middleware/errorHandler');
+const { noEncontrado } = require('../../src/middleware/notFound');
 const { errores } = require('../../src/utils/errores');
 
 function resFalsa() {

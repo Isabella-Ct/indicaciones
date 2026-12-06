@@ -25,7 +25,7 @@ En Windows, si PowerShell bloquea `npm` («la ejecución de scripts está deshab
 
 ## Configuración (URL del backend)
 
-No hay archivo `.env` en el frontend: el navegador no puede leerlo sin un bundler. La URL del backend está en [`src/config.js`](src/config.js):
+El frontend no lee variables de entorno: el navegador no puede leerlas sin un bundler. [`.env.example`](.env.example) documenta los valores, y la URL del backend vive en [`src/config.js`](src/config.js):
 
 ```js
 export const API_BASE = '/api/v1';       // mismo origen (Express sirve el frontend)
@@ -55,6 +55,7 @@ frontend/
 │   ├── favicon.svg
 │   └── img/
 ├── docs/                        # pruebas de interfaz (pruebas-ui.md + capturas)
+├── .env.example                 # documenta la configuración de src/config.js (sin secretos)
 ├── README.md
 └── CAMBIOS.md
 ```

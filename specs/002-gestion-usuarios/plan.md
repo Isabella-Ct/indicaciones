@@ -77,8 +77,8 @@ backend/
 ├── .env.example                        # + CORREO_TRANSPORTE, CORREO_REMITENTE, SMTP_*
 ├── src/
 │   ├── config/env.js                   # nuevas variables validadas
-│   ├── integrations/correo.js          # nodemailer: smtp | archivo | memoria (R-01)
-│   ├── middlewares/subir-foto.js       # multer 2 MB + firma JPG/PNG → 422 (R-03)
+│   ├── services/correo.service.js          # nodemailer: smtp | archivo | memoria (R-01)
+│   ├── middleware/upload.js       # multer 2 MB + firma JPG/PNG → 422 (R-03)
 │   ├── utils/archivos.js               # guardar/borrar/ruta de fotos privadas
 │   └── modules/
 │       ├── auth/auth.service.js        # USUARIO_INACTIVO con contraseña correcta (R-05)
@@ -86,8 +86,8 @@ backend/
 │           ├── usuarios.routes.js      # /usuarios, /usuarios/me, /:id, /:id/estado, /:id/foto
 │           ├── usuarios.controller.js
 │           ├── usuarios.service.js     # RN-02/05/06, RF-USR-04/08/13/14/16/17, bitácora, correo
-│           ├── usuarios.repository.js
-│           ├── usuarios.validator.js
+│           ├── usuario.model.js
+│           ├── usuarios.validador.js
 │           └── usuarios.reglas.js      # normalizaciones, contraseña temporal, diferencias
 ├── docs/postman/{casos/002-gestion-usuarios.js, archivos/foto.png}
 └── tests/{unit/usuarios.reglas.test.js, integration/usuarios.test.js}
@@ -112,7 +112,7 @@ frontend/
 | Fase | Contenido | Entregable verificable |
 |---|---|---|
 | 1 · Preparación | `nodemailer`; variables de correo en `.env.example`, `.env.test` (`memoria`) y `env.js`; `backend/correos/` en `.gitignore` | `npm install` y lint en verde |
-| 2 · Fundacional | `integrations/correo.js`; `middlewares/subir-foto.js` + `utils/archivos.js`; `http.js` con FormData y Blob; ajuste del login para `USUARIO_INACTIVO` (R-05) y actualización de las pruebas y el Postman de la 001 | pruebas unitarias del correo y del middleware; suite de la 001 en verde |
+| 2 · Fundacional | `services/correo.service.js`; `middleware/upload.js` + `utils/archivos.js`; `http.js` con FormData y Blob; ajuste del login para `USUARIO_INACTIVO` (R-05) y actualización de las pruebas y el Postman de la 001 | pruebas unitarias del correo y del middleware; suite de la 001 en verde |
 | 3 · US1 (P1) HU-07 | `POST /usuarios` | HU-07 E1–E6 |
 | 4 · US2 (P1) HU-08 | `GET /usuarios`, `GET /usuarios/:id`, `GET /usuarios/:id/foto` | HU-08 E1–E6 |
 | 5 · US4 (P1) HU-10 | `PATCH /usuarios/:id/estado` + revocación | HU-10 E1–E6 |
@@ -135,14 +135,14 @@ frontend/
 
 | RNF | Cómo | Dónde |
 |---|---|---|
-| RNF-SEG-02 | el repositorio nunca selecciona `contrasena_hash` fuera del login; `limpiar()` de la bitácora; correo sin hash | `usuarios.repository`, `utils/bitacora`, `usuarios.service` |
+| RNF-SEG-02 | el repositorio nunca selecciona `contrasena_hash` fuera del login; `limpiar()` de la bitácora; correo sin hash | `usuario.model`, `utils/bitacora`, `usuarios.service` |
 | RNF-SEG-04 | `authorize('usuarios.*' / 'perfil.*')` + alcance en el servicio | `usuarios.routes`, `usuarios.service` |
-| RNF-SEG-06 | zod (con conversión de multipart) y SQL parametrizado | `usuarios.validator`, `usuarios.repository` |
+| RNF-SEG-06 | zod (con conversión de multipart) y SQL parametrizado | `usuarios.validador`, `usuario.model` |
 | RNF-SEG-07 | bitácora en la transacción (crear, editar, editar_perfil, cambiar_estado) | `usuarios.service` |
 | RNF-PRI-01 | `aceptaTratamientoDatos` obligatorio y `fecha_autorizacion`; aviso de privacidad en los formularios | validador, `usuarios.html`, `mi-perfil.html` |
 | RNF-PRI-02 | alcance del Operador; Mi perfil sin id en la ruta | `usuarios.service` |
 | RNF-PRI-03 | multer 2 MB + firma JPG/PNG; almacenamiento privado; endpoint autenticado | `subir-foto.js`, `utils/archivos.js` |
-| RNF-REN-02 | `LIKE` sobre columnas con índice (documento y correo `UNIQUE`, nombre `idx_usuario_nombre`) y conteo en una consulta | `usuarios.repository.listar` |
+| RNF-REN-02 | `LIKE` sobre columnas con índice (documento y correo `UNIQUE`, nombre `idx_usuario_nombre`) y conteo en una consulta | `usuario.model.listar` |
 | RNF-USA-03/04 | errores junto al campo, `<dialog>`, foco y teclado | páginas y componentes |
 | RNF-CAL-03 | Postman 002 con éxito y error por endpoint | `docs/postman/casos/002-gestion-usuarios.js` |
 

@@ -1,5 +1,5 @@
 // Pruebas de integración de parqueaderos y puertas (spec 004: HU-17, HU-18, HU-19).
-const { pool } = require('../../src/config/db');
+const { pool } = require('../../src/config/database');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { crearParqueadero, crearCeldas, crearVehiculo, ocuparPorSql, sufijo } = require('../setup/infraestructura');
 

@@ -1,8 +1,8 @@
 // Pruebas de integración de tarifas (spec 008: HU-36, HU-37, HU-38). La semilla tiene las cuatro combinaciones
 // vigentes sin fin, así que cada tarifa nueva empieza después de la más reciente de su combinación y cierra la
 // anterior (research R-08). El reloj del servidor queda fijo en el domingo 29 de noviembre de 2026.
-const { pool } = require('../../src/config/db');
-const tarifas = require('../../src/modules/tarifas/tarifas.service');
+const { pool } = require('../../src/config/database');
+const tarifas = require('../../src/services/tarifas.service');
 const { enBogota, sumarDias } = require('../../src/utils/fechas');
 const { app, request, tokenDe, auth } = require('../setup/helpers');
 const { crearParqueadero, crearCeldas, crearVehiculo, abrirMovimiento } = require('../setup/infraestructura');

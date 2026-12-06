@@ -57,10 +57,10 @@ En el frontend: mapa por piso y área con consulta cada 10 s, configuración de 
 ```text
 backend/
 ├── database/{generar-seed.js, seed.sql}          # parqueaderos, puertas y celdas
-├── src/modules/
-│   ├── parqueaderos/  parqueaderos.{routes,controller,service,repository,validator}.js  (+ puertas)
-│   ├── celdas/        celdas.{routes,controller,service,repository,validator,reglas}.js   (ocupar/liberar/sugerir)
-│   └── disponibilidad/ disponibilidad.{routes,controller,service,repository}.js          (público)
+├── src/{routes,controllers,services,models,utils}/   # capas (constitución v1.1.0)
+│   ├── routes/parqueaderos.routes.js · controllers/parqueaderos.controller.js · services/parqueaderos.service.js · models/parqueadero.model.js · models/puerta-acceso.model.js · utils/validadores/parqueaderos.validador.js  (+ puertas)
+│   ├── routes/celdas.routes.js · controllers/celdas.controller.js · services/celdas.service.js · models/celda.model.js · utils/validadores/celdas.validador.js · services/reglas/celdas.reglas.js   (ocupar/liberar/sugerir)
+│   └── routes/disponibilidad.routes.js · controllers/disponibilidad.controller.js · services/disponibilidad.service.js · models/celda.model.js          (público)
 ├── docs/postman/casos/004-parqueaderos-celdas.js
 └── tests/{unit/celdas.reglas.test.js, integration/parqueaderos.test.js, integration/celdas.test.js}
 
@@ -114,9 +114,9 @@ herramientas/paginas-004.js
 |---|---|---|
 | RNF-SAF-01 | `FOR UPDATE` + `CHECK ck_celda_ocupada` + `UNIQUE uq_celda_vehiculo_actual` | `celdas.service.ocupar` |
 | RNF-REN-02/03 | consultas agrupadas con índices; consulta cada 10 s | repositorios; `moleculas/consulta-periodica.js` |
-| RNF-SEG-03 | `/disponibilidad` montado fuera del grupo protegido | `app.js` |
+| RNF-SEG-03 | `/disponibilidad` montado fuera del grupo protegido | `config/app.js` |
 | RNF-SEG-04 | `authorize('parqueaderos.*' / 'celdas.*')` | rutas |
-| RNF-PRI-02 | ocupante solo con `movimientos.ver`; sin datos personales en la disponibilidad | `celdas.service`, `disponibilidad.repository` |
+| RNF-PRI-02 | ocupante solo con `movimientos.ver`; sin datos personales en la disponibilidad | `celdas.service`, `celda.model` |
 | RNF-USA-01/04 | scroll del mapa en móvil; pestañas accesibles; color + texto | `celdas.html`, `organismos/mapa-celdas.js` |
 | RNF-CAL-03 | Postman 004 | `casos/004-parqueaderos-celdas.js` |
 

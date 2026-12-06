@@ -14,17 +14,17 @@
 
 **API externa**: Nager.Date (`https://date.nager.at/api/v3/PublicHolidays/{año}/CO`), pública y sin clave; devuelve los festivos nacionales de Colombia (fecha, nombre local, tipos).
 
-## Aclaraciones
+## Clarifications
 
-### Sesión 2026-11-28
+### Session 2026-11-28
 
 La usuaria indicó resolver cada pregunta según los documentos entregados. Cada respuesta cita su fuente.
 
-- P: ¿Qué cambia en el pico y placa? → R: En un festivo activo no hay pico y placa: la entrada no se rechaza, el aviso de hoy dice «Festivo: sin pico y placa» y el reporte de vehículos restringidos de ese día sale vacío con la indicación del festivo. *Fuente:* TBD-03 (excepciones del calendario), RN-13, CLAUDE.md §0.
-- P: ¿Cómo se obtienen los festivos? → R: Se sincronizan desde Nager.Date por año: solo los nacionales (`global`) de tipo `Public`. La sincronización agrega los que faltan, actualiza el nombre de los que ya están y no toca los festivos manuales ni los que el Administrador desactivó. Se hace a pedido del Administrador y, automáticamente, al iniciar el servidor y cada día si el año en curso (o el siguiente, desde diciembre) no tiene festivos. *Fuente:* rúbrica (consumo de API externa), CLAUDE.md §0.
-- P: ¿Qué pasa si Nager.Date falla? → R: Nada se borra ni se cambia y se responde con el error de la API externa: 504 si no contesta a tiempo (5 s), 503 si no está disponible (sin red o error 5xx) y 502 si la respuesta no tiene el formato esperado; el fallo queda en la bitácora. El pico y placa sigue funcionando con los festivos ya guardados (y con la semilla de 2026 y 2027). *Fuente:* CLAUDE.md §0 (502/503/504 para la API externa), RNF-SEG-07.
-- P: ¿Se pueden ajustar a mano? → R: Sí: el Administrador agrega un día sin pico y placa (por ejemplo, un día cívico local, con nombre) y activa o desactiva cualquier festivo (desactivado, vuelve a aplicar el pico y placa). No se borran. *Fuente:* TBD-03 (excepciones definidas por el Administrador), RNF-SAF-02.
-- P: ¿Quién puede qué? → R: Se usan los permisos de pico y placa de la spec 006: consultar con `restricciones.ver`; sincronizar y agregar con `restricciones.crear`; activar o desactivar con `restricciones.cambiar_estado`. En la semilla, el Operador y el Cliente consultan y el Administrador hace todo. *Fuente:* RN-02, semilla de permisos de la spec 006.
+- Q: ¿Qué cambia en el pico y placa? → A: En un festivo activo no hay pico y placa: la entrada no se rechaza, el aviso de hoy dice «Festivo: sin pico y placa» y el reporte de vehículos restringidos de ese día sale vacío con la indicación del festivo. *Fuente:* TBD-03 (excepciones del calendario), RN-13, CLAUDE.md §0.
+- Q: ¿Cómo se obtienen los festivos? → A: Se sincronizan desde Nager.Date por año: solo los nacionales (`global`) de tipo `Public`. La sincronización agrega los que faltan, actualiza el nombre de los que ya están y no toca los festivos manuales ni los que el Administrador desactivó. Se hace a pedido del Administrador y, automáticamente, al iniciar el servidor y cada día si el año en curso (o el siguiente, desde diciembre) no tiene festivos. *Fuente:* rúbrica (consumo de API externa), CLAUDE.md §0.
+- Q: ¿Qué pasa si Nager.Date falla? → A: Nada se borra ni se cambia y se responde con el error de la API externa: 504 si no contesta a tiempo (5 s), 503 si no está disponible (sin red o error 5xx) y 502 si la respuesta no tiene el formato esperado; el fallo queda en la bitácora. El pico y placa sigue funcionando con los festivos ya guardados (y con la semilla de 2026 y 2027). *Fuente:* CLAUDE.md §0 (502/503/504 para la API externa), RNF-SEG-07.
+- Q: ¿Se pueden ajustar a mano? → A: Sí: el Administrador agrega un día sin pico y placa (por ejemplo, un día cívico local, con nombre) y activa o desactiva cualquier festivo (desactivado, vuelve a aplicar el pico y placa). No se borran. *Fuente:* TBD-03 (excepciones definidas por el Administrador), RNF-SAF-02.
+- Q: ¿Quién puede qué? → A: Se usan los permisos de pico y placa de la spec 006: consultar con `restricciones.ver`; sincronizar y agregar con `restricciones.crear`; activar o desactivar con `restricciones.cambiar_estado`. En la semilla, el Operador y el Cliente consultan y el Administrador hace todo. *Fuente:* RN-02, semilla de permisos de la spec 006.
 
 ## Escenarios de usuario y pruebas *(obligatorio)*
 

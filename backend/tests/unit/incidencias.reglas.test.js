@@ -1,5 +1,5 @@
 // Pruebas unitarias de las reglas de incidencias (spec 013: RF-INC-03, RF-INC-07, RF-INC-08, RN-28).
-const { TIPOS, fechaEventoValida, puedeCambiar, estadoTrasNota } = require('../../src/modules/incidencias/incidencias.reglas');
+const { TIPOS, fechaEventoValida, puedeCambiar, estadoTrasNota } = require('../../src/services/reglas/incidencias.reglas');
 
 const ahora = new Date('2026-11-27T10:00:00-05:00');
 

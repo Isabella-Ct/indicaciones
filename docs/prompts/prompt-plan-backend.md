@@ -79,7 +79,7 @@ Mitigaciones obligatorias de D-01: el mismo bloqueo por intentos (RN-07), límit
 
 | Campo | Valor |
 |---|---|
-| **Language/Version** | JavaScript ES2022+ con ES Modules (`"type": "module"`) sobre Node.js 22 LTS (fijar en `.nvmrc` y `engines`) |
+| **Language/Version** | JavaScript ES2022+ con CommonJS (`require` / `module.exports`; sin `"type": "module"`) sobre Node.js 22 LTS (fijar en `.nvmrc` y `engines`) |
 | **Primary Dependencies** | Express 5 · `mysql2/promise` · `zod` · `jsonwebtoken` · `bcrypt` · `helmet` · `express-rate-limit` · `pino` + `pino-http` · `multer` · `nodemailer` · `pdfkit` · `node-cron` · `swagger-ui-express` |
 | **Storage** | MySQL 8.0+ (recomendado 8.4 LTS), InnoDB, `utf8mb4` / `utf8mb4_0900_ai_ci`, base `parqueaderodb`. Pool de `mysql2/promise`, consultas parametrizadas, **sin ORM** (RNF-TEC-02) |
 | **Testing** | Vitest + Supertest, base de pruebas `parqueaderodb_test`, servidor SMTP de pruebas (Mailpit o Ethereal) para los RF con "entorno de pruebas de correo", y colección Postman en `docs/api/` con al menos un caso de éxito y uno de error por endpoint (RNF-CAL-03) **[AJUSTABLE: archivos `.http`]** |
@@ -96,36 +96,32 @@ Calidad de código: ESLint (flat config) + Prettier.
 ```
 backend/
 ├─ src/
-│  ├─ app.js               # configura Express: API en /api/v1 + estáticos de ../frontend
-│  ├─ server.js            # listen, jobs y apagado ordenado (cierra servidor, cron y pool)
-│  ├─ config/              # variables de entorno validadas con zod al arrancar
-│  ├─ db/                  # pool mysql2, withTransaction(), generador de consecutivos
-│  ├─ middlewares/         # authenticate, authorize, apiKey, validate, upload,
-│  │                       # errorHandler, notFound, requestId
-│  ├─ shared/              # AppError y subclases, respuesta { ok, data, meta, error },
-│  │                       # paginación, fecha/hora Bogotá, bitácora, normalizadores (placa)
-│  ├─ integrations/        # adaptadores: mailer, pdf, paymentProvider (manual), plateReader
-│  ├─ modules/
-│  │  └─ <modulo>/
-│  │     ├─ <modulo>.routes.js
-│  │     ├─ <modulo>.controller.js
-│  │     ├─ <modulo>.service.js
-│  │     ├─ <modulo>.repository.js
-│  │     └─ <modulo>.schemas.js
-│  └─ jobs/                # tareas programadas (sección 3.9)
-├─ database/               # schema.sql, migrations/, seeds/
-├─ tests/                  # unit/, integration/
-├─ .env.example
-└─ package.json
+│  ├─ index.js            # punto de entrada: levanta el servidor, las tareas programadas y el apagado ordenado
+│  ├─ config/
+│  │  ├─ app.js           # crea Express, middleware global, monta routes/index.js y sirve ../frontend
+│  │  ├─ database.js      # pool mysql2 y withTransaction()
+│  │  ├─ env.js           # variables de entorno validadas con zod
+│  │  └─ tareas.js        # programación de las tareas (la lógica vive en services/)
+│  ├─ routes/             # <recurso>.routes.js + index.js que agrupa todo bajo /api/v1
+│  ├─ controllers/        # <recurso>.controller.js: recibe la petición, llama al service y responde
+│  ├─ services/           # <recurso>.service.js: lógica de negocio, arma la entidad y ejecuta el CRUD
+│  │  └─ reglas/          # <modulo>.reglas.js (funciones puras: liquidación, pico y placa, solapamientos)
+│  ├─ models/             # <entidad>.model.js: clase de la entidad + acceso a datos (único lugar con SQL)
+│  ├─ middleware/         # auth, authorize, apiKey, validate, upload, requestId, errorHandler, notFound
+│  └─ utils/              # validadores/ (zod), errores, respuesta, paginacion, fechas, constantes, mensajes, pdf, csv
+├─ database/   tests/   .env.example   package.json ("main": "src/index.js")
 ```
 
+Dentro de `src/` no puede quedar ninguna otra carpeta de primer nivel (`modules/`, `shared/`, `db/`, `jobs/`, `integrations/`, `middlewares/`). Los adaptadores externos (correo, pagos, lector de placas, festivos) son servicios en `services/`; los generadores de PDF y CSV viven en `utils/`.
+
 **Reglas de dependencia (obligatorias):**
-- Flujo único: `routes → controller → service → repository → db`. Sin saltar capas ni dependencias en sentido inverso.
-- **Rutas:** solo declaran el endpoint y sus middlewares (`authenticate`, `authorize('modulo.accion')`, `validate(schema)`).
-- **Controladores:** traducen HTTP ↔ servicio. Sin SQL y sin reglas de negocio.
+- Flujo único: `routes → controllers → services → models → config/database`. Sin saltar capas ni dependencias en sentido inverso.
+- **Rutas:** solo declaran el endpoint y sus middlewares (`authenticate`, `authorize('modulo.accion')`, `validate(schema)`). Solo importan `controllers/` y `middleware/`.
+- **Controladores:** traducen HTTP ↔ servicio. Sin SQL ni reglas de negocio. Nunca importan `models/` ni `config/database`.
 - **Servicios:** reglas de negocio (RN-xx), orquestación, transacciones, bitácora y notificaciones. No conocen `req` ni `res`.
-- **Repositorios:** único lugar con SQL. Mapean `snake_case` (BD) ↔ `camelCase` (JSON) y aceptan una conexión opcional para participar en transacciones.
-- **Funciones puras**, testeables sin BD: liquidación (RN-20, RN-21, RN-25), pico y placa (RN-13), validación y normalización de placas (RN-11), solapamiento de reservas y de vigencias (RN-14, RN-18, RN-26) y minutos de estadía (RN-16).
+- **Models:** exportan la clase de la entidad (`fromRow`, `toRow`, `toJSON` sin datos sensibles) y las funciones de acceso a datos: único lugar con SQL (parametrizado, sin `SELECT *`), mapean `snake_case` (BD) ↔ `camelCase` (JSON) y aceptan una conexión opcional para participar en transacciones. No importan `services/`, `controllers/` ni `routes/`.
+- **Utils:** no importan ninguna capa y no contienen SQL.
+- **Funciones puras**, testeables sin BD (`services/reglas/`): liquidación (RN-20, RN-21, RN-25), pico y placa (RN-13), validación y normalización de placas (RN-11), solapamiento de reservas y de vigencias (RN-14, RN-18, RN-26) y minutos de estadía (RN-16).
 
 ### 3.6 Convenciones de la API REST (SRS Apéndice B.1)
 - Base `/api/v1`, JSON. Rutas y métodos tal como en B.1 (`PUT` para actualizar, `PATCH …/estado`, `PATCH …/anulacion`, `/usuarios/me/...`).
@@ -241,8 +237,8 @@ El modelo 6.1 del SRS no los resuelve. Verifica que `schema.sql` los cubra y, si
 - No cambiar el stack: nada de TypeScript, ORM (Sequelize, Prisma, TypeORM), MongoDB, NestJS, GraphQL, WebSockets, frameworks de frontend ni microservicios. Docker no es requisito.
 - No inventar requisitos, endpoints, campos ni tablas. Toda adición técnica necesaria se marca `[Propuesta]`, con justificación y el RF/RNF de origen.
 - No resolver ambigüedades suponiendo en silencio: márcalas `[NEEDS CLARIFICATION]` y pregunta.
-- No poner reglas de negocio en rutas o controladores, ni SQL fuera de los repositorios.
-- No concatenar SQL, no usar `SELECT *` en repositorios, no usar `FLOAT` para dinero, no usar `AUTO_INCREMENT` para consecutivos visibles ni tomar la hora de una fuente distinta al helper del servidor.
+- No poner reglas de negocio en rutas o controladores, ni SQL fuera de `models/`.
+- No concatenar SQL, no usar `SELECT *` en los models, no usar `FLOAT` para dinero, no usar `AUTO_INCREMENT` para consecutivos visibles ni tomar la hora de una fuente distinta al helper del servidor.
 - No guardar secretos en el repositorio, contraseñas en texto plano ni datos personales en logs o URLs.
 - No borrar físicamente registros transaccionales.
 - No implementar integración con la DIAN, pasarela de pagos ni motor OCR.

@@ -46,7 +46,7 @@ Precedencia: rúbrica → constitución → SRS v2.0 → HU → spec → `CLAUDE
 - **Decisión**: `reservasService.controlar(ahora)` en una transacción:
   1. **vencer**: confirmadas con `ahora > inicio + espera` → `vencida`; si su celda está `reservada`, queda `disponible`; notificación y correo «Su reserva venció»;
   2. **activar**: confirmadas en franja cuya celda no está `reservada`: si está `disponible` → `reservada`; si no (ocupada o inhabilitada), se busca otra libre del tipo y parqueadero sin cruces → se reasigna, queda `reservada` y se avisa al cliente; si no hay, sigue confirmada.
-- `src/tareas/programador.js` lo ejecuta al iniciar y cada 60 s (`setInterval` con `unref`), salvo con `NODE_ENV=test`; las pruebas llaman a `controlar` con el reloj fijado.
+- `backend/src/config/tareas.js y backend/src/services/tareas.service.js` lo ejecuta al iniciar y cada 60 s (`setInterval` con `unref`), salvo con `NODE_ENV=test`; las pruebas llaman a `controlar` con el reloj fijado.
 
 ## R-08 · Entrada con reserva (RF-RES-07, HU-55 E3)
 

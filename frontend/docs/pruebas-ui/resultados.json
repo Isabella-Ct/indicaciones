@@ -103,7 +103,7 @@
     "titulo": "PARKO · Movimientos",
     "encabezado": "Movimientos",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -181,7 +181,7 @@
     "titulo": "PARKO · Celdas",
     "encabezado": "Celdas",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -349,7 +349,7 @@
     "titulo": "PARKO · Pico y placa",
     "encabezado": "Pico y placa",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -547,7 +547,7 @@
     "titulo": "PARKO · Movimientos",
     "encabezado": "Movimientos",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -565,7 +565,7 @@
     "titulo": "PARKO · Celdas",
     "encabezado": "Celdas",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -628,7 +628,7 @@
     "titulo": "PARKO · Disponibilidad",
     "encabezado": "Disponibilidad",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -646,7 +646,7 @@
     "titulo": "PARKO · Mis vehículos",
     "encabezado": "Mis vehículos",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -815,8 +815,8 @@
     ],
     "excepciones": [],
     "erroresApi": [
-      "401 /api/v1/indicadores",
       "401 /api/v1/alertas",
+      "401 /api/v1/indicadores",
       "401 /api/v1/usuarios/me/notificaciones"
     ]
   },
@@ -832,7 +832,7 @@
     "titulo": "PARKO · Disponibilidad",
     "encabezado": "Disponibilidad",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -1089,7 +1089,7 @@
     "titulo": "PARKO · Movimientos",
     "encabezado": "Movimientos",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -1167,7 +1167,7 @@
     "titulo": "PARKO · Celdas",
     "encabezado": "Celdas",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -1335,7 +1335,7 @@
     "titulo": "PARKO · Pico y placa",
     "encabezado": "Pico y placa",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -1533,7 +1533,7 @@
     "titulo": "PARKO · Movimientos",
     "encabezado": "Movimientos",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -1551,7 +1551,7 @@
     "titulo": "PARKO · Celdas",
     "encabezado": "Celdas",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -1614,7 +1614,7 @@
     "titulo": "PARKO · Disponibilidad",
     "encabezado": "Disponibilidad",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -1632,7 +1632,7 @@
     "titulo": "PARKO · Mis vehículos",
     "encabezado": "Mis vehículos",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
@@ -1801,9 +1801,9 @@
     ],
     "excepciones": [],
     "erroresApi": [
+      "401 /api/v1/indicadores",
       "401 /api/v1/alertas",
-      "401 /api/v1/usuarios/me/notificaciones",
-      "401 /api/v1/indicadores"
+      "401 /api/v1/usuarios/me/notificaciones"
     ]
   },
   {
@@ -1818,7 +1818,7 @@
     "titulo": "PARKO · Disponibilidad",
     "encabezado": "Disponibilidad",
     "mensajes": [
-      "Pico y placa hoy · sábado",
+      "Pico y placa hoy · domingo",
       "Sin restricción hoy"
     ],
     "excepciones": [],
