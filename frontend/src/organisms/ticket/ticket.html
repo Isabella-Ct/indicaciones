@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARKO · Vitrina · Organismo ticket</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <link rel="stylesheet" href="/assets/css/vitrina.css" />
+  </head>
+  <!-- Vitrina del componente: su marcado aislado, sin datos de la API ni JavaScript de página. -->
+  <body class="vitrina">
+    <header class="vitrina-cabecera">
+      <p class="atom-label-caps">Organismo · <code>.organism-ticket</code></p>
+      <h1>ticket</h1>
+      <p>Organismo · organism-ticket (maqueta, sección 8): ticket de ingreso con número, placa, tipo, celda, puerta, entrada y parqueadero (RF-MOV-06). El marcado está en la página; aquí solo se ponen los textos. Lo usan la pantalla de caseta (tras registrar la entrada) y la vista de impresión de 80 mm.</p>
+      <p class="vitrina-datos">Archivos: <code>ticket.css</code> · <code>ticket.js</code> · Ejemplo tomado de <code>factura.html</code></p>
+      <p class="vitrina-datos">Usado en: <a href="/factura.html">factura</a>, <a href="/movimientos.html">movimientos</a>, <a href="/ticket.html">ticket</a></p>
+      <p class="vitrina-datos"><a href="/src/vitrina.html">← Volver a la vitrina</a></p>
+    </header>
+    <div class="vitrina-muestra">
+<aside class="organism-ticket" id="factura" aria-labelledby="factura-titulo">
+            <div class="organism-ticket-head"><span id="factura-titulo">FACTURA</span></div>
+            <dl>
+              <div class="organism-ticket-number"><dt>N.º</dt><dd class="js-numero"></dd></div>
+              <div><dt>Estado</dt><dd><span class="atom-status-chip js-estado"></span></dd></div>
+              <div><dt>Parqueadero</dt><dd class="js-parqueadero"></dd></div>
+              <div><dt>Fecha</dt><dd class="js-fecha"></dd></div>
+              <div><dt>Cliente</dt><dd class="js-cliente"></dd></div>
+              <div><dt>Placa</dt><dd><span class="atom-plate js-placa"></span></dd></div>
+              <div><dt>Entrada</dt><dd class="js-entrada"></dd></div>
+              <div><dt>Salida</dt><dd class="js-salida"></dd></div>
+              <div><dt>Tiempo</dt><dd class="js-tiempo"></dd></div>
+              <div><dt>Tarifa</dt><dd class="js-tarifa"></dd></div>
+              <div><dt>Cálculo</dt><dd class="js-calculo"></dd></div>
+              <div><dt>Descuento</dt><dd class="js-descuento"></dd></div>
+              <div class="organism-ticket-number"><dt>Total</dt><dd class="js-total"></dd></div>
+              <div><dt>Método</dt><dd class="js-metodo"></dd></div>
+              <div><dt>Pago</dt><dd class="js-pago-detalle"></dd></div>
+            </dl>
+            <div class="organism-ticket-barcode" aria-hidden="true"></div>
+            <p class="organism-ticket-note js-nota"></p>
+          </aside>
+    </div>
+  </body>
+</html>

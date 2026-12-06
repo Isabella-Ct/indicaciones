@@ -1,0 +1,23 @@
+/* Átomo · hazard-strip — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Átomo · hazard-strip (maqueta: .hazard-strip), con efecto barber-pole: las rayas de --hazard se desplazan sin fin.
+   El patrón se repite en baldosas cuadradas de 28px × √2 (una franja amarilla + una negra medidas en horizontal), así al
+   mover background-position exactamente una baldosa el ciclo empalma sin saltos. Con «reducir movimiento» del sistema
+   la animación se detiene (base.css). */
+
+.atom-hazard-strip {
+  --hazard-baldosa: calc(28px * 1.41421356);
+  height: 10px;
+  background: var(--hazard);
+  background-size: var(--hazard-baldosa) var(--hazard-baldosa);
+  animation: atom-hazard-strip-avance 1.2s linear infinite;
+}
+
+@keyframes atom-hazard-strip-avance {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: var(--hazard-baldosa) 0;
+  }
+}

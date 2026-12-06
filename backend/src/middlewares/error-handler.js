@@ -5,7 +5,7 @@ const env = require('../config/env');
 const { AppError } = require('../utils/errores');
 const { cuerpoError } = require('../utils/respuesta');
 
-const CARPETA_FRONTEND = path.join(__dirname, '..', '..', '..', 'frontend');
+const CARPETA_PAGINAS = path.join(__dirname, '..', '..', '..', 'frontend', 'src', 'pages');
 const esApi = (req) => req.originalUrl.startsWith('/api/');
 
 // 404: JSON para la API, página del frontend para el resto.
@@ -15,7 +15,7 @@ function noEncontrado(req, res) {
       .status(404)
       .json(cuerpoError('RUTA_NO_ENCONTRADA', 'La ruta solicitada no existe.'));
   }
-  return res.status(404).sendFile(path.join(CARPETA_FRONTEND, '404.html'));
+  return res.status(404).sendFile(path.join(CARPETA_PAGINAS, '404.html'));
 }
 
 function errorHandler(err, req, res, _next) {
@@ -40,7 +40,7 @@ function errorHandler(err, req, res, _next) {
   if (env.NODE_ENV !== 'test') {
     console.error(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`, err);
   }
-  if (!esApi(req)) return res.status(500).sendFile(path.join(CARPETA_FRONTEND, 'error.html'));
+  if (!esApi(req)) return res.status(500).sendFile(path.join(CARPETA_PAGINAS, 'error.html'));
   const detalles =
     env.NODE_ENV === 'development' ? [{ campo: null, mensaje: err.message }] : undefined;
   return res

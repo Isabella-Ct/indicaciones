@@ -11,7 +11,10 @@ const { noEncontrado, errorHandler } = require('./middlewares/error-handler');
 const saludRoutes = require('./modules/salud/salud.routes');
 const authRoutes = require('./modules/auth/auth.routes');
 
+// Frontend (Atomic Design, rúbrica del frontend): las páginas están en frontend/src/pages y se sirven en la raíz
+// (/login.html); los componentes, servicios y estilos se sirven desde frontend/ (/src/…, /assets/…).
 const CARPETA_FRONTEND = path.join(__dirname, '..', '..', 'frontend');
+const CARPETA_PAGINAS = path.join(CARPETA_FRONTEND, 'src', 'pages');
 
 /**
  * Rutas protegidas: cada módulo exporta { ruta, router }. Todas pasan por authenticate
@@ -114,7 +117,8 @@ function crearApp() {
   app.use('/api', noEncontrado);
 
   // ---------- Frontend estático ----------
-  app.use(express.static(CARPETA_FRONTEND, { index: 'index.html', extensions: ['html'] }));
+  app.use(express.static(CARPETA_PAGINAS, { index: 'index.html', extensions: ['html'] }));
+  app.use(express.static(CARPETA_FRONTEND, { index: false }));
 
   app.use(noEncontrado);
   app.use(errorHandler);

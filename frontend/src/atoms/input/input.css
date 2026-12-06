@@ -1,0 +1,55 @@
+/* Átomo · input — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Átomo · input, select, textarea (maqueta: .input, .select, .textarea, .input--plate)
+   Las tres comparten estilos base; select y textarea solo añaden sus diferencias. */
+
+.atom-input,
+.atom-select,
+.atom-textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 2px solid var(--asphalt);
+  border-radius: 0;
+  background: var(--white);
+}
+
+.atom-input:focus,
+.atom-select:focus,
+.atom-textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 1px var(--orange);
+}
+
+.atom-input--plate {
+  height: 64px;
+  border-width: 3px;
+  background: var(--yellow);
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.atom-input--plate::placeholder {
+  color: var(--placeholder);
+}
+
+/* Estados agregados: inválido y deshabilitado */
+
+.atom-input[aria-invalid='true'],
+.atom-select[aria-invalid='true'],
+.atom-textarea[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+.atom-input:disabled,
+.atom-select:disabled,
+.atom-textarea:disabled,
+.atom-input[readonly] {
+  background: var(--concrete-2);
+  color: var(--ink-2);
+}

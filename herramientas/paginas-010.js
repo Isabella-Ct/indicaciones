@@ -42,7 +42,7 @@ ${pie}
   pagina({
     archivo: 'planes.html',
     titulo: 'Planes de membresía',
-    vista: 'planes.view.js',
+    vista: 'planes.js',
     activo: 'planes',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -134,7 +134,7 @@ ${tablaVacia(
   pagina({
     archivo: 'membresias.html',
     titulo: 'Membresías',
-    vista: 'membresias.view.js',
+    vista: 'membresias.js',
     activo: 'membresias',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -267,7 +267,7 @@ ${tablaVacia(
   pagina({
     archivo: 'mi-membresia.html',
     titulo: 'Mi membresía',
-    vista: 'mi-membresia.view.js',
+    vista: 'mi-membresia.js',
     activo: 'mi-membresia',
     contenido: `        <div class="molecule-page-head">
           <div>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARKO · Vitrina · Organismo heatmap</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <link rel="stylesheet" href="/assets/css/vitrina.css" />
+  </head>
+  <!-- Vitrina del componente: su marcado aislado, sin datos de la API ni JavaScript de página. -->
+  <body class="vitrina">
+    <header class="vitrina-cabecera">
+      <p class="atom-label-caps">Organismo · <code>.organism-heatmap</code></p>
+      <h1>heatmap</h1>
+      <p>Molécula · organism-heatmap de la maqueta (spec 015, RF-REP-09): ocupación promedio por día de la semana y hora (7 × 24). La intensidad (heat-0 … heat-3) es relativa al máximo del periodo. El marcado base está en la página (.organism-heatmap-grid); las etiquetas y celdas se copian de tpl-calor-etiqueta y tpl-calor-celda. No llama a la API.</p>
+      <p class="vitrina-datos">Archivos: <code>heatmap.css</code> · <code>heatmap.js</code> · Ejemplo tomado de <code>reportes.html</code></p>
+      <p class="vitrina-datos">Usado en: <a href="/reportes.html">reportes</a></p>
+      <p class="vitrina-datos"><a href="/src/vitrina.html">← Volver a la vitrina</a></p>
+    </header>
+    <div class="vitrina-muestra">
+<figure class="organism-heatmap" id="resultado-calor" aria-label="Ocupación promedio por día y hora">
+              <div class="organism-heatmap-scroll"><div class="organism-heatmap-grid"></div></div>
+              <figcaption class="molecule-field-hint">Más oscuro = más vehículos dentro en promedio (relativo al máximo del periodo).</figcaption>
+            </figure>
+    </div>
+  </body>
+</html>

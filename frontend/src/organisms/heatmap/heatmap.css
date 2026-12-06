@@ -1,0 +1,75 @@
+/* Organismo · heatmap — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Organismo · heatmap (nuevo): día × hora, escala --concrete-2 → --yellow → --orange */
+
+.organism-heatmap {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+.organism-heatmap-scroll {
+  overflow-x: auto;
+}
+
+.organism-heatmap-grid {
+  display: grid;
+  grid-template-columns: 72px repeat(24, minmax(18px, 1fr));
+  gap: 2px;
+  min-width: 560px;
+}
+
+.organism-heatmap-col {
+  text-align: center;
+}
+
+.organism-heatmap-row {
+  align-self: center;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.organism-heatmap-cell {
+  display: block;
+  min-height: 22px;
+}
+
+.organism-heatmap-heat-0 {
+  background: var(--concrete-2);
+}
+
+.organism-heatmap-heat-1 {
+  background: color-mix(in srgb, var(--concrete-2) 62%, var(--yellow));
+}
+
+.organism-heatmap-heat-2 {
+  background: color-mix(in srgb, var(--concrete-2) 28%, var(--yellow));
+}
+
+.organism-heatmap-heat-3 {
+  background: var(--yellow);
+}
+
+.organism-heatmap-heat-4 {
+  background: color-mix(in srgb, var(--yellow) 50%, var(--orange));
+}
+
+.organism-heatmap-heat-5 {
+  background: var(--orange);
+}
+
+.organism-heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.organism-heatmap-legend .organism-heatmap-cell {
+  width: 18px;
+  min-height: 14px;
+}

@@ -1,0 +1,14 @@
+/* Átomo · icon — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Átomo · icon (maqueta: .icon) */
+
+.atom-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}

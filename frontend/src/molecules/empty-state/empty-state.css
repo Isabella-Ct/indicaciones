@@ -1,0 +1,31 @@
+/* Molécula · empty-state — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Molécula · empty-state (maqueta: .empty-state) */
+
+.molecule-empty-state {
+  padding: 26px 22px;
+  border: 2px dashed var(--asphalt);
+  background: var(--concrete-2);
+  text-align: center;
+}
+
+.molecule-empty-state strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.molecule-empty-state p {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.molecule-empty-state-action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}

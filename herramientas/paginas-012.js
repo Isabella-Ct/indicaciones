@@ -1,5 +1,5 @@
 // Páginas de la spec 012 (Reservas del personal y Panel del cliente › Mis reservas), con el mismo marco que las
-// anteriores (se ejecuta junto con armar-paginas.js). El aviso de reserva en la entrada lo pone movimientos.view.js.
+// anteriores (se ejecuta junto con armar-paginas.js). El aviso de reserva en la entrada lo pone la página movimientos.js.
 module.exports = ({ pagina, tablaVacia, icono }) => {
   const requerido = '<span class="molecule-field-required" aria-hidden="true"> *</span>';
   const error = (id) => `<p class="molecule-field-error" id="${id}-error" aria-live="polite"></p>`;
@@ -26,7 +26,7 @@ module.exports = ({ pagina, tablaVacia, icono }) => {
   pagina({
     archivo: 'reservas.html',
     titulo: 'Reservas',
-    vista: 'reservas.view.js',
+    vista: 'reservas.js',
     activo: 'reservas',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -73,7 +73,7 @@ ${tablaVacia(
   pagina({
     archivo: 'mis-reservas.html',
     titulo: 'Mis reservas',
-    vista: 'mis-reservas.view.js',
+    vista: 'mis-reservas.js',
     activo: 'mis-reservas',
     contenido: `        <div class="molecule-page-head">
           <div>

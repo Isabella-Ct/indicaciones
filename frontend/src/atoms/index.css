@@ -1,0 +1,16 @@
+/* Átomos · importa el CSS de cada componente del nivel en el orden de la cascada original. */
+@import url('./avatar/avatar.css');
+@import url('./brand-mark/brand-mark.css');
+@import url('./button/button.css');
+@import url('./hazard-strip/hazard-strip.css');
+@import url('./icon/icon.css');
+@import url('./icon-button/icon-button.css');
+@import url('./input/input.css');
+@import url('./label-caps/label-caps.css');
+@import url('./link/link.css');
+@import url('./meter/meter.css');
+@import url('./plate/plate.css');
+@import url('./select/select.css');
+@import url('./spinner/spinner.css');
+@import url('./status-chip/status-chip.css');
+@import url('./textarea/textarea.css');

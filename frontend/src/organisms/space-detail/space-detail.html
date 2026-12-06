@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARKO · Vitrina · Organismo space-detail</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <link rel="stylesheet" href="/assets/css/vitrina.css" />
+  </head>
+  <!-- Vitrina del componente: su marcado aislado, sin datos de la API ni JavaScript de página. -->
+  <body class="vitrina">
+    <header class="vitrina-cabecera">
+      <p class="atom-label-caps">Organismo · <code>.organism-space-detail</code></p>
+      <h1>space-detail</h1>
+      <p>Organismo · space-detail (maqueta, sección 6: .detail-column, .space-hero, .detail-block, .vehicle-line, .charge, .detail-actions).</p>
+      <p class="vitrina-datos">Archivos: <code>space-detail.css</code> · Ejemplo tomado de <code>celdas.html</code></p>
+      <p class="vitrina-datos">Usado en: <a href="/celdas.html">celdas</a></p>
+      <p class="vitrina-datos"><a href="/src/vitrina.html">← Volver a la vitrina</a></p>
+    </header>
+    <div class="vitrina-muestra">
+<aside class="organism-space-detail-column" aria-live="polite">
+            <div class="molecule-empty-state" id="detalle-vacio">
+              <strong>Seleccione una celda</strong>
+              <p>Toque cualquier celda del mapa para ver su estado, el vehículo que la ocupa y sus acciones.</p>
+            </div>
+            <article class="molecule-panel hidden" id="detalle-celda">
+              <div class="organism-space-detail-hero">
+                <div>
+                  <p class="atom-label-caps" id="detalle-ubicacion"></p>
+                  <p class="organism-space-detail-code" id="detalle-codigo"></p>
+                </div>
+                <span class="atom-status-chip" id="detalle-estado"></span>
+              </div>
+              <div class="organism-space-detail-block hidden" id="detalle-vehiculo">
+                <p class="atom-label-caps">Vehículo</p>
+                <div class="molecule-vehicle-line">
+                  <span class="atom-plate" id="detalle-placa"></span>
+                  <p id="detalle-tipo-vehiculo"></p>
+                </div>
+              </div>
+              <div class="organism-space-detail-block">
+                <dl class="molecule-data-list">
+                  <div><dt>Tipo de celda</dt><dd id="detalle-tipo"></dd></div>
+                  <div><dt>Área</dt><dd id="detalle-area"></dd></div>
+                  <div class="hidden" id="detalle-entrada-fila"><dt>Hora de entrada</dt><dd id="detalle-entrada"></dd></div>
+                  <div class="hidden" id="detalle-motivo-fila"><dt>Motivo</dt><dd id="detalle-motivo"></dd></div>
+                </dl>
+              </div>
+              <div class="organism-space-detail-actions">
+                <button class="atom-button hidden organism-space-detail-full" type="button" id="detalle-inhabilitar"><span>Inhabilitar celda</span></button>
+                <button class="atom-button hidden organism-space-detail-full" type="button" id="detalle-habilitar"><span>Habilitar celda</span></button>
+                <button class="atom-button atom-button--ghost hidden organism-space-detail-full" type="button" id="detalle-editar"><span>Editar celda</span></button>
+                <button class="atom-button atom-button--ghost organism-space-detail-full" type="button" id="detalle-cerrar"><span>Cerrar detalle</span></button>
+              </div>
+            </article>
+          </aside>
+    </div>
+  </body>
+</html>

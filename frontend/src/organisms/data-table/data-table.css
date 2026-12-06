@@ -1,0 +1,199 @@
+/* Organismo · data-table — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Organismo · data-table — base: bitácora de la maqueta (.log, .log th/td, .log .right) */
+
+.organism-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.organism-log-table th {
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--asphalt);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.organism-log-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+}
+
+.organism-log-table .organism-log-table-right {
+  text-align: right;
+}
+
+/* Agregados para la tabla de datos */
+
+.organism-data-table {
+  position: relative;
+}
+
+.organism-data-table-scroll {
+  overflow-x: auto;
+}
+
+.organism-data-table-table {
+  min-width: var(--min-width, 720px);
+}
+
+.organism-data-table-table td {
+  vertical-align: middle;
+}
+
+.organism-data-table-table tbody tr:hover {
+  background: var(--concrete-2);
+}
+
+.organism-data-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.organism-data-table-sort:hover {
+  color: var(--orange-dark);
+}
+
+.organism-data-table-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-2);
+}
+
+[aria-sort='ascending'] .organism-data-table-arrow,
+[aria-sort='descending'] .organism-data-table-arrow {
+  color: var(--ink);
+}
+
+.organism-data-table-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--panel-veil);
+}
+
+/* Celdas frecuentes */
+
+.organism-data-table-cell-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font);
+  font-weight: 600;
+}
+
+.organism-data-table-cell-muted {
+  color: var(--ink-2);
+}
+
+.organism-data-table-cell-sub {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.organism-data-table-cell-nowrap {
+  white-space: nowrap;
+}
+
+/* Texto largo recortado a 2 líneas (el completo va en el detalle) */
+
+.organism-data-table-cell-clamp {
+  display: -webkit-box;
+  max-width: 320px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.organism-data-table-row-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* Fila resaltada (ej. reglas que aplican hoy) */
+
+.organism-data-table-table tbody tr.is-highlighted {
+  background: var(--reserved-stripe);
+  box-shadow: inset 4px 0 0 var(--yellow);
+}
+
+.organism-data-table-cell-digit {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+/* Organismo · log-table: fila resaltada (spec 007, RF-MOV-14: más de 24 h dentro). Va con un chip de texto. */
+
+.organism-log-table-row--alert td {
+  background: var(--panel);
+}
+
+.organism-log-table-row--alert td:first-child {
+  box-shadow: inset 6px 0 0 var(--orange);
+}
+
+/* Complementos usados por las páginas */
+/* Las tablas leen su ancho mínimo de --min-width (por defecto 720 px) */
+
+.organism-data-table-table--w420 {
+  --min-width: 420px;
+}
+
+.organism-data-table-table--w480 {
+  --min-width: 480px;
+}
+
+.organism-data-table-table--w520 {
+  --min-width: 520px;
+}
+
+.organism-data-table-table--w560 {
+  --min-width: 560px;
+}
+
+.organism-data-table-table--w600 {
+  --min-width: 600px;
+}
+
+.organism-data-table-table--w640 {
+  --min-width: 640px;
+}
+
+.organism-data-table-table--w760 {
+  --min-width: 760px;
+}
+
+.organism-data-table-table--w900 {
+  --min-width: 900px;
+}
+
+.organism-data-table-table--w960 {
+  --min-width: 960px;
+}
+
+.organism-data-table-table--w980 {
+  --min-width: 980px;
+}
+
+.organism-data-table-table--w1040 {
+  --min-width: 1040px;
+}

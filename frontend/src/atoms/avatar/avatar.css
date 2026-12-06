@@ -1,0 +1,30 @@
+/* Átomo · avatar — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Átomo · avatar (nuevo; mismo cuadro amarillo que .brand-mark) */
+
+.atom-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  background: var(--yellow);
+  color: var(--asphalt);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.atom-avatar--md {
+  width: 48px;
+  height: 48px;
+  font-size: 1.5rem;
+}
+
+.atom-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

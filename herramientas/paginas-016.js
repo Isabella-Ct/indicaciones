@@ -6,7 +6,7 @@ module.exports = ({ pagina, tablaVacia, icono }) => {
   pagina({
     archivo: 'festivos.html',
     titulo: 'Festivos',
-    vista: 'festivos.view.js',
+    vista: 'festivos.js',
     activo: 'festivos',
     contenido: `        <div class="molecule-page-head">
           <div>

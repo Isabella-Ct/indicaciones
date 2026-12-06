@@ -20,7 +20,7 @@ module.exports = ({ pagina, icono, destino }) => {
   pagina({
     archivo: 'cambiar-contrasena.html',
     titulo: 'Cambiar contraseña',
-    vista: 'cambiar-contrasena.view.js',
+    vista: 'cambiar-contrasena.js',
     activo: '',
     contenido: `        <div class="molecule-page-head">
           <div>
@@ -64,8 +64,8 @@ module.exports = ({ pagina, icono, destino }) => {
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="/css/estilos.css" />
-    <script type="module" src="/js/views/${vista}"></script>
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <script type="module" src="/src/pages/${vista}"></script>
   </head>
   <body>
     <main class="template-auth-layout" id="contenido">
@@ -119,7 +119,7 @@ ${cuerpo}
     archivo: 'registro.html',
     titulo: 'Crear cuenta',
     subtitulo: '// Regístrese como cliente para reservar y consultar sus servicios',
-    vista: 'registro.view.js',
+    vista: 'registro.js',
     cuerpo: `          <form class="organism-login-form" id="form-registro" novalidate>
             ${alerta('registro-alerta')}
             ${tipoDocumento('registro-tipo-documento')}
@@ -147,7 +147,7 @@ ${cuerpo}
     archivo: 'recuperar.html',
     titulo: 'Recuperar contraseña',
     subtitulo: '// Le enviaremos un enlace a su correo registrado',
-    vista: 'recuperar.view.js',
+    vista: 'recuperar.js',
     cuerpo: `          <form class="organism-login-form" id="form-recuperar" novalidate>
             ${alerta('recuperar-alerta')}
             ${tipoDocumento('recuperar-tipo-documento')}
@@ -160,7 +160,7 @@ ${cuerpo}
     archivo: 'restablecer.html',
     titulo: 'Restablecer contraseña',
     subtitulo: '// Defina su nueva contraseña',
-    vista: 'restablecer.view.js',
+    vista: 'restablecer.js',
     cuerpo: `          <form class="organism-login-form" id="form-restablecer" novalidate>
             ${alerta('restablecer-alerta')}
             ${campoClave('restablecer-nueva', 'Contraseña nueva', { pista: REGLAS })}

@@ -1,0 +1,5 @@
+/* Plantillas · importa el CSS de cada componente del nivel en el orden de la cascada original. */
+@import url('./app-layout/app-layout.css');
+@import url('./auth-layout/auth-layout.css');
+@import url('./public-layout/public-layout.css');
+@import url('./ticket-sheet/ticket-sheet.css');

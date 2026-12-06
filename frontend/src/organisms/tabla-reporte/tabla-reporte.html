@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARKO · Vitrina · Organismo tabla-reporte</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <link rel="stylesheet" href="/assets/css/vitrina.css" />
+  </head>
+  <!-- Vitrina del componente: su marcado aislado, sin datos de la API ni JavaScript de página. -->
+  <body class="vitrina">
+    <header class="vitrina-cabecera">
+      <p class="atom-label-caps">Organismo · <code>.organism-tabla-reporte</code></p>
+      <h1>tabla-reporte</h1>
+      <p>Organismo · organism-log-table (variante reporte, spec 015): tabla cuyas columnas vienen del reporte ({ columnas: [{ clave, titulo }], filas }). El marcado está en la página (table con thead &gt; tr, tbody, caption y el estado vacío .molecule-empty-state); los encabezados, filas y celdas se copian de los &lt;template&gt; tpl-reporte-th, tpl-reporte-tr y tpl-reporte-td. No llama a la API.</p>
+      <p class="vitrina-datos">Archivos: <code>tabla-reporte.js</code> · Ejemplo tomado de <code>reportes.html</code></p>
+      <p class="vitrina-datos">Usado en: <a href="/reportes.html">reportes</a></p>
+      <p class="vitrina-datos"><a href="/src/vitrina.html">← Volver a la vitrina</a></p>
+    </header>
+    <div class="vitrina-muestra">
+<div class="organism-data-table" id="resultado-tabla">
+              <div class="organism-data-table-scroll" tabindex="0" role="region" aria-label="Resultado del reporte">
+                <table class="organism-log-table organism-data-table-table">
+                  <caption class="visually-hidden"></caption>
+                  <thead><tr></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="molecule-empty-state hidden"><strong>Sin datos</strong><p>No hay registros para el periodo.</p></div>
+            </div>
+    </div>
+  </body>
+</html>

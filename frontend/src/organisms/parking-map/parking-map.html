@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARKO · Vitrina · Organismo parking-map</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/estilos.css" />
+    <link rel="stylesheet" href="/assets/css/vitrina.css" />
+  </head>
+  <!-- Vitrina del componente: su marcado aislado, sin datos de la API ni JavaScript de página. -->
+  <body class="vitrina">
+    <header class="vitrina-cabecera">
+      <p class="atom-label-caps">Organismo · <code>.organism-parking-map</code></p>
+      <h1>parking-map</h1>
+      <p>Organismo · organism-parking-map: mapa de un piso con sus celdas agrupadas por área (RF-CLD-15, RF-CLD-16). Las áreas se dibujan de a dos, una a cada lado del carril, como en la maqueta. Todo el marcado está en la página; aquí se copian las celdas desde sus &lt;template&gt; y se conecta la selección. No llama a la API: la página le pasa las celdas y recibe la elegida. Dentro de la raíz: .js-titulo, .js-conteo, .js-lote (organism-parking-map-lot) y .js-vacio. Plantillas: tpl-mapa-bloque (fila superior, carril y fila inferior), tpl-celda-carro, tpl-celda-moto.</p>
+      <p class="vitrina-datos">Archivos: <code>parking-map.css</code> · <code>parking-map.js</code> · Ejemplo tomado de <code>celdas.html</code></p>
+      <p class="vitrina-datos">Usado en: <a href="/celdas.html">celdas</a>, <a href="/disponibilidad.html">disponibilidad</a></p>
+      <p class="vitrina-datos"><a href="/src/vitrina.html">← Volver a la vitrina</a></p>
+    </header>
+    <div class="vitrina-muestra">
+<div class="organism-parking-map-level" id="mapa" role="tabpanel" aria-labelledby="mapa-titulo">
+              <p class="organism-parking-map-level-title">
+                <span class="organism-parking-map-level-name js-titulo">Piso</span><span class="js-conteo"></span>
+              </p>
+              <div class="organism-parking-map-lot js-lote"></div>
+              <div class="molecule-empty-state hidden js-vacio">
+                <strong>Sin celdas</strong>
+                <p>No hay celdas en este piso con los filtros elegidos.</p>
+              </div>
+              <p class="organism-availability-time" id="mapa-actualizado"></p>
+            </div>
+    </div>
+  </body>
+</html>

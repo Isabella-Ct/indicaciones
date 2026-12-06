@@ -1,0 +1,25 @@
+/* Átomo · link — estilos del componente (sistema PARKO). Lo importa ../index.css. */
+
+/* Átomo · link (nuevo) */
+
+.atom-link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--orange);
+}
+
+.atom-link:hover {
+  background: var(--yellow);
+}
+
+.atom-link--on-dark {
+  color: var(--line);
+}
+
+.atom-link--on-dark:hover {
+  background: transparent;
+  color: var(--yellow);
+}

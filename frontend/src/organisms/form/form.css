@@ -1,0 +1,21 @@
+/* Organismo · form — rejilla de los formularios completos (maqueta: .form-grid): dos columnas que en móvil pasan a
+   una, o una sola columna con --stack. Contiene moléculas field. Lo importa ../index.css. */
+
+.organism-form--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Formularios en una sola columna */
+.organism-form--stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .organism-form--grid {
+    grid-template-columns: 1fr;
+  }
+}
