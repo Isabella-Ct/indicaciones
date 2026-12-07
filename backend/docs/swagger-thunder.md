@@ -5,7 +5,7 @@ API elegida: **Tarifas** (spec `008-tarifas`, SRS Apéndice B.1 §4.8, HU-36..HU
 | Herramienta | Dónde está | Qué prueba |
 |---|---|---|
 | **Swagger UI** | `http://localhost:3000/api-docs/tarifas/` (lee [`specs/008-tarifas/contracts/openapi.yaml`](../../specs/008-tarifas/contracts/openapi.yaml)) | Documentación interactiva: «Try it out» llama a la API real |
-| **Thunder Client** | [`thunder/thunder-collection_PARKO-Tarifas.json`](thunder/thunder-collection_PARKO-Tarifas.json) + [`thunder/thunder-environment_PARKO-local.json`](thunder/thunder-environment_PARKO-local.json) | 6 peticiones con 17 pruebas automáticas |
+| **Thunder Client** (3.x) | [`thunder/thunder-collection_PARKO-Tarifas.json`](thunder/thunder-collection_PARKO-Tarifas.json) + [`thunder/thunder-environment_PARKO-local.json`](thunder/thunder-environment_PARKO-local.json) | 6 peticiones con 17 pruebas automáticas |
 
 Antes de empezar (en `backend/`): `npm run db:reset` y luego `npm run dev` (en Windows, `npm.cmd run dev` si PowerShell bloquea `npm`).
 
@@ -36,7 +36,13 @@ En las capturas se oculta el comando `curl` de Swagger, porque lleva el token co
 
 ## 2. Thunder Client (VS Code)
 
-La colección se verificó en Node con las mismas reglas de prueba de Thunder (`node herramientas/verificar-thunder.js`: 6/6 peticiones, 17/17 pruebas). La captura dentro de VS Code debe tomarla usted: Thunder es una extensión del editor y no se puede abrir desde fuera.
+### Resultado (2026-12-07, Thunder Client 3.2.7 en VS Code, **Run All**)
+
+**1 iteración aprobada, 0 fallidas**: 6 peticiones y 16/16 pruebas en verde (la regla que guarda el token en la 01 no cuenta como prueba). Los códigos 401, 422 y 404 son los esperados en los casos de error.
+
+![Run All de la colección PARKO · 008 Tarifas en Thunder Client](thunder/capturas/run-all-tarifas.png)
+
+La colección también se puede comprobar sin VS Code con `node herramientas/verificar-thunder.js`, que la ejecuta con las mismas reglas de prueba.
 
 ### Cómo hacerlo a mano
 
