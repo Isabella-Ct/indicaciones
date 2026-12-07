@@ -1,13 +1,26 @@
 {
   "clientName": "Thunder Client",
   "environmentName": "PARKO local",
+  "environmentId": "7c1f6a52-08a0-4d1e-9b0e-0000000000e1",
   "dateExported": "2026-12-07T23:30:00.000Z",
-  "version": "1.1",
-  "folder": "",
-  "data": [
-    { "name": "base", "value": "http://localhost:3000/api/v1" },
-    { "name": "adminDocumento", "value": "1000000001" },
-    { "name": "adminContrasena", "value": "Admin2026*" },
-    { "name": "token", "value": "" }
-  ]
+  "version": "1.2",
+  "variables": [
+    {
+      "name": "base",
+      "value": "http://localhost:3000/api/v1"
+    },
+    {
+      "name": "adminDocumento",
+      "value": "1000000001"
+    },
+    {
+      "name": "adminContrasena",
+      "value": "Admin2026*"
+    },
+    {
+      "name": "token",
+      "value": ""
+    }
+  ],
+  "ref": "PARKO-entorno-local"
 }

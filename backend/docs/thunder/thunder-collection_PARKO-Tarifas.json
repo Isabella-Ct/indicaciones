@@ -3,7 +3,7 @@
   "collectionName": "PARKO · 008 Tarifas",
   "collectionId": "7c1f6a52-08a0-4d1e-9b0e-000000000008",
   "dateExported": "2026-12-07T23:30:00.000Z",
-  "version": "1.2",
+  "version": "1.4",
   "folders": [],
   "requests": [
     {
@@ -23,11 +23,28 @@
         "raw": "{\n  \"tipoDocumento\": \"CC\",\n  \"numeroDocumento\": \"{{adminDocumento}}\",\n  \"contrasena\": \"{{adminContrasena}}\"\n}",
         "form": []
       },
-      "auth": { "type": "none" },
+      "auth": {
+        "type": "none"
+      },
       "tests": [
-        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
-        { "type": "json-query", "custom": "json.ok", "action": "equal", "value": "true" },
-        { "type": "set-env-var", "custom": "json.data.token", "action": "setto", "value": "{{token}}" }
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.ok",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.data.token",
+          "action": "setto",
+          "value": "{{token}}"
+        }
       ]
     },
     {
@@ -41,13 +58,41 @@
       "created": "2026-12-07T23:30:00.000Z",
       "modified": "2026-12-07T23:30:00.000Z",
       "headers": [],
-      "params": [{ "name": "vigentes", "value": "true", "isPath": false }],
-      "auth": { "type": "none" },
+      "params": [
+        {
+          "name": "vigentes",
+          "value": "true",
+          "isPath": false
+        }
+      ],
+      "auth": {
+        "type": "none"
+      },
       "tests": [
-        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
-        { "type": "json-query", "custom": "json.ok", "action": "equal", "value": "true" },
-        { "type": "json-query", "custom": "json.data", "action": "istype", "value": "array" },
-        { "type": "res-time", "custom": "", "action": "<", "value": "2000" }
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.ok",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data",
+          "action": "istype",
+          "value": "array"
+        },
+        {
+          "type": "res-time",
+          "custom": "",
+          "action": "<",
+          "value": "2000"
+        }
       ]
     },
     {
@@ -62,14 +107,40 @@
       "modified": "2026-12-07T23:30:00.000Z",
       "headers": [],
       "params": [
-        { "name": "tipoVehiculo", "value": "carro", "isPath": false },
-        { "name": "limit", "value": "10", "isPath": false }
+        {
+          "name": "tipoVehiculo",
+          "value": "carro",
+          "isPath": false
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "isPath": false
+        }
       ],
-      "auth": { "type": "bearer", "bearer": "{{token}}" },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
-        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
-        { "type": "json-query", "custom": "json.ok", "action": "equal", "value": "true" },
-        { "type": "json-query", "custom": "json.meta.limit", "action": "equal", "value": "10" }
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.ok",
+          "action": "equal",
+          "value": "true"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.meta.limit",
+          "action": "equal",
+          "value": "10"
+        }
       ]
     },
     {
@@ -84,10 +155,22 @@
       "modified": "2026-12-07T23:30:00.000Z",
       "headers": [],
       "params": [],
-      "auth": { "type": "none" },
+      "auth": {
+        "type": "none"
+      },
       "tests": [
-        { "type": "res-code", "custom": "", "action": "equal", "value": "401" },
-        { "type": "json-query", "custom": "json.error.code", "action": "equal", "value": "NO_AUTENTICADO" }
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.code",
+          "action": "equal",
+          "value": "NO_AUTENTICADO"
+        }
       ]
     },
     {
@@ -102,12 +185,34 @@
       "modified": "2026-12-07T23:30:00.000Z",
       "headers": [],
       "params": [],
-      "body": { "type": "json", "raw": "{}", "form": [] },
-      "auth": { "type": "bearer", "bearer": "{{token}}" },
+      "body": {
+        "type": "json",
+        "raw": "{}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
-        { "type": "res-code", "custom": "", "action": "equal", "value": "422" },
-        { "type": "json-query", "custom": "json.error.code", "action": "equal", "value": "VALIDACION" },
-        { "type": "json-query", "custom": "json.error.details[0].campo", "action": "equal", "value": "nombre" }
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.code",
+          "action": "equal",
+          "value": "VALIDACION"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.details[0].campo",
+          "action": "equal",
+          "value": "nombre"
+        }
       ]
     },
     {
@@ -122,13 +227,31 @@
       "modified": "2026-12-07T23:30:00.000Z",
       "headers": [],
       "params": [],
-      "body": { "type": "json", "raw": "{\n  \"estado\": \"inactivo\"\n}", "form": [] },
-      "auth": { "type": "bearer", "bearer": "{{token}}" },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"estado\": \"inactivo\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
       "tests": [
-        { "type": "res-code", "custom": "", "action": "equal", "value": "404" },
-        { "type": "json-query", "custom": "json.error.code", "action": "equal", "value": "TARIFA_NO_ENCONTRADA" }
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.code",
+          "action": "equal",
+          "value": "TARIFA_NO_ENCONTRADA"
+        }
       ]
     }
   ],
-  "settings": {}
+  "settings": {},
+  "ref": "PARKO-008-tarifas"
 }

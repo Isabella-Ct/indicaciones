@@ -8,7 +8,7 @@ const path = require('node:path');
 const CARPETA = path.join(__dirname, '..', 'backend', 'docs', 'thunder');
 const coleccion = JSON.parse(fs.readFileSync(path.join(CARPETA, 'thunder-collection_PARKO-Tarifas.json'), 'utf8'));
 const entorno = JSON.parse(fs.readFileSync(path.join(CARPETA, 'thunder-environment_PARKO-local.json'), 'utf8'));
-const variables = Object.fromEntries(entorno.data.map((v) => [v.name, v.value]));
+const variables = Object.fromEntries(entorno.variables.map((v) => [v.name, v.value]));
 const sustituir = (texto) => String(texto ?? '').replace(/\{\{(\w+)\}\}/g, (_, n) => variables[n] ?? '');
 
 // json.a.b[0].c → valor
