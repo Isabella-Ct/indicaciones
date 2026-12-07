@@ -7,6 +7,7 @@ const cors = require('cors');
 const env = require('./env');
 const { errorHandler } = require('../middleware/errorHandler');
 const { noEncontrado } = require('../middleware/notFound');
+const { montarSwagger } = require('./swagger');
 
 const CARPETA_FRONTEND = path.join(__dirname, '..', '..', '..', 'frontend');
 
@@ -48,6 +49,9 @@ function crearApp() {
   // ---------- API ----------
   app.use('/api/v1', require('../routes'));
   app.use('/api', noEncontrado);
+
+  // ---------- Documentación (Swagger UI del contrato de Tarifas) ----------
+  montarSwagger(app);
 
   // ---------- Frontend estático ----------
   // Las páginas (src/pages) quedan en la raíz del sitio; los componentes y estilos se sirven bajo /src y /assets.

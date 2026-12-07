@@ -283,6 +283,7 @@ El contrato completo de cada spec está en `specs/NNN-*/contracts/openapi.yaml`.
 
 - **Jest + Supertest** (`backend/tests/`): unitarias de funciones puras e integración por escenario de aceptación, nombradas `HU-xx Ey …`.
 - **Postman + Newman** (`backend/docs/postman/`): una carpeta por spec, con caso de éxito y de error por endpoint (RNF-CAL-03).
+- **Swagger UI y Thunder Client** (API de Tarifas, [`backend/docs/swagger-thunder.md`](backend/docs/swagger-thunder.md)): documentación interactiva en `http://localhost:3000/api-docs/tarifas/` y colección de Thunder con 17 pruebas; capturas de Swagger incluidas.
 - **Interfaz** ([`frontend/docs/pruebas-ui.md`](frontend/docs/pruebas-ui.md)): cada pantalla con su rol y 13 escenarios de error, en escritorio y a 375 px, con capturas.
 
 ```bash
