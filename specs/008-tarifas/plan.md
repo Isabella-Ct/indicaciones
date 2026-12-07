@@ -125,4 +125,8 @@ herramientas/paginas-008.js
 
 ## Seguimiento de complejidad (Complexity Tracking)
 
-Sin violaciones ni dependencias nuevas.
+| Dependencia o excepción | Por qué se necesita | Alternativa más simple descartada |
+|---|---|---|
+| `swagger-ui-express` (agregada el 2026-12-07, v1.0.x) | Publica en `/api-docs/tarifas/` la documentación interactiva de este contrato (`contracts/openapi.yaml`), pedida para probar la API con Swagger además de Postman y Thunder Client. Lee el mismo YAML, así que no hay una segunda fuente de verdad. | Copiar Swagger UI a mano en `frontend/` (código de terceros sin versionar en npm) o cargarlo desde un CDN (lo bloquea la CSP de `helmet`, que solo permite scripts del mismo origen). |
+
+La CSP de `/api-docs` agrega solo `style-src 'unsafe-inline'` (Swagger UI pinta con estilos en línea); los scripts siguen limitados al mismo origen.
